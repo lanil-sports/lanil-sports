@@ -68,6 +68,7 @@
     }
     @keyframes heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.25); } 28% { transform: scale(1); } 42% { transform: scale(1.25); } 70% { transform: scale(1); } }
     .heart-beat { display: inline-block; animation: heartbeat 1.2s ease-in-out infinite; transform-origin: center; }
+    .heartbeat-anim { animation: heartbeat 1.2s ease-in-out infinite; transform-origin: center; }
   </style>
 </head>
 <body class="bg-[#0b132b] text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-yellow-400 selection:text-black overflow-x-hidden w-full relative">
@@ -1252,7 +1253,7 @@ function renderHome() {
           <i class="fa-solid fa-users mr-1.5"></i> View Full Directory
         </button>
         <button onclick="navigate('rankings')" class="px-5 py-2.5 rounded-xl bg-slate-800/80 border border-white/10 text-white font-bold text-sm hover:bg-slate-700 transition">
-          <i class="fa-solid fa-trophy text-purple-400 mr-1.5"></i> Rankings
+          <i class="fa-solid fa-trophy text-purple-400 mr-1.5 heart-beat"></i> Rankings
         </button>
       </div>
       <div class="mt-4 flex justify-center">
@@ -2062,8 +2063,7 @@ function openAthleteDetail(id) {
               <i class="fa-solid fa-image"></i> Share Card
             </button>
             <div class="flex flex-col items-stretch gap-1 flex-1 sm:flex-none">
-              ${a.verified ? `<div class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-400/30 text-[10px] font-bold text-purple-200 text-center uppercase tracking-wide"><i class="fa-solid fa-shield-check mr-1 text-purple-300"></i>Verified LHSAA Varsity Roster</div>` : ''}
-              <button onclick="votePOTW('${escapeAttrJs(a.id)}')" class="px-3.5 py-2 rounded-xl gold-gradient text-black font-bold text-xs hover:brightness-110 transition flex items-center justify-center gap-1.5">
+              <button onclick="votePOTW('${escapeAttrJs(a.id)}')" class="heartbeat-anim px-3.5 py-2 rounded-xl gold-gradient text-black font-bold text-xs hover:brightness-110 transition flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-fire"></i> Vote (${a.votes || 0})
               </button>
             </div>

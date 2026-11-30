@@ -3003,20 +3003,50 @@ function updateMerchSlidesForAthlete(a) {
     }
   }
 
-  // 2. SLIDE 2: Custom 3D Athlete Figure & Bobblehead (Ryder-specific asset; others use template + Player Hero Image)
+  // 2. SLIDE 2: LANIL Action Figure — accurate template composite (pixel blueprint 415x652)
   if (figureFrame) {
+    const figSportEmoji = (typeof getSportIcon === 'function' && a.primary_sport) ? getSportIcon(a.primary_sport) : '🏈';
     if (isRyder) {
       figureFrame.innerHTML = `<img src="/assets/ryder_lyons_custom_figure.jpg" alt="Ryder Lyons 3D Action Figure" class="w-full h-full object-contain">`;
     } else {
+      /* Accurate composite per pixel blueprint:
+         Layer 1 (z-0):  player photo at left=4.8% top=4.6% w=90.4% h=72.1%
+         Layer 2 (z-10): template PNG with mix-blend-mode:multiply
+                         (near-white blister window y=200-500px reveals photo beneath;
+                          dark zones y=30-199 & y=500-619 act as opaque blister backing)
+         Layer 3 (z-20): sport icon at right=7% bottom=28% of frame
+         Layer 4 (z-20): player name at nameplate zone top=95.1% h=1.5%        */
+      const photoEl = photoSrc
+        ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover" style="object-position:top center;">`
+        : `<div class="w-full h-full">${renderAthleteAvatar(a)}</div>`;
+
       figureFrame.innerHTML = `
-        <div class="w-full h-full relative flex items-center justify-center bg-slate-950 overflow-hidden">
-          <img src="/assets/lanil_custom_action_figure.webp" alt="3D Action Figure Template" class="absolute inset-0 w-full h-full object-contain pointer-events-none">
-          <div class="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[42%] h-[54%] rounded-lg overflow-hidden bg-slate-900/20 shadow-[0_8px_22px_rgba(0,0,0,0.4)]">
-            ${heroImageInner}
+        <div class="w-full h-full relative bg-[#0a0d1a] overflow-hidden rounded-xl" style="isolation:isolate;">
+
+          <!-- Layer 1: Player photo in blister window zone -->
+          <div class="absolute z-0 overflow-hidden" style="left:4.8%;top:4.6%;width:90.4%;height:72.1%;">
+            ${photoEl}
           </div>
-          <div class="absolute bottom-[8%] left-1/2 -translate-x-1/2 max-w-[86%] px-2.5 py-1 rounded-md bg-amber-300/95 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider truncate shadow-lg border border-amber-100/70">
-            ${a.full_name}
+
+          <!-- Layer 2: Template overlay — multiply blend reveals player through white blister zone -->
+          <img src="/assets/lanil_action_figure_template.png"
+               alt="LANIL Action Figure"
+               class="absolute inset-0 w-full h-full object-contain pointer-events-none z-10"
+               style="mix-blend-mode:multiply;"
+               onerror="this.style.display='none'">
+
+          <!-- Layer 3: Sport icon (bottom-right of player zone) -->
+          <div class="absolute z-20 select-none drop-shadow-lg"
+               style="right:7%;bottom:27.9%;font-size:clamp(18px,5%,28px);line-height:1;">
+            ${figSportEmoji}
           </div>
+
+          <!-- Layer 4: Player name in nameplate strip (y=620-629 = 95.1-96.5% of 652px height) -->
+          <div class="absolute z-20 w-full text-center font-black uppercase tracking-widest truncate"
+               style="top:95.1%;height:1.5%;font-size:clamp(5px,1.8vw,10px);color:#1e293b;padding:0 4%;">
+            ${escapeHtml(a.full_name||'')}
+          </div>
+
         </div>
       `;
     }
@@ -3042,13 +3072,11 @@ function updateMerchSlidesForAthlete(a) {
   }
   if (thumbFigure) {
     thumbFigure.innerHTML = isRyder
-      ? `<img src="/assets/ryder_lyons_custom_figure.jpg" alt="Ryder Lyons 3D Action Figure" class="w-full h-full object-cover">`
-      : `
-      <div class="w-full h-full relative bg-slate-900 overflow-hidden">
-        <img src="/assets/lanil_custom_action_figure.webp" alt="3D Figure" class="absolute inset-0 w-full h-full object-cover opacity-95">
-        <div class="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[44%] h-[56%] rounded-[3px] overflow-hidden bg-slate-900/30">${thumbHero}</div>
-      </div>
-    `;
+      ? `<img src="/assets/ryder_lyons_custom_figure.jpg" alt="Ryder Lyons Action Figure" class="w-full h-full object-cover">`
+      : `<div class="w-full h-full relative bg-[#0a0d1a] overflow-hidden" style="isolation:isolate;">
+          <div class="absolute z-0 overflow-hidden" style="left:4.8%;top:4.6%;width:90.4%;height:72.1%;">${thumbHero}</div>
+          <img src="/assets/lanil_action_figure_template.png" class="absolute inset-0 w-full h-full object-contain pointer-events-none z-10" style="mix-blend-mode:multiply;" onerror="this.style.display='none'">
+        </div>`;
   }
 }
 

@@ -280,6 +280,49 @@ const server = http.createServer(async (req, res) => {
     if (safePath === "/walkthrough") safePath = "/walkthrough.html";
     if (safePath === "/master-blueprint" || safePath === "/blueprint") safePath = "/master-blueprint.html";
 
+    if (req.method === "GET" && safePath === "/api/image-proxy") {
+      const reqUrl = new URL(req.url, "http://localhost");
+      const rawTarget = reqUrl.searchParams.get("url") || "";
+      let parsed;
+      try { parsed = new URL(rawTarget); } catch (_) {
+        return sendJson(res, 400, { error: "Invalid image URL" });
+      }
+      if (!["https:", "http:"].includes(parsed.protocol)) {
+        return sendJson(res, 400, { error: "Unsupported protocol" });
+      }
+      const host = parsed.hostname.toLowerCase();
+      if (host === "localhost" || host === "::1" || /^127\./.test(host) || /^10\./.test(host) || /^192\.168\./.test(host) || /^169\.254\./.test(host)) {
+        return sendJson(res, 403, { error: "Forbidden host" });
+      }
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 10000);
+        const upstream = await fetch(parsed.toString(), {
+          signal: ctrl.signal,
+          headers: { "User-Agent": "LANILSPORTS-ImageProxy/1.0" }
+        });
+        clearTimeout(timer);
+        if (!upstream.ok) {
+          return sendJson(res, 502, { error: "Upstream image error" });
+        }
+        const ct = (upstream.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+        if (!ct.startsWith("image/")) {
+          return sendJson(res, 415, { error: "Not an image" });
+        }
+        const buf = Buffer.from(await upstream.arrayBuffer());
+        if (buf.length > 10 * 1024 * 1024) {
+          return sendJson(res, 413, { error: "Image too large" });
+        }
+        res.writeHead(200, {
+          "Content-Type": ct,
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "public, max-age=86400"
+        });
+        return res.end(buf);
+      } catch (proxyErr) {
+        return sendJson(res, 502, { error: "Failed to fetch image" });
+      }
+    }
     if (req.method === "GET" && safePath === "/api/stripe-config") {
       return sendJson(res, 200, { publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || "" });
     }

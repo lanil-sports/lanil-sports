@@ -782,8 +782,11 @@ function cleanScoutingText(str) {
     .replace(/Prep\s*Redzone/gi, 'LANIL Scouting')
     .replace(/MaxPreps/gi, 'LHSAA Roster')
     .replace(/Rivals/gi, 'LANIL')
+    .replace(/\bClass\s+of\s+20\d{2}\b/gi, '')
+    .replace(/\b20\d{2}\s+Class\b/gi, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s+\./g, '.')
+    .replace(/^[\s,.\-–|]+|[\s,.\-–|]+$/g, '')
     .trim();
 }
 
@@ -2115,7 +2118,7 @@ function openAthleteDetail(id) {
 
         <div class="mb-6 bg-slate-800/50 rounded-xl p-4 border border-white/5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Scouting & Athletic Bio</h4>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(a.bio || '')}</p>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(cleanScoutingText(a.bio || ''))}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">

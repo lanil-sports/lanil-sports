@@ -381,7 +381,6 @@
         </div><!-- End of #merch-slide-1 -->
 
 
-
       </div><!-- End of .relative.mx-auto.max-w-[340px] -->
 
       <!-- Slide Indicator & Caption -->
@@ -430,10 +429,6 @@
 
       <!-- Action Panel for Slide 1 (Wall Decal $39.99) -->
       <div id="merch-action-1" class="merch-action-panel hidden mt-4 space-y-2.5">
-        <button id="btn-download-decal" onclick="downloadWallDecal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-400/40 font-bold text-xs shadow transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-download text-sm"></i>
-          <span id="btn-download-decal-label">Download Wall Decal Preview PNG (Free)</span>
-        </button>
         <button onclick="openMerchOrder('poster')" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-tape text-sm"></i>
           <span id="btn-order-decal-label">Order Reusable Peel & Stick Wall Decal ($39.99)</span>
@@ -922,7 +917,6 @@ function renderStatPills(sport, activeSort) {
 }
 
 
-
 // Mobile Navigation Controls
 function toggleMobileNav() {
   const menu = document.getElementById('mobile-nav-menu');
@@ -1206,7 +1200,6 @@ function renderHome() {
     </div>
 
 
-
     <div id="athlete-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       ${featured.length ? featured.map(athlete => renderAthleteCard(athlete)).join('') : `
         <div class="col-span-full rounded-2xl border border-white/10 bg-white/5 p-10 text-center">
@@ -1460,8 +1453,6 @@ function renderDirectory() {
     </div>` : ''}
   `;
 }
-
-
 
 
 let SCHOOL_LOGOS = {};
@@ -1798,7 +1789,6 @@ function renderAthleteAvatar(a, extraClasses = '') {
     </div>
   `;
 }
-
 
 
 function getAthleteGameLogs(a) {
@@ -2844,9 +2834,6 @@ function updateMerchSlidesForAthlete(a) {
   const decalFooterTitle = document.getElementById('merch-decal-footer-title');
   if (decalFooterTitle) decalFooterTitle.textContent = `${a.full_name.toUpperCase()} COLLECTIBLE CARD WALL DECAL`;
 
-  const btnDownloadDecalLabel = document.getElementById('btn-download-decal-label');
-  if (btnDownloadDecalLabel) btnDownloadDecalLabel.textContent = `Download ${a.full_name} Wall Decal Preview (Free)`;
-
   const btnOrderDecalLabel = document.getElementById('btn-order-decal-label');
   if (btnOrderDecalLabel) btnOrderDecalLabel.textContent = `Order ${a.full_name} Peel & Stick Wall Decal ($39.99)`;
 
@@ -3263,88 +3250,6 @@ async function prepareExportCloneImages(rootEl, athlete) {
   })));
 }
 
-async function downloadWallDecal() {
-  const a = currentCardAthlete;
-  const innerCard = document.querySelector('#shareable-card > div');
-  if (!a || !innerCard) return;
-  const btn = document.getElementById('btn-download-decal');
-  const prevHtml = btn ? btn.innerHTML : '';
-  const cleanName = (a.full_name || 'Athlete').replace(/[^a-zA-Z0-9]/g, '-');
-  const setBtnState = (s) => { if (btn) btn.innerHTML = s; };
-
-  const loadCorsImg = (src) => new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('Image load failed'));
-    img.src = src;
-  });
-
-  let offscreenHost = null;
-  try {
-    if (!window.html2canvas) {
-      throw new Error('html2canvas unavailable');
-    }
-    setBtnState('<i class="fa-solid fa-spinner fa-spin"></i> <span>Rendering Wall Decal PNG...</span>');
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-
-    const bgImg = await loadCorsImg(WALL_DECAL_TEMPLATE_SRC);
-    const W = 830, H = 1304; // 2x of 415x652 template
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(bgImg, 0, 0, W, H);
-
-    const clone = buildAttachedCardClone();
-    clone.style.transform = 'none';
-    offscreenHost = document.createElement('div');
-    offscreenHost.style.cssText = `position:fixed;left:-99999px;top:0;width:${WALL_DECAL_CARD_W}px;height:${WALL_DECAL_CARD_H}px;pointer-events:none;z-index:-1;overflow:hidden;`;
-    offscreenHost.appendChild(clone);
-    document.body.appendChild(offscreenHost);
-
-    await prepareExportCloneImages(clone, a);
-
-    const cardCanvas = await window.html2canvas(clone, {
-      scale: 3,
-      useCORS: true,
-      allowTaint: false,
-      backgroundColor: '#090d16',
-      width: WALL_DECAL_CARD_W,
-      height: WALL_DECAL_CARD_H
-    });
-
-    const bx = Math.round(W * (WALL_DECAL_BOX.left / 100));
-    const by = Math.round(H * (WALL_DECAL_BOX.top / 100));
-    const bw = Math.round(W * (WALL_DECAL_BOX.width / 100));
-    const bh = Math.round(H * (WALL_DECAL_BOX.height / 100));
-
-    ctx.save();
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
-    ctx.shadowBlur = 20;
-    ctx.shadowOffsetY = 8;
-    ctx.drawImage(cardCanvas, bx, by, bw, bh);
-    ctx.restore();
-
-    const link = document.createElement('a');
-    link.download = 'LANIL-WallDecal-' + cleanName + '.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-
-    setBtnState('<i class="fa-solid fa-check text-emerald-400"></i> <span>Wall Decal PNG Downloaded!</span>');
-    if (typeof showToast === 'function') showToast('Wall Decal PNG downloaded!');
-    setTimeout(() => { if (btn) btn.innerHTML = prevHtml; }, 3000);
-  } catch (err) {
-    console.error('Wall Decal export failed:', err);
-    if (typeof showToast === 'function') showToast('Could not export Wall Decal PNG.');
-    if (btn) btn.innerHTML = prevHtml;
-  } finally {
-    if (offscreenHost && offscreenHost.parentNode) {
-      offscreenHost.parentNode.removeChild(offscreenHost);
-    }
-  }
-}
-
 async function downloadCard(isUnwatermarked = false) {
   const cardEl = document.getElementById('shareable-card');
   if (!cardEl) return;
@@ -3657,7 +3562,6 @@ function filterByClass(val) { filterClass = val.toString(); currentView = 'direc
 function filterByParish(val) { filterParish = val; currentView = 'directory'; currentPage = 1; render(); }
 
 // Supabase permanently connected
-
 
 
 // Supabase Live Data Connection

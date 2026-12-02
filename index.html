@@ -226,7 +226,7 @@
       </div>
 
       <!-- The Authentic LANIL Physical Card Frame -->
-      <!-- Product Slider Switcher Tabs (Ordered by Price: $9.99 -> $39.99 -> $65.00) -->
+      <!-- Product Slider Switcher Tabs (Ordered by Price: $9.99 -> $39.99) -->
       <div class="flex items-center justify-center gap-1.5 sm:gap-2 mb-3">
         <button type="button" onclick="setMerchSlide(0)" id="merch-tab-0" class="merch-tab-btn px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-[11px] sm:text-xs transition flex items-center gap-1.5 shadow">
           <span>🎴 Playing Card</span>
@@ -390,21 +390,13 @@
           <span onclick="setMerchSlide(0)" class="merch-dot w-2.5 h-2.5 rounded-full bg-amber-400 transition cursor-pointer"></span>
           <span onclick="setMerchSlide(1)" class="merch-dot w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-500 transition cursor-pointer"></span>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="merch-slide-caption" class="text-[11px] font-medium text-amber-300">1 of 2: Authentic Playing Card ($9.99)</span>
-          <div class="hidden sm:flex items-center gap-1 bg-slate-900/80 px-1.5 py-0.5 rounded-full border border-white/10" title="Custom Athlete Skin Tone">
-            <button type="button" onclick="setAthleteSkinTone('fair')" class="w-3 h-3 rounded-full border border-white/40 shadow hover:scale-125 transition" style="background:#f5d0b5" title="Fair Tone"></button>
-            <button type="button" onclick="setAthleteSkinTone('medium')" class="w-3 h-3 rounded-full border border-white/40 shadow hover:scale-125 transition" style="background:#c68b59" title="Medium Tan"></button>
-            <button type="button" onclick="setAthleteSkinTone('brown')" class="w-3 h-3 rounded-full border border-white/40 shadow hover:scale-125 transition" style="background:#6e4428" title="Warm Brown"></button>
-            <button type="button" onclick="setAthleteSkinTone('deep')" class="w-3 h-3 rounded-full border border-white/40 shadow hover:scale-125 transition" style="background:#3b2214" title="Deep Bronze"></button>
-          </div>
-        </div>
+        <span id="merch-slide-caption" class="text-[11px] font-medium text-amber-300">1 of 2: Authentic Playing Card ($9.99)</span>
       </div>
 
       <!-- Action Buttons for Slide 0 (Playing Card $9.99) -->
       <div id="merch-action-0" class="merch-action-panel block mt-4 space-y-2.5">
         <!-- Option 1: Free Social Card (9:16 Story format with lanilsports.com watermark) -->
-        <button id="btn-download-card" onclick="downloadCard(false)" class="w-full py-3 px-4 rounded-xl gold-gradient text-slate-950 font-bold text-xs hover:brightness-110 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+        <button type="button" id="btn-download-card" onclick="downloadCard(false)" class="w-full py-3 px-4 rounded-xl gold-gradient text-slate-950 font-bold text-xs hover:brightness-110 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
           <i class="fa-solid fa-arrow-down-to-bracket text-sm"></i>
           <span id="btn-download-card-text">Download Free Social Card (Instagram Story & X)</span>
         </button>
@@ -452,7 +444,7 @@
         </div>
       </div>
 
-      <!-- Premium Merchandising & Physical Purchases (Ordered by Price: $9.99 -> $39.99 -> $65.00) -->
+      <!-- Premium Merchandising & Physical Purchases (Ordered by Price: $9.99 -> $39.99) -->
       <div class="mt-6 pt-5 border-t border-white/10 text-left space-y-3">
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
@@ -2820,6 +2812,9 @@ function setMerchSlide(idx) {
   });
 
   if (captionEl) captionEl.textContent = titles[idx] || titles[0];
+  if (idx === 1 && typeof syncWallDecalCardScale === 'function') {
+    requestAnimationFrame(syncWallDecalCardScale);
+  }
 }
 
 function nextMerchSlide() {
@@ -2828,40 +2823,6 @@ function nextMerchSlide() {
 
 function prevMerchSlide() {
   setMerchSlide((currentMerchSlide + 1) % 2);
-}
-
-const ATHLETE_SKIN_PALETTE = {
-  fair: { tone: '#f5d0b5', opacity: 0.15, name: 'Fair' },
-  medium: { tone: '#c68b59', opacity: 0.55, name: 'Medium Tan' },
-  brown: { tone: '#6e4428', opacity: 0.78, name: 'Warm Brown' },
-  deep: { tone: '#3b2214', opacity: 0.88, name: 'Deep Bronze' }
-};
-
-function getAthleteSkinTone(a) {
-  if (!a) return ATHLETE_SKIN_PALETTE.fair;
-  if (a._selectedSkinTone && ATHLETE_SKIN_PALETTE[a._selectedSkinTone]) {
-    return ATHLETE_SKIN_PALETTE[a._selectedSkinTone];
-  }
-  const id = String(a.id || '');
-  const name = (a.full_name || '').toLowerCase();
-  
-  if (id === '1' || name.includes('ryder lyons') || name.includes('maxx jones') || name.includes('tanner guidry') || name.includes('madison hebert') || name.includes('austin leblanc')) {
-    return ATHLETE_SKIN_PALETTE.fair;
-  }
-  if (id === '2' || name.includes('harlem berry') || id === '10' || name.includes('batiste') || id === '16' || name.includes('jefferson') || id === '24' || name.includes('jayceon walker')) {
-    return ATHLETE_SKIN_PALETTE.deep;
-  }
-  if (id === '5' || name.includes('thibodaux') || id === '8' || name.includes('deshotel') || id === '15' || name.includes('boudreaux') || id === '25' || name.includes('duplechain') || id === '7' || name.includes('guitreau')) {
-    return ATHLETE_SKIN_PALETTE.medium;
-  }
-  return ATHLETE_SKIN_PALETTE.brown;
-}
-
-function setAthleteSkinTone(key) {
-  if (!currentCardAthlete) return;
-  currentCardAthlete._selectedSkinTone = key;
-  updateMerchSlidesForAthlete(currentCardAthlete);
-  showToast('🎨 Custom skin tone set to ' + (ATHLETE_SKIN_PALETTE[key] ? ATHLETE_SKIN_PALETTE[key].name : key));
 }
 
 function updateMerchSlidesForAthlete(a) {
@@ -2873,7 +2834,6 @@ function updateMerchSlidesForAthlete(a) {
   const isRyder = a.full_name && a.full_name.includes('Ryder Lyons');
   const hasPhoto = a.headshot_url && a.headshot_url.trim() !== '' && !a.headshot_url.includes('unsplash.com');
   const photoSrc = isRyder ? '/assets/ryder_lyons_headshot.jpg' : (hasPhoto ? a.headshot_url : '');
-  const skin = getAthleteSkinTone(a);
   const jerseyMatch = (a.season_stats_summary || '').match(/#(\d+)/);
   const jerseyNum = jerseyMatch ? '#' + jerseyMatch[1] : (a.grad_year ? '#' + String(a.grad_year).slice(-2) : '#1');
   const posTitle = (typeof getFullPositionTitle === 'function') ? getFullPositionTitle(a.position, a.primary_sport) : (a.position || 'Athlete');
@@ -2913,56 +2873,10 @@ function updateMerchSlidesForAthlete(a) {
     ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover">`
     : renderAthleteAvatar(a);
 
-  // 1. SLIDE 1: Wall Decal Frame — Collectible Card placed in "Your Logo Here" box
+  // 1. SLIDE 1: Wall Decal Frame — attach full Collectible Card (inner dark face) onto 415x652 wall template
   if (decalFrame) {
-    if (isRyder) {
-      decalFrame.innerHTML = `<img src="/assets/ryder_lyons_wall_decal.jpg" alt="Ryder Lyons Wall Decal" class="w-full h-full object-contain">`;
-    } else {
-      const cardPhoto = photoSrc
-        ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover" style="object-position:top center;">`
-        : `<div class="w-full h-full">${renderAthleteAvatar(a)}</div>`;
-      const safeName = escapeHtml(a.full_name || 'Athlete');
-      const safePos = escapeHtml(getFullPositionTitle(a.position, a.primary_sport) || a.position || 'Athlete');
-      const safeSchool = escapeHtml(a.school_name || 'Louisiana');
-      const safeClass = escapeHtml(String(a.grad_year || ''));
-      const safeStats = escapeHtml(cleanScoutingText(a.season_stats_summary || '').split('|')[0].trim() || 'Verified Athlete Profile');
-
-      decalFrame.innerHTML = `
-        <div class="w-full h-full flex items-center justify-center bg-slate-950 p-1">
-          <div class="relative w-full max-h-full aspect-square bg-slate-900 overflow-hidden rounded-xl shadow-xl" style="container-type:inline-size;">
-            <img src="/assets/lanil_wall_decal_template.png" alt="LANIL Wall Decal Template" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
-
-            <!-- Collectible Card placed in "Your Logo Here" (cover) -->
-            <div class="absolute overflow-hidden rounded-[6px] shadow-[0_10px_24px_rgba(0,0,0,0.45)] border border-amber-400/60 bg-slate-950"
-                 style="left:25.6%;top:16.1%;width:32.2%;height:46.8%;">
-              <div class="w-full h-full flex flex-col bg-gradient-to-b from-[#111827] via-[#0b1220] to-[#050914] text-white">
-                <div class="flex items-center justify-between px-[4%] pt-[3%] pb-[2%] border-b border-amber-400/30">
-                  <span class="font-athletic font-extrabold text-amber-300 leading-none" style="font-size:clamp(5px,2.4cqw,9px);">LANIL</span>
-                  <span class="font-mono text-amber-200/90 leading-none" style="font-size:clamp(4px,1.8cqw,7px);">#LA</span>
-                </div>
-                <div class="px-[4%] py-[2%] text-center">
-                  <div class="font-athletic font-bold uppercase text-white truncate leading-tight" style="font-size:clamp(4px,2cqw,8px);">${safeSchool}</div>
-                </div>
-                <div class="mx-[4%] flex-1 min-h-0 rounded-[4px] overflow-hidden border border-amber-400/50 bg-slate-900">
-                  ${cardPhoto}
-                </div>
-                <div class="px-[4%] pt-[2%] pb-[3%]">
-                  <div class="font-athletic font-bold text-white truncate leading-tight" style="font-size:clamp(5px,2.8cqw,10px);">${safeName}</div>
-                  <div class="font-athletic font-bold uppercase text-amber-300 truncate leading-tight" style="font-size:clamp(4px,2cqw,7px);">${safePos}</div>
-                  <div class="flex items-center justify-between mt-[2%]">
-                    <span class="text-slate-300 uppercase leading-none" style="font-size:clamp(3px,1.6cqw,6px);">Class ${safeClass}</span>
-                    <span class="text-amber-300 font-bold leading-none" style="font-size:clamp(3px,1.6cqw,6px);">★</span>
-                  </div>
-                  <div class="text-slate-400 truncate leading-tight mt-[1%]" style="font-size:clamp(3px,1.4cqw,5px);">${safeStats}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
+    renderWallDecalComposite(decalFrame, false);
   }
-
 
   // Merch selector thumbnails below slider (exact duplicates of slide imagery)
   const thumbHero = photoSrc
@@ -2973,16 +2887,73 @@ function updateMerchSlidesForAthlete(a) {
     thumbCard.innerHTML = `<div class="w-full h-full bg-slate-900">${thumbHero}</div>`;
   }
   if (thumbDecal) {
-    thumbDecal.innerHTML = isRyder
-      ? `<img src="/assets/ryder_lyons_wall_decal.jpg" alt="Ryder Lyons Wall Decal" class="w-full h-full object-cover">`
-      : `
-      <div class="w-full h-full relative bg-slate-900 overflow-hidden">
-        <img src="/assets/lanil_wall_decal_template.png" alt="Wall Decal" class="absolute inset-0 w-full h-full object-cover">
-        <div class="absolute overflow-hidden rounded-[2px] border border-amber-400/60 bg-slate-950" style="left:25.6%;top:16.1%;width:32.2%;height:46.8%;">
-          ${thumbHero}
+    renderWallDecalComposite(thumbDecal, true);
+  }
+}
+
+const WALL_DECAL_TEMPLATE_SRC = '/assets/lanil_athlete_wall_decal_template.png';
+const WALL_DECAL_BOX = { left: 11.57, top: 15.95, width: 52.53, height: 52.30 }; // 415x652 template rect
+const WALL_DECAL_CARD_W = 306;
+const WALL_DECAL_CARD_H = 476;
+
+function buildAttachedCardClone() {
+  const innerCard = document.querySelector('#shareable-card > div');
+  if (!innerCard) return null;
+  const clone = innerCard.cloneNode(true);
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  clone.classList.remove('rounded-xl', 'border-2', 'aspect-[9/14]');
+  clone.style.borderRadius = '0';
+  clone.style.border = 'none';
+  clone.style.width = WALL_DECAL_CARD_W + 'px';
+  clone.style.height = WALL_DECAL_CARD_H + 'px';
+  clone.style.transformOrigin = 'top left';
+  return clone;
+}
+
+function syncWallDecalCardScale() {
+  document.querySelectorAll('.wall-card-slot').forEach(slot => {
+    const clone = slot.firstElementChild;
+    if (!clone) return;
+    const sw = slot.clientWidth;
+    const sh = slot.clientHeight;
+    if (sw > 0 && sh > 0) {
+      clone.style.transform = `scale(${sw / WALL_DECAL_CARD_W}, ${sh / WALL_DECAL_CARD_H})`;
+    }
+  });
+}
+
+function renderWallDecalComposite(containerEl, isThumb = false) {
+  if (!containerEl) return;
+  if (containerEl._wallResizeObserver) {
+    containerEl._wallResizeObserver.disconnect();
+    containerEl._wallResizeObserver = null;
+  }
+  containerEl.innerHTML = `
+    <div class="w-full h-full flex items-center justify-center bg-slate-950 ${isThumb ? '' : 'p-1'}">
+      <div class="relative h-full max-w-full aspect-[415/652] overflow-hidden ${isThumb ? '' : 'rounded-lg shadow-xl'} bg-white">
+        <img src="${WALL_DECAL_TEMPLATE_SRC}" alt="LANIL Wall Decal Template" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+        <div class="wall-card-slot absolute overflow-hidden ${isThumb ? '' : 'shadow-[0_8px_20px_rgba(0,0,0,0.42)]'}"
+             style="left:${WALL_DECAL_BOX.left}%;top:${WALL_DECAL_BOX.top}%;width:${WALL_DECAL_BOX.width}%;height:${WALL_DECAL_BOX.height}%;">
         </div>
       </div>
-    `;
+    </div>
+  `;
+  const slot = containerEl.querySelector('.wall-card-slot');
+  const clone = buildAttachedCardClone();
+  if (!slot || !clone) return;
+  slot.appendChild(clone);
+  const syncSlot = () => {
+    const sw = slot.clientWidth;
+    const sh = slot.clientHeight;
+    if (sw > 0 && sh > 0) {
+      clone.style.transform = `scale(${sw / WALL_DECAL_CARD_W}, ${sh / WALL_DECAL_CARD_H})`;
+    }
+  };
+  requestAnimationFrame(syncSlot);
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(syncSlot);
+    ro.observe(slot);
+    containerEl._wallResizeObserver = ro;
   }
 }
 
@@ -3018,6 +2989,7 @@ function openCardModal(id) {
         fallback.innerHTML = renderAthleteAvatar(a);
         fallback.style.display = 'flex';
       }
+      if (currentCardAthlete === a) updateMerchSlidesForAthlete(a);
     };
   } else {
     cardImg.src = '';
@@ -3027,9 +2999,6 @@ function openCardModal(id) {
       fallback.style.display = 'flex';
     }
   }
-
-  // Update dynamic Wall Decal, 3D Bobblehead Figure, and Merch Thumbnails for this player
-  updateMerchSlidesForAthlete(a);
 
   // School name & mascot banner over player photo (fits full name without cutoff + includes mascot)
   const rawSchool = a.school_name || 'LOUISIANA VARSITY';
@@ -3111,6 +3080,9 @@ function openCardModal(id) {
       sigImg.style.display = 'none';
     }
   }
+
+  // Populate Wall Decal composite after all Collectible Card fields are updated
+  updateMerchSlidesForAthlete(a);
 
   openModal('card-modal');
 }
@@ -3218,6 +3190,7 @@ function useDefaultSignatureScript() {
   if (sigImg) {
     sigImg.style.display = 'none';
   }
+  updateMerchSlidesForAthlete(currentCardAthlete);
   closeModal('sig-modal');
   showToast('✍️ Reverted to authentic facsimile gold script signature.');
 }
@@ -3234,6 +3207,7 @@ function applySignatureToCard() {
     sigImg.src = dataUrl;
     sigImg.style.display = 'block';
   }
+  updateMerchSlidesForAthlete(currentCardAthlete);
   closeModal('sig-modal');
   showToast('✅ Custom autograph applied to ' + currentCardAthlete.full_name + "'s card!");
 }
@@ -3241,9 +3215,58 @@ function applySignatureToCard() {
 // 1-Click Free Digital Card Download (Instagram Story & X)
 // 1-Click Digital Card Download (Free Watermarked Social vs $1.00 Unwatermarked Ultra-HD)
 // Export LANIL Wall Decal as PNG with Collectible Card placed in "Your Logo Here" box
+async function prepareExportCloneImages(rootEl, athlete) {
+  const imgs = Array.from(rootEl.querySelectorAll('img'));
+  await Promise.all(imgs.map((img) => new Promise((resolve) => {
+    const rawSrc = img.getAttribute('src') || '';
+    if (!rawSrc || img.style.display === 'none' || img.classList.contains('hidden')) {
+      return resolve();
+    }
+    const isExternal = /^https?:\/\//i.test(rawSrc) && !rawSrc.startsWith(window.location.origin);
+    if (!isExternal && img.complete && img.naturalWidth > 0) {
+      return resolve();
+    }
+
+    const loadCorsUrl = (url) => new Promise((res, rej) => {
+      const probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      const t = setTimeout(() => rej(new Error('timeout')), 7000);
+      probe.onload = () => { clearTimeout(t); res(url); };
+      probe.onerror = () => { clearTimeout(t); rej(new Error('load error')); };
+      probe.src = url;
+    });
+
+    const tryUrls = isExternal
+      ? ['/api/image-proxy?url=' + encodeURIComponent(rawSrc), rawSrc]
+      : [rawSrc];
+
+    (async () => {
+      for (const candidate of tryUrls) {
+        try {
+          await loadCorsUrl(candidate);
+          img.crossOrigin = 'anonymous';
+          img.src = candidate;
+          return resolve();
+        } catch (_) {}
+      }
+      // Prevent tainted canvas if external asset cannot load with CORS
+      img.style.display = 'none';
+      if (athlete && img.alt && img.alt === athlete.full_name && typeof renderAthleteAvatar === 'function') {
+        const nextEl = img.nextElementSibling;
+        if (nextEl) {
+          nextEl.innerHTML = renderAthleteAvatar(athlete);
+          nextEl.style.display = 'flex';
+        }
+      }
+      resolve();
+    })();
+  })));
+}
+
 async function downloadWallDecal() {
   const a = currentCardAthlete;
-  if (!a) return;
+  const innerCard = document.querySelector('#shareable-card > div');
+  if (!a || !innerCard) return;
   const btn = document.getElementById('btn-download-decal');
   const prevHtml = btn ? btn.innerHTML : '';
   const cleanName = (a.full_name || 'Athlete').replace(/[^a-zA-Z0-9]/g, '-');
@@ -3257,120 +3280,51 @@ async function downloadWallDecal() {
     img.src = src;
   });
 
-  const loadWithProxy = async (src) => {
-    if (!src) return null;
-    const isLocal = src.startsWith('/') || src.startsWith('data:') || src.startsWith(window.location.origin);
-    if (isLocal) {
-      try { return await loadCorsImg(src); } catch (_) { return null; }
-    }
-    try { return await loadCorsImg(src); }
-    catch (_) {
-      try { return await loadCorsImg('/api/image-proxy?url=' + encodeURIComponent(src)); }
-      catch (_2) { return null; }
-    }
-  };
-
-  const roundRectPath = (ctx, x, y, w, h, r) => {
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
-    else ctx.rect(x, y, w, h);
-  };
-
+  let offscreenHost = null;
   try {
+    if (!window.html2canvas) {
+      throw new Error('html2canvas unavailable');
+    }
     setBtnState('<i class="fa-solid fa-spinner fa-spin"></i> <span>Rendering Wall Decal PNG...</span>');
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
-    const isRyder = a.full_name && a.full_name.includes('Ryder Lyons');
-    const bgImg = await loadCorsImg(isRyder ? '/assets/ryder_lyons_wall_decal.jpg' : '/assets/lanil_wall_decal_template.png');
-    const S = 1024;
+    const bgImg = await loadCorsImg(WALL_DECAL_TEMPLATE_SRC);
+    const W = 830, H = 1304; // 2x of 415x652 template
     const canvas = document.createElement('canvas');
-    canvas.width = S; canvas.height = S;
+    canvas.width = W;
+    canvas.height = H;
     const ctx = canvas.getContext('2d');
-    ctx.drawImage(bgImg, 0, 0, S, S);
+    ctx.drawImage(bgImg, 0, 0, W, H);
 
-    if (!isRyder) {
-      // "Your Logo Here" box: left 25.6%, top 16.1%, width 32.2%, height 46.8% (cover)
-      const bx = Math.round(S * 0.256), by = Math.round(S * 0.161), bw = Math.round(S * 0.322), bh = Math.round(S * 0.468);
-      const hasPhoto = a.headshot_url && a.headshot_url.trim() !== '' && !a.headshot_url.includes('unsplash.com');
-      const photoImg = await loadWithProxy(hasPhoto ? a.headshot_url : '');
+    const clone = buildAttachedCardClone();
+    clone.style.transform = 'none';
+    offscreenHost = document.createElement('div');
+    offscreenHost.style.cssText = `position:fixed;left:-99999px;top:0;width:${WALL_DECAL_CARD_W}px;height:${WALL_DECAL_CARD_H}px;pointer-events:none;z-index:-1;overflow:hidden;`;
+    offscreenHost.appendChild(clone);
+    document.body.appendChild(offscreenHost);
 
-      // Card shadow + background
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.45)';
-      ctx.shadowBlur = 24;
-      ctx.shadowOffsetY = 10;
-      ctx.fillStyle = '#0b1220';
-      roundRectPath(ctx, bx, by, bw, bh, 10);
-      ctx.fill();
-      ctx.restore();
+    await prepareExportCloneImages(clone, a);
 
-      // Card body
-      ctx.save();
-      roundRectPath(ctx, bx, by, bw, bh, 10);
-      ctx.clip();
-      const grad = ctx.createLinearGradient(bx, by, bx, by + bh);
-      grad.addColorStop(0, '#111827'); grad.addColorStop(0.5, '#0b1220'); grad.addColorStop(1, '#050914');
-      ctx.fillStyle = grad;
-      ctx.fillRect(bx, by, bw, bh);
+    const cardCanvas = await window.html2canvas(clone, {
+      scale: 3,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: '#090d16',
+      width: WALL_DECAL_CARD_W,
+      height: WALL_DECAL_CARD_H
+    });
 
-      // Top bar
-      ctx.fillStyle = 'rgba(251,191,36,0.2)';
-      ctx.fillRect(bx, by + bh * 0.075, bw, 1);
-      ctx.fillStyle = '#fcd34d';
-      ctx.font = '900 ' + Math.round(bh * 0.045) + 'px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText('LANIL', bx + bw * 0.05, by + bh * 0.042);
-      ctx.fillStyle = '#fde68a';
-      ctx.font = '700 ' + Math.round(bh * 0.03) + 'px ui-monospace, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText('#LA', bx + bw * 0.95, by + bh * 0.042);
+    const bx = Math.round(W * (WALL_DECAL_BOX.left / 100));
+    const by = Math.round(H * (WALL_DECAL_BOX.top / 100));
+    const bw = Math.round(W * (WALL_DECAL_BOX.width / 100));
+    const bh = Math.round(H * (WALL_DECAL_BOX.height / 100));
 
-      // School
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 ' + Math.round(bh * 0.034) + 'px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText((a.school_name || 'LOUISIANA').toUpperCase().slice(0, 28), bx + bw / 2, by + bh * 0.115, bw * 0.9);
-
-      // Photo area
-      const px = bx + bw * 0.05, py = by + bh * 0.145, pw = bw * 0.9, ph = bh * 0.52;
-      ctx.save();
-      roundRectPath(ctx, px, py, pw, ph, 6);
-      ctx.clip();
-      if (photoImg && photoImg.naturalWidth > 0) {
-        const scale = Math.max(pw / photoImg.naturalWidth, ph / photoImg.naturalHeight);
-        const dw = photoImg.naturalWidth * scale, dh = photoImg.naturalHeight * scale;
-        ctx.drawImage(photoImg, px + (pw - dw) / 2, py, dw, dh);
-      } else {
-        ctx.fillStyle = '#1e293b'; ctx.fillRect(px, py, pw, ph);
-        ctx.fillStyle = '#fbbf24'; ctx.font = '900 ' + Math.round(bh * 0.12) + 'px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const initials = (a.full_name || 'LA').split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
-        ctx.fillText(initials, px + pw/2, py + ph/2);
-      }
-      ctx.restore();
-      ctx.strokeStyle = 'rgba(251,191,36,0.55)'; ctx.lineWidth = 2;
-      roundRectPath(ctx, px, py, pw, ph, 6); ctx.stroke();
-
-      // Name/pos/class/stats
-      const tx = bx + bw * 0.05;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + Math.round(bh * 0.046) + 'px Inter, system-ui, sans-serif';
-      ctx.fillText((a.full_name || 'Athlete').toUpperCase().slice(0, 22), tx, by + bh * 0.73, bw * 0.9);
-      const posTitle = (typeof getFullPositionTitle === 'function') ? getFullPositionTitle(a.position, a.primary_sport) : (a.position || 'Athlete');
-      ctx.fillStyle = '#fcd34d'; ctx.font = '800 ' + Math.round(bh * 0.032) + 'px Inter, system-ui, sans-serif';
-      ctx.fillText(String(posTitle).toUpperCase().slice(0, 26), tx, by + bh * 0.775, bw * 0.9);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = '700 ' + Math.round(bh * 0.026) + 'px Inter, system-ui, sans-serif';
-      ctx.fillText('CLASS ' + (a.grad_year || ''), tx, by + bh * 0.825);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '600 ' + Math.round(bh * 0.022) + 'px Inter, system-ui, sans-serif';
-      const statText = cleanScoutingText(a.season_stats_summary || '').split('|')[0].trim() || 'Verified Athlete Profile';
-      ctx.fillText(statText.slice(0, 34), tx, by + bh * 0.865, bw * 0.9);
-
-      ctx.restore(); // clip
-
-      // Card border
-      ctx.strokeStyle = 'rgba(251,191,36,0.65)'; ctx.lineWidth = 3;
-      roundRectPath(ctx, bx, by, bw, bh, 10); ctx.stroke();
-    }
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 8;
+    ctx.drawImage(cardCanvas, bx, by, bw, bh);
+    ctx.restore();
 
     const link = document.createElement('a');
     link.download = 'LANIL-WallDecal-' + cleanName + '.png';
@@ -3384,70 +3338,94 @@ async function downloadWallDecal() {
     console.error('Wall Decal export failed:', err);
     if (typeof showToast === 'function') showToast('Could not export Wall Decal PNG.');
     if (btn) btn.innerHTML = prevHtml;
+  } finally {
+    if (offscreenHost && offscreenHost.parentNode) {
+      offscreenHost.parentNode.removeChild(offscreenHost);
+    }
   }
 }
-
-
 
 async function downloadCard(isUnwatermarked = false) {
   const cardEl = document.getElementById('shareable-card');
   if (!cardEl) return;
-  const athleteName = currentCardAthlete ? currentCardAthlete.full_name : 'Athlete';
+  const a = currentCardAthlete;
+  const athleteName = a ? a.full_name : 'Athlete';
   const cleanName = athleteName.replace(/[^a-zA-Z0-9]/g, '-');
   const btn = document.getElementById('btn-download-card');
-  
-  // Elements that toggle between watermarked social and unwatermarked pro
-  const watermarkEl = document.getElementById('card-watermark-text');
-  const proBadgeEl = document.getElementById('card-pro-badge');
-  
-  if (isUnwatermarked) {
-    if (watermarkEl) watermarkEl.style.display = 'none';
-    if (proBadgeEl) proBadgeEl.style.display = 'inline-flex';
-  } else {
-    if (watermarkEl) watermarkEl.style.display = 'inline-block';
-    if (proBadgeEl) proBadgeEl.style.display = 'none';
-  }
+  const prevHtml = btn ? btn.innerHTML : '';
 
-  if (window.html2canvas) {
-    try {
-      if (btn && !isUnwatermarked) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating 9:16 Card...';
-      const canvas = await html2canvas(cardEl, {
-        scale: isUnwatermarked ? 3 : 2,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: null
-      });
+  let offscreenHost = null;
+  try {
+    if (!window.html2canvas) {
+      throw new Error('html2canvas unavailable');
+    }
+    if (btn && !isUnwatermarked) {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Generating Social Card PNG...</span>';
+    }
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
-      // Restore elements back after capture
-      if (watermarkEl) watermarkEl.style.display = 'inline-block';
-      if (proBadgeEl) proBadgeEl.style.display = 'none';
-
-      const link = document.createElement('a');
-      link.download = isUnwatermarked ? 'LANIL-ProCard-' + cleanName + '-4K.png' : 'LANIL-TradingCard-' + cleanName + '.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-
-      if (btn && !isUnwatermarked) {
-        btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> Free Card Downloaded!';
-        setTimeout(() => {
-          btn.innerHTML = '<i class="fa-solid fa-arrow-down-to-bracket text-sm"></i> <span>Download Free Social Card (Instagram Story & X)</span>';
-        }, 3000);
-      }
-
-      if (isUnwatermarked) {
-        showToast('🌟 Ultra-HD Pro Card (Unwatermarked 4K) Downloaded! Thank you for supporting Louisiana athletics.');
-      } else {
-        showToast('📥 Free 9:16 Social Card downloaded! Ready for Instagram Stories, X & sports group chats.');
-      }
-      return;
-    } catch (e) {
-      console.warn('html2canvas canvas export note:', e);
+    const cardWidth = cardEl.offsetWidth > 0 ? cardEl.offsetWidth : 340;
+    const clone = cardEl.cloneNode(true);
+    const watermarkEl = clone.querySelector('#card-watermark-text');
+    const proBadgeEl = clone.querySelector('#card-pro-badge');
+    if (isUnwatermarked) {
+      if (watermarkEl) watermarkEl.style.display = 'none';
+      if (proBadgeEl) proBadgeEl.style.display = 'inline-flex';
+    } else {
       if (watermarkEl) watermarkEl.style.display = 'inline-block';
       if (proBadgeEl) proBadgeEl.style.display = 'none';
     }
-  }
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    clone.style.width = cardWidth + 'px';
 
-  showToast('📸 Card Snapshot Ready! Long-press or right-click the card preview to save to your photos.');
+    offscreenHost = document.createElement('div');
+    offscreenHost.style.cssText = `position:fixed;left:-99999px;top:0;width:${cardWidth}px;pointer-events:none;z-index:-1;`;
+    offscreenHost.appendChild(clone);
+    document.body.appendChild(offscreenHost);
+
+    await prepareExportCloneImages(clone, a);
+
+    const canvas = await window.html2canvas(clone, {
+      scale: isUnwatermarked ? 3 : 2,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: null,
+      width: cardWidth
+    });
+
+    const link = document.createElement('a');
+    link.download = isUnwatermarked ? 'LANIL-ProCard-' + cleanName + '-4K.png' : 'LANIL-SocialCard-' + cleanName + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    if (btn && !isUnwatermarked) {
+      btn.innerHTML = '<i class="fa-solid fa-check text-slate-950"></i> <span>Social Card Downloaded!</span>';
+      setTimeout(() => {
+        if (btn) {
+          btn.innerHTML = prevHtml;
+          btn.disabled = false;
+        }
+      }, 3000);
+    }
+
+    if (isUnwatermarked) {
+      showToast('🌟 Ultra-HD Pro Card (Unwatermarked 4K) Downloaded! Thank you for supporting Louisiana athletics.');
+    } else {
+      showToast('📥 Free Social Card downloaded! Ready for Instagram Stories, X & sports group chats.');
+    }
+  } catch (e) {
+    console.warn('Card export error:', e);
+    if (btn && !isUnwatermarked) {
+      btn.innerHTML = prevHtml;
+      btn.disabled = false;
+    }
+    showToast('Could not generate card PNG automatically. Please try again.');
+  } finally {
+    if (offscreenHost && offscreenHost.parentNode) {
+      offscreenHost.parentNode.removeChild(offscreenHost);
+    }
+  }
 }
 
 function shareCardToTwitter() {
@@ -3507,16 +3485,6 @@ function openMerchOrder(type) {
       <option value="9.99">Single Collector's Card (In Acrylic Magnetic Case) - $9.99</option>
       <option value="24.99">5-Pack Family & Booster Bundle (5 Cards + Cases) - $24.99</option>
       <option value="44.99">10-Pack Team / Sponsor Pack (10 Cards + Cases) - $44.99</option>
-    `;
-  } else if (type === 'bobblehead') {
-    defaultPrice = "65.00";
-    document.getElementById('merch-title').textContent = "3D ACTION FIGURE: " + currentCardAthlete.full_name.toUpperCase();
-    document.getElementById('merch-subtitle').textContent = "3D figure from athlete's headshot in official team uniform with collectible display";
-    iconEl.innerHTML = getThemedMerchBadge('border-purple-400');
-    optSelect.innerHTML = `
-      <option value="65.00">Custom 3D Printed Bobblehead (7" Figure in Team Jersey + Base) - $65.00</option>
-      <option value="79.99">Collector's Blister Pack Edition (With Accessories & Custom Backing Card) - $79.99</option>
-      <option value="119.99">2-Pack Player & Parent Keepsake Bundle - $119.99</option>
     `;
   } else {
     defaultPrice = "39.99";
@@ -3629,7 +3597,6 @@ function handleMerchCheckout(e) {
   if (activeMerchType === 'digital-pro') item = 'Ultra-HD Pro Digital Card (4K Unwatermarked)';
   else if (activeMerchType === 'card') item = 'LANIL Collector Card';
   else if (activeMerchType === 'poster') item = 'Custom Peel & Stick Poster Decal';
-  else if (activeMerchType === 'bobblehead') item = 'Custom 3D Printed Bobblehead Figure';
 
   alert('🎉 Order Initialized for ' + currentCardAthlete.full_name + '!' +
         '\n\nItem: ' + item +

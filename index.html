@@ -236,10 +236,6 @@
           <span>🏷️ Wall Decal</span>
           <span class="px-1 py-0.2 rounded bg-emerald-500/30 text-emerald-300 text-[8px] font-bold uppercase">$39.99</span>
         </button>
-        <button type="button" onclick="setMerchSlide(2)" id="merch-tab-2" class="merch-tab-btn px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-medium text-[11px] sm:text-xs transition flex items-center gap-1.5 border border-white/5">
-          <span>🧍 3D Figure</span>
-          <span class="px-1 py-0.2 rounded bg-purple-500/30 text-purple-300 text-[8px] font-bold uppercase">$65.00</span>
-        </button>
       </div>
 
       <!-- Side Slider Wrapper with Nav Arrows -->
@@ -384,32 +380,7 @@
           </div>
         </div><!-- End of #merch-slide-1 -->
 
-        <!-- SLIDE 3: Custom 3D Athlete Figure & Bobblehead (Slide 8 Blister Pack) ($65.00) -->
-        <div id="merch-slide-2" class="merch-slide hidden shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
-          <div class="relative rounded-2xl bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0] p-3 text-left border-[5px] border-purple-500/70 shadow-2xl">
-            <div class="relative rounded-xl bg-gradient-to-b from-[#090d16] via-[#10172a] to-[#040711] border-2 border-purple-400/80 p-3 overflow-hidden flex flex-col justify-between aspect-[9/14] text-white">
-              <div class="flex items-center justify-between border-b border-purple-400/30 pb-2 mb-2 relative z-10">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <div class="w-6 h-6 rounded bg-gradient-to-br from-purple-400 to-indigo-600 text-white font-athletic font-extrabold flex items-center justify-center text-xs shadow-sm border border-purple-300 shrink-0">3D</div>
-                  <div class="min-w-0">
-                    <span id="merch-figure-header-title" class="font-athletic text-xs font-bold text-amber-300 tracking-wider block leading-none truncate">3D ACTION FIGURE</span>
-                    <span class="text-[8px] text-slate-400 uppercase font-semibold block leading-none truncate">Blister Pack Keepsake</span>
-                  </div>
-                </div>
-              </div>
 
-              <!-- 3D Figure Photo Frame -->
-              <div id="merch-figure-frame" class="relative w-full flex-1 rounded-xl overflow-hidden border-2 border-purple-400/60 bg-slate-950 shadow-inner my-1 flex items-center justify-center bg-slate-950/60">
-                <div class="w-full h-full flex items-center justify-center bg-slate-900/60 text-slate-500 text-xs">Select athlete</div>
-              </div>
-
-              <div class="pt-2 border-t border-purple-400/30 text-center relative z-10">
-                <div id="merch-figure-footer-title" class="font-athletic text-sm font-bold text-purple-300 uppercase leading-none truncate">3D ACTION FIGURE</div>
-                <div class="text-[8px] text-slate-400 uppercase tracking-widest mt-0.5">Includes Varsity Uniform, Helmet & MVP Trophy</div>
-              </div>
-            </div>
-          </div>
-        </div><!-- End of #merch-slide-2 -->
 
       </div><!-- End of .relative.mx-auto.max-w-[340px] -->
 
@@ -418,10 +389,9 @@
         <div class="flex items-center gap-1.5">
           <span onclick="setMerchSlide(0)" class="merch-dot w-2.5 h-2.5 rounded-full bg-amber-400 transition cursor-pointer"></span>
           <span onclick="setMerchSlide(1)" class="merch-dot w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-500 transition cursor-pointer"></span>
-          <span onclick="setMerchSlide(2)" class="merch-dot w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-500 transition cursor-pointer"></span>
         </div>
         <div class="flex items-center gap-2">
-          <span id="merch-slide-caption" class="text-[11px] font-medium text-amber-300">1 of 3: Authentic Playing Card ($9.99)</span>
+          <span id="merch-slide-caption" class="text-[11px] font-medium text-amber-300">1 of 2: Authentic Playing Card ($9.99)</span>
           <div class="hidden sm:flex items-center gap-1 bg-slate-900/80 px-1.5 py-0.5 rounded-full border border-white/10" title="Custom Athlete Skin Tone">
             <button type="button" onclick="setAthleteSkinTone('fair')" class="w-3 h-3 rounded-full border border-white/40 shadow hover:scale-125 transition" style="background:#f5d0b5" title="Fair Tone"></button>
             <button type="button" onclick="setAthleteSkinTone('medium')" class="w-3 h-3 rounded-full border border-white/40 shadow hover:scale-125 transition" style="background:#c68b59" title="Medium Tan"></button>
@@ -482,22 +452,6 @@
         </div>
       </div>
 
-      <!-- Action Panel for Slide 2 (Custom 3D Athlete Figure $65.00) -->
-      <div id="merch-action-2" class="merch-action-panel hidden mt-4 space-y-2.5">
-        <button id="btn-download-figure" onclick="downloadActionFigure()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-bold text-xs shadow transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-download text-sm"></i>
-          <span id="btn-download-figure-label">Download Action Figure PNG (Free)</span>
-        </button>
-        <button onclick="openMerchOrder('bobblehead')" class="w-full py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-900/30 transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-cube text-sm"></i>
-          <span id="btn-order-figure-label">Order Custom 3D Athlete Figure & Bobblehead ($65.00)</span>
-        </button>
-        <div class="p-2.5 rounded-xl bg-slate-800/80 border border-purple-500/30 text-[11px] text-slate-300 flex items-center justify-between">
-          <span class="text-purple-300 font-semibold"><i class="fa-solid fa-hand-holding-dollar"></i> Rev-Share:</span>
-          <span>20% Direct Athlete Royalty + 10% School Booster Fund</span>
-        </div>
-      </div>
-
       <!-- Premium Merchandising & Physical Purchases (Ordered by Price: $9.99 -> $39.99 -> $65.00) -->
       <div class="mt-6 pt-5 border-t border-white/10 text-left space-y-3">
         <div class="flex items-center justify-between">
@@ -554,28 +508,6 @@
           </button>
         </div>
 
-        <!-- Option C: Custom 3D Athlete Figure & Bobblehead ($65.00) -->
-        <div onclick="setMerchSlide(2)" class="bg-slate-800/60 rounded-xl p-3.5 border border-white/5 hover:border-purple-400/40 transition flex items-center justify-between gap-3 cursor-pointer group">
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="merch-thumb-figure-container" class="w-14 h-14 rounded-xl overflow-hidden border border-purple-500/50 shadow-md shrink-0 group-hover:scale-105 transition bg-slate-900 flex items-center justify-center">
-              <i class="fa-solid fa-cube text-purple-400 text-xl"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h5 id="merch-list-name-figure" class="font-bold text-white text-xs group-hover:text-purple-300 transition">Custom 3D Athlete Figure & Bobblehead</h5>
-                <span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[9px] font-bold uppercase leading-none">Option 3</span>
-              </div>
-              <p class="text-[11px] text-slate-400">Team jersey &bull; Blister pack or weighted base</p>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-xs font-bold text-emerald-400">$65.00</span>
-                <span class="text-[10px] text-slate-500">| 7" Polyresin &bull; Hand-Detailed &bull; Collector's Box</span>
-              </div>
-            </div>
-          </div>
-          <button onclick="event.stopPropagation(); openMerchOrder('bobblehead')" class="px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition shrink-0 flex items-center gap-1.5 shadow-md shadow-purple-900/30">
-            <i class="fa-solid fa-cube"></i> Order Figure
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -2847,9 +2779,8 @@ function setMerchSlide(idx) {
   const athleteName = (currentCardAthlete && currentCardAthlete.full_name) ? currentCardAthlete.full_name : 'Custom Athlete';
 
   const titles = [
-    `1 of 3: ${athleteName} Playing Card ($9.99)`,
-    `2 of 3: ${athleteName} Peel & Stick Wall Decal ($39.99)`,
-    `3 of 3: ${athleteName} 3D Action Figure & Bobblehead ($65.00)`
+    `1 of 2: ${athleteName} Playing Card ($9.99)`,
+    `2 of 2: ${athleteName} Peel & Stick Wall Decal ($39.99)`
   ];
 
   slides.forEach((s, i) => {
@@ -2892,11 +2823,11 @@ function setMerchSlide(idx) {
 }
 
 function nextMerchSlide() {
-  setMerchSlide((currentMerchSlide + 1) % 3);
+  setMerchSlide((currentMerchSlide + 1) % 2);
 }
 
 function prevMerchSlide() {
-  setMerchSlide((currentMerchSlide + 2) % 3);
+  setMerchSlide((currentMerchSlide + 1) % 2);
 }
 
 const ATHLETE_SKIN_PALETTE = {
@@ -2936,10 +2867,8 @@ function setAthleteSkinTone(key) {
 function updateMerchSlidesForAthlete(a) {
   if (!a) return;
   const decalFrame = document.getElementById('merch-decal-frame');
-  const figureFrame = document.getElementById('merch-figure-frame');
   const thumbCard = document.getElementById('merch-thumb-card-container');
   const thumbDecal = document.getElementById('merch-thumb-decal-container');
-  const thumbFigure = document.getElementById('merch-thumb-figure-container');
 
   const isRyder = a.full_name && a.full_name.includes('Ryder Lyons');
   const hasPhoto = a.headshot_url && a.headshot_url.trim() !== '' && !a.headshot_url.includes('unsplash.com');
@@ -2950,21 +2879,10 @@ function updateMerchSlidesForAthlete(a) {
   const posTitle = (typeof getFullPositionTitle === 'function') ? getFullPositionTitle(a.position, a.primary_sport) : (a.position || 'Athlete');
 
   // Dynamic slide headers, footers, buttons, and captions
-  const figureHeaderTitle = document.getElementById('merch-figure-header-title');
-  if (figureHeaderTitle) figureHeaderTitle.textContent = '3D ACTION FIGURE';
-  const figureFooterTitle = document.getElementById('merch-figure-footer-title');
-  if (figureFooterTitle) figureFooterTitle.textContent = `${a.full_name.toUpperCase()} 3D ACTION FIGURE`;
-
   const decalHeaderTitle = document.getElementById('merch-decal-header-title');
   if (decalHeaderTitle) decalHeaderTitle.textContent = `${a.full_name.toUpperCase()} WALL DECAL`;
   const decalFooterTitle = document.getElementById('merch-decal-footer-title');
-  if (decalFooterTitle) decalFooterTitle.textContent = `${a.full_name.toUpperCase()} 6-MIL MATTE VINYL DECAL`;
-
-  const btnDownloadFigureLabel = document.getElementById('btn-download-figure-label');
-  if (btnDownloadFigureLabel) btnDownloadFigureLabel.textContent = `Download ${a.full_name} Action Figure PNG (Free)`;
-
-  const btnOrderFigureLabel = document.getElementById('btn-order-figure-label');
-  if (btnOrderFigureLabel) btnOrderFigureLabel.textContent = `Order ${a.full_name} 3D Action Figure & Bobblehead ($65.00)`;
+  if (decalFooterTitle) decalFooterTitle.textContent = `${a.full_name.toUpperCase()} COLLECTIBLE CARD WALL DECAL`;
 
   const btnDownloadDecalLabel = document.getElementById('btn-download-decal-label');
   if (btnDownloadDecalLabel) btnDownloadDecalLabel.textContent = `Download ${a.full_name} Wall Decal Preview (Free)`;
@@ -2979,18 +2897,14 @@ function updateMerchSlidesForAthlete(a) {
   if (merchListNameCard) merchListNameCard.textContent = `${a.full_name} Collector's Card ($9.99)`;
 
   const merchListNameDecal = document.getElementById('merch-list-name-decal');
-  if (merchListNameDecal) merchListNameDecal.textContent = `${a.full_name} Custom Peel & Stick Poster (Vinyl Wall Decal)`;
-
-  const merchListNameFigure = document.getElementById('merch-list-name-figure');
-  if (merchListNameFigure) merchListNameFigure.textContent = `${a.full_name} 3D Athlete Figure & Bobblehead ($65.00)`;
+  if (merchListNameDecal) merchListNameDecal.textContent = `${a.full_name} Custom Wall Decal (Collectible Card)`;
 
   // Update caption for currently active slide
   const captionEl = document.getElementById('merch-slide-caption');
   if (captionEl) {
     const titles = [
-      `1 of 3: ${a.full_name} Playing Card ($9.99)`,
-      `2 of 3: ${a.full_name} Peel & Stick Wall Decal ($39.99)`,
-      `3 of 3: ${a.full_name} 3D Action Figure & Bobblehead ($65.00)`
+      `1 of 2: ${a.full_name} Playing Card ($9.99)`,
+      `2 of 2: ${a.full_name} Wall Decal ($39.99)`
     ];
     captionEl.textContent = titles[currentMerchSlide] || titles[0];
   }
@@ -2999,34 +2913,49 @@ function updateMerchSlidesForAthlete(a) {
     ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover">`
     : renderAthleteAvatar(a);
 
-  // 1. SLIDE 1: Wall Decal Frame (Ryder-specific asset; others use template + Player Hero Image)
+  // 1. SLIDE 1: Wall Decal Frame — Collectible Card placed in "Your Logo Here" box
   if (decalFrame) {
-    const decalSportEmoji = (typeof getSportIcon === 'function' && a.primary_sport) ? getSportIcon(a.primary_sport) : '🏈';
     if (isRyder) {
       decalFrame.innerHTML = `<img src="/assets/ryder_lyons_wall_decal.jpg" alt="Ryder Lyons Wall Decal" class="w-full h-full object-contain">`;
     } else {
-      const decalPhotoEl = photoSrc
+      const cardPhoto = photoSrc
         ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover" style="object-position:top center;">`
         : `<div class="w-full h-full">${renderAthleteAvatar(a)}</div>`;
+      const safeName = escapeHtml(a.full_name || 'Athlete');
+      const safePos = escapeHtml(getFullPositionTitle(a.position, a.primary_sport) || a.position || 'Athlete');
+      const safeSchool = escapeHtml(a.school_name || 'Louisiana');
+      const safeClass = escapeHtml(String(a.grad_year || ''));
+      const safeStats = escapeHtml(cleanScoutingText(a.season_stats_summary || '').split('|')[0].trim() || 'Verified Athlete Profile');
 
       decalFrame.innerHTML = `
         <div class="w-full h-full flex items-center justify-center bg-slate-950 p-1">
           <div class="relative w-full max-h-full aspect-square bg-slate-900 overflow-hidden rounded-xl shadow-xl" style="container-type:inline-size;">
-            <img src="/assets/lanil_wall_decal.jpg" alt="Wall Decal Template" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+            <img src="/assets/lanil_wall_decal_template.png" alt="LANIL Wall Decal Template" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
 
-            <!-- Fathead-style die-cut vinyl sticker frame -->
-            <div class="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 w-[56%] h-[68%] rounded-2xl overflow-hidden bg-slate-900 ring-[3px] ring-white/95 shadow-[0_14px_30px_rgba(0,0,0,0.75)]">
-              ${decalPhotoEl}
-            </div>
-
-            <!-- Bonus sport decal badge -->
-            <div class="absolute z-10 select-none drop-shadow-lg" style="right:15%;top:11%;font-size:clamp(16px,7cqw,26px);line-height:1;">
-              ${decalSportEmoji}
-            </div>
-
-            <!-- Vinyl nameplate strip -->
-            <div class="absolute bottom-[5.5%] left-1/2 -translate-x-1/2 max-w-[86%] px-3 py-1 rounded-md bg-slate-950/90 border border-emerald-400/70 text-emerald-200 font-extrabold uppercase tracking-wider truncate shadow-lg" style="font-size:clamp(8px,3.1cqw,11px);">
-              ${escapeHtml(a.full_name||'')} &bull; ${escapeHtml(posTitle||'')}
+            <!-- Collectible Card placed in "Your Logo Here" (cover) -->
+            <div class="absolute overflow-hidden rounded-[6px] shadow-[0_10px_24px_rgba(0,0,0,0.45)] border border-amber-400/60 bg-slate-950"
+                 style="left:25.6%;top:16.1%;width:32.2%;height:46.8%;">
+              <div class="w-full h-full flex flex-col bg-gradient-to-b from-[#111827] via-[#0b1220] to-[#050914] text-white">
+                <div class="flex items-center justify-between px-[4%] pt-[3%] pb-[2%] border-b border-amber-400/30">
+                  <span class="font-athletic font-extrabold text-amber-300 leading-none" style="font-size:clamp(5px,2.4cqw,9px);">LANIL</span>
+                  <span class="font-mono text-amber-200/90 leading-none" style="font-size:clamp(4px,1.8cqw,7px);">#LA</span>
+                </div>
+                <div class="px-[4%] py-[2%] text-center">
+                  <div class="font-athletic font-bold uppercase text-white truncate leading-tight" style="font-size:clamp(4px,2cqw,8px);">${safeSchool}</div>
+                </div>
+                <div class="mx-[4%] flex-1 min-h-0 rounded-[4px] overflow-hidden border border-amber-400/50 bg-slate-900">
+                  ${cardPhoto}
+                </div>
+                <div class="px-[4%] pt-[2%] pb-[3%]">
+                  <div class="font-athletic font-bold text-white truncate leading-tight" style="font-size:clamp(5px,2.8cqw,10px);">${safeName}</div>
+                  <div class="font-athletic font-bold uppercase text-amber-300 truncate leading-tight" style="font-size:clamp(4px,2cqw,7px);">${safePos}</div>
+                  <div class="flex items-center justify-between mt-[2%]">
+                    <span class="text-slate-300 uppercase leading-none" style="font-size:clamp(3px,1.6cqw,6px);">Class ${safeClass}</span>
+                    <span class="text-amber-300 font-bold leading-none" style="font-size:clamp(3px,1.6cqw,6px);">★</span>
+                  </div>
+                  <div class="text-slate-400 truncate leading-tight mt-[1%]" style="font-size:clamp(3px,1.4cqw,5px);">${safeStats}</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -3034,52 +2963,6 @@ function updateMerchSlidesForAthlete(a) {
     }
   }
 
-  // 2. SLIDE 2: LANIL Action Figure — accurate template composite (pixel blueprint 415x652)
-  if (figureFrame) {
-    const figSportEmoji = (typeof getSportIcon === 'function' && a.primary_sport) ? getSportIcon(a.primary_sport) : '🏈';
-    if (isRyder) {
-      figureFrame.innerHTML = `<img src="/assets/ryder_lyons_custom_figure.jpg" alt="Ryder Lyons 3D Action Figure" class="w-full h-full object-contain">`;
-    } else {
-      const photoEl = photoSrc
-        ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover" style="object-position:top center;">`
-        : `<div class="w-full h-full">${renderAthleteAvatar(a)}</div>`;
-
-      figureFrame.innerHTML = `
-        <div class="w-full h-full flex items-center justify-center bg-slate-950 p-1">
-          <div class="relative h-full max-w-full aspect-[415/652] bg-white overflow-hidden rounded-lg shadow-xl" style="isolation:isolate;container-type:inline-size;">
-
-            <!-- Layer 1: Player photo in blister window zone -->
-            <div class="absolute z-0 overflow-hidden bg-slate-100" style="left:4.8%;top:4.6%;width:90.4%;height:72.1%;">
-              ${photoEl}
-            </div>
-
-            <!-- Layer 2: Template overlay — multiply on bg-white preserves white frame & gray nameplate -->
-            <img src="/assets/lanil_action_figure_template.png"
-                 alt="LANIL Action Figure"
-                 class="absolute inset-0 w-full h-full object-fill pointer-events-none z-10"
-                 style="mix-blend-mode:multiply;"
-                 onerror="this.style.display='none'">
-
-            <!-- Layer 3: Sport icon (bottom-right of player zone) -->
-            <div class="absolute z-20 select-none drop-shadow-lg"
-                 style="right:7%;bottom:27.9%;font-size:clamp(18px,7.5cqw,28px);line-height:1;">
-              ${figSportEmoji}
-            </div>
-
-            <!-- Layer 4: Player name in nameplate strip (centered, high-contrast) -->
-            <div class="absolute z-20 left-[4%] right-[4%] flex items-center justify-center rounded-sm bg-white/90 shadow-sm px-1.5"
-                 style="top:93.6%;height:3.6%;">
-              <span class="w-full text-center font-black uppercase tracking-wider truncate leading-none text-slate-950"
-                    style="font-size:clamp(8px,3.2cqw,11px);">
-                ${escapeHtml(a.full_name||'')}
-              </span>
-            </div>
-
-          </div>
-        </div>
-      `;
-    }
-  }
 
   // Merch selector thumbnails below slider (exact duplicates of slide imagery)
   const thumbHero = photoSrc
@@ -3094,18 +2977,12 @@ function updateMerchSlidesForAthlete(a) {
       ? `<img src="/assets/ryder_lyons_wall_decal.jpg" alt="Ryder Lyons Wall Decal" class="w-full h-full object-cover">`
       : `
       <div class="w-full h-full relative bg-slate-900 overflow-hidden">
-        <img src="/assets/lanil_wall_decal.jpg" alt="Wall Decal" class="absolute inset-0 w-full h-full object-cover opacity-95">
-        <div class="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-[60%] h-[70%] rounded-[3px] overflow-hidden bg-slate-900/30">${thumbHero}</div>
+        <img src="/assets/lanil_wall_decal_template.png" alt="Wall Decal" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute overflow-hidden rounded-[2px] border border-amber-400/60 bg-slate-950" style="left:25.6%;top:16.1%;width:32.2%;height:46.8%;">
+          ${thumbHero}
+        </div>
       </div>
     `;
-  }
-  if (thumbFigure) {
-    thumbFigure.innerHTML = isRyder
-      ? `<img src="/assets/ryder_lyons_custom_figure.jpg" alt="Ryder Lyons Action Figure" class="w-full h-full object-cover">`
-      : `<div class="w-full h-full relative bg-white overflow-hidden" style="isolation:isolate;">
-          <div class="absolute z-0 overflow-hidden" style="left:4.8%;top:4.6%;width:90.4%;height:72.1%;">${thumbHero}</div>
-          <img src="/assets/lanil_action_figure_template.png" class="absolute inset-0 w-full h-full object-contain pointer-events-none z-10" style="mix-blend-mode:multiply;" onerror="this.style.display='none'">
-        </div>`;
   }
 }
 
@@ -3363,8 +3240,7 @@ function applySignatureToCard() {
 
 // 1-Click Free Digital Card Download (Instagram Story & X)
 // 1-Click Digital Card Download (Free Watermarked Social vs $1.00 Unwatermarked Ultra-HD)
-// Export LANIL Action Figure Composite as a 2x Retina PNG (830x1304)
-// Export LANIL Peel & Stick Wall Decal Preview as 1024x1024 PNG
+// Export LANIL Wall Decal as PNG with Collectible Card placed in "Your Logo Here" box
 async function downloadWallDecal() {
   const a = currentCardAthlete;
   if (!a) return;
@@ -3394,116 +3270,106 @@ async function downloadWallDecal() {
     }
   };
 
+  const roundRectPath = (ctx, x, y, w, h, r) => {
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+    else ctx.rect(x, y, w, h);
+  };
+
   try {
     setBtnState('<i class="fa-solid fa-spinner fa-spin"></i> <span>Rendering Wall Decal PNG...</span>');
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
     const isRyder = a.full_name && a.full_name.includes('Ryder Lyons');
+    const bgImg = await loadCorsImg(isRyder ? '/assets/ryder_lyons_wall_decal.jpg' : '/assets/lanil_wall_decal_template.png');
     const S = 1024;
     const canvas = document.createElement('canvas');
-    canvas.width = S;
-    canvas.height = S;
+    canvas.width = S; canvas.height = S;
     const ctx = canvas.getContext('2d');
+    ctx.drawImage(bgImg, 0, 0, S, S);
 
-    if (isRyder) {
-      const rImg = await loadCorsImg('/assets/ryder_lyons_wall_decal.jpg');
-      ctx.drawImage(rImg, 0, 0, S, S);
-    } else {
-      const bgImg = await loadCorsImg('/assets/lanil_wall_decal.jpg');
-      ctx.drawImage(bgImg, 0, 0, S, S);
-
-      // Die-cut photo frame: centered at x=50%, y=47%, w=56%, h=68%
-      const fw = Math.round(S * 0.56);
-      const fh = Math.round(S * 0.68);
-      const fx = Math.round((S - fw) / 2);
-      const fy = Math.round(S * 0.47 - fh / 2);
-
+    if (!isRyder) {
+      // "Your Logo Here" box: left 25.6%, top 16.1%, width 32.2%, height 46.8% (cover)
+      const bx = Math.round(S * 0.256), by = Math.round(S * 0.161), bw = Math.round(S * 0.322), bh = Math.round(S * 0.468);
       const hasPhoto = a.headshot_url && a.headshot_url.trim() !== '' && !a.headshot_url.includes('unsplash.com');
       const photoImg = await loadWithProxy(hasPhoto ? a.headshot_url : '');
 
+      // Card shadow + background
       ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
-      ctx.shadowBlur = 32;
-      ctx.shadowOffsetY = 14;
-      ctx.fillStyle = '#0f172a';
-      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 28); ctx.fill(); }
-      else { ctx.fillRect(fx, fy, fw, fh); }
-      ctx.restore();
-
-      ctx.save();
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(fx, fy, fw, fh, 28);
-      else ctx.rect(fx, fy, fw, fh);
-      ctx.clip();
-
-      if (photoImg && photoImg.naturalWidth > 0) {
-        const scale = Math.max(fw / photoImg.naturalWidth, fh / photoImg.naturalHeight);
-        const dw = photoImg.naturalWidth * scale;
-        const dh = photoImg.naturalHeight * scale;
-        ctx.drawImage(photoImg, fx + (fw - dw) / 2, fy, dw, dh);
-      } else {
-        const grad = ctx.createLinearGradient(fx, fy, fx, fy + fh);
-        grad.addColorStop(0, '#1e293b');
-        grad.addColorStop(1, '#0f172a');
-        ctx.fillStyle = grad;
-        ctx.fillRect(fx, fy, fw, fh);
-        const initials = (a.full_name || 'LA').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-        ctx.fillStyle = '#34d399';
-        ctx.font = '900 160px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(initials, fx + fw / 2, fy + fh * 0.48);
-      }
-      ctx.restore();
-
-      // White die-cut vinyl border
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(fx, fy, fw, fh, 28);
-      else ctx.rect(fx, fy, fw, fh);
-      ctx.stroke();
-      ctx.restore();
-
-      // Sport icon badge
-      const sportEmoji = (typeof getSportIcon === 'function' && a.primary_sport) ? getSportIcon(a.primary_sport) : '🏈';
-      ctx.save();
-      ctx.font = '68px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'top';
-      ctx.shadowColor = 'rgba(0,0,0,0.75)';
-      ctx.shadowBlur = 14;
-      ctx.fillText(sportEmoji, S * 0.85, S * 0.11);
-      ctx.restore();
-
-      // Nameplate pill at bottom
-      const posTitle = (typeof getFullPositionTitle === 'function') ? getFullPositionTitle(a.position, a.primary_sport) : (a.position || 'Athlete');
-      const labelText = ((a.full_name || 'ATHLETE') + ' • ' + posTitle).toUpperCase();
-      let fontSize = 26;
-      ctx.font = '800 ' + fontSize + 'px Inter, system-ui, sans-serif';
-      while (fontSize > 16 && ctx.measureText(labelText).width > S * 0.80) {
-        fontSize -= 1;
-        ctx.font = '800 ' + fontSize + 'px Inter, system-ui, sans-serif';
-      }
-      const pillW = Math.min(S * 0.86, ctx.measureText(labelText).width + 48);
-      const pillH = 52;
-      const pillX = (S - pillW) / 2;
-      const pillY = S * 0.945 - pillH;
-      ctx.save();
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.92)';
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(pillX, pillY, pillW, pillH, 12);
-      else ctx.rect(pillX, pillY, pillW, pillH);
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#0b1220';
+      roundRectPath(ctx, bx, by, bw, bh, 10);
       ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#a7f3d0';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(labelText, S / 2, pillY + pillH / 2 + 1);
       ctx.restore();
+
+      // Card body
+      ctx.save();
+      roundRectPath(ctx, bx, by, bw, bh, 10);
+      ctx.clip();
+      const grad = ctx.createLinearGradient(bx, by, bx, by + bh);
+      grad.addColorStop(0, '#111827'); grad.addColorStop(0.5, '#0b1220'); grad.addColorStop(1, '#050914');
+      ctx.fillStyle = grad;
+      ctx.fillRect(bx, by, bw, bh);
+
+      // Top bar
+      ctx.fillStyle = 'rgba(251,191,36,0.2)';
+      ctx.fillRect(bx, by + bh * 0.075, bw, 1);
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = '900 ' + Math.round(bh * 0.045) + 'px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('LANIL', bx + bw * 0.05, by + bh * 0.042);
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '700 ' + Math.round(bh * 0.03) + 'px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('#LA', bx + bw * 0.95, by + bh * 0.042);
+
+      // School
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 ' + Math.round(bh * 0.034) + 'px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText((a.school_name || 'LOUISIANA').toUpperCase().slice(0, 28), bx + bw / 2, by + bh * 0.115, bw * 0.9);
+
+      // Photo area
+      const px = bx + bw * 0.05, py = by + bh * 0.145, pw = bw * 0.9, ph = bh * 0.52;
+      ctx.save();
+      roundRectPath(ctx, px, py, pw, ph, 6);
+      ctx.clip();
+      if (photoImg && photoImg.naturalWidth > 0) {
+        const scale = Math.max(pw / photoImg.naturalWidth, ph / photoImg.naturalHeight);
+        const dw = photoImg.naturalWidth * scale, dh = photoImg.naturalHeight * scale;
+        ctx.drawImage(photoImg, px + (pw - dw) / 2, py, dw, dh);
+      } else {
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(px, py, pw, ph);
+        ctx.fillStyle = '#fbbf24'; ctx.font = '900 ' + Math.round(bh * 0.12) + 'px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const initials = (a.full_name || 'LA').split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
+        ctx.fillText(initials, px + pw/2, py + ph/2);
+      }
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(251,191,36,0.55)'; ctx.lineWidth = 2;
+      roundRectPath(ctx, px, py, pw, ph, 6); ctx.stroke();
+
+      // Name/pos/class/stats
+      const tx = bx + bw * 0.05;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + Math.round(bh * 0.046) + 'px Inter, system-ui, sans-serif';
+      ctx.fillText((a.full_name || 'Athlete').toUpperCase().slice(0, 22), tx, by + bh * 0.73, bw * 0.9);
+      const posTitle = (typeof getFullPositionTitle === 'function') ? getFullPositionTitle(a.position, a.primary_sport) : (a.position || 'Athlete');
+      ctx.fillStyle = '#fcd34d'; ctx.font = '800 ' + Math.round(bh * 0.032) + 'px Inter, system-ui, sans-serif';
+      ctx.fillText(String(posTitle).toUpperCase().slice(0, 26), tx, by + bh * 0.775, bw * 0.9);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '700 ' + Math.round(bh * 0.026) + 'px Inter, system-ui, sans-serif';
+      ctx.fillText('CLASS ' + (a.grad_year || ''), tx, by + bh * 0.825);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '600 ' + Math.round(bh * 0.022) + 'px Inter, system-ui, sans-serif';
+      const statText = cleanScoutingText(a.season_stats_summary || '').split('|')[0].trim() || 'Verified Athlete Profile';
+      ctx.fillText(statText.slice(0, 34), tx, by + bh * 0.865, bw * 0.9);
+
+      ctx.restore(); // clip
+
+      // Card border
+      ctx.strokeStyle = 'rgba(251,191,36,0.65)'; ctx.lineWidth = 3;
+      roundRectPath(ctx, bx, by, bw, bh, 10); ctx.stroke();
     }
 
     const link = document.createElement('a');
@@ -3521,163 +3387,7 @@ async function downloadWallDecal() {
   }
 }
 
-async function downloadActionFigure() {
-  const a = currentCardAthlete;
-  if (!a) return;
-  const btn = document.getElementById('btn-download-figure');
-  const prevHtml = btn ? btn.innerHTML : '';
-  const cleanName = (a.full_name || 'Athlete').replace(/[^a-zA-Z0-9]/g, '-');
 
-  const setBtnState = (htmlStr) => { if (btn) btn.innerHTML = htmlStr; };
-  const loadCorsImg = (src) => new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('Image load failed: ' + src));
-    img.src = src;
-  });
-
-  const loadPhotoWithProxyFallback = async (src) => {
-    if (!src) return null;
-    const isLocal = src.startsWith('/') || src.startsWith('data:') || src.startsWith(window.location.origin);
-    if (isLocal) {
-      try { return await loadCorsImg(src); } catch (_) { return null; }
-    }
-    try {
-      return await loadCorsImg(src);
-    } catch (_) {
-      try {
-        return await loadCorsImg('/api/image-proxy?url=' + encodeURIComponent(src));
-      } catch (_2) {
-        return null;
-      }
-    }
-  };
-
-  try {
-    setBtnState('<i class="fa-solid fa-spinner fa-spin"></i> <span>Rendering Action Figure PNG...</span>');
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-
-    const isRyder = a.full_name && a.full_name.includes('Ryder Lyons');
-    if (isRyder) {
-      const ryderImg = await loadCorsImg('/assets/ryder_lyons_custom_figure.jpg');
-      const rc = document.createElement('canvas');
-      rc.width = ryderImg.naturalWidth || 830;
-      rc.height = ryderImg.naturalHeight || 1304;
-      rc.getContext('2d').drawImage(ryderImg, 0, 0, rc.width, rc.height);
-      const link = document.createElement('a');
-      link.download = 'LANIL-ActionFigure-' + cleanName + '.png';
-      link.href = rc.toDataURL('image/png');
-      link.click();
-    } else {
-      const W = 830, H = 1304; // 2x retina of 415x652 template
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-
-      // White backdrop required for multiply blend
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, H);
-
-      // Player zone: left 4.8%, top 4.6%, width 90.4%, height 72.1%
-      const px = Math.round(W * 0.048);
-      const py = Math.round(H * 0.046);
-      const pw = Math.round(W * 0.904);
-      const ph = Math.round(H * 0.721);
-
-      const hasPhoto = a.headshot_url && a.headshot_url.trim() !== '' && !a.headshot_url.includes('unsplash.com');
-      const photoSrc = hasPhoto ? a.headshot_url : '';
-      const photoImg = await loadPhotoWithProxyFallback(photoSrc);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(px, py, pw, ph);
-      ctx.clip();
-
-      if (photoImg && photoImg.naturalWidth > 0) {
-        // object-fit: cover; object-position: top center
-        const scale = Math.max(pw / photoImg.naturalWidth, ph / photoImg.naturalHeight);
-        const dw = photoImg.naturalWidth * scale;
-        const dh = photoImg.naturalHeight * scale;
-        const dx = px + (pw - dw) / 2;
-        const dy = py; // top-aligned
-        ctx.drawImage(photoImg, dx, dy, dw, dh);
-      } else {
-        // Fallback gradient + jersey/initials if no photo or CORS blocked
-        const grad = ctx.createLinearGradient(px, py, px, py + ph);
-        grad.addColorStop(0, '#1e293b');
-        grad.addColorStop(1, '#0f172a');
-        ctx.fillStyle = grad;
-        ctx.fillRect(px, py, pw, ph);
-        const initials = (a.full_name || 'LA').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = '900 130px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(initials, px + pw / 2, py + ph * 0.48);
-      }
-      ctx.restore();
-
-      // Layer 2: Template overlay with multiply blend
-      const tplImg = await loadCorsImg('/assets/lanil_action_figure_template.png');
-      ctx.save();
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.drawImage(tplImg, 0, 0, W, H);
-      ctx.restore();
-
-      // Layer 3: Sport icon at right 7%, bottom 27.9%
-      const sportEmoji = (typeof getSportIcon === 'function' && a.primary_sport) ? getSportIcon(a.primary_sport) : '🏈';
-      ctx.save();
-      ctx.font = '56px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'bottom';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 4;
-      ctx.fillText(sportEmoji, W * 0.93, H * (1 - 0.279));
-      ctx.restore();
-
-      // Layer 4: Nameplate pill (left 4%, right 4%, top 93.6%, height 3.6%)
-      const nx = Math.round(W * 0.04);
-      const ny = Math.round(H * 0.936);
-      const nw = Math.round(W * 0.92);
-      const nh = Math.round(H * 0.036);
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(nx, ny, nw, nh, 6);
-      else ctx.rect(nx, ny, nw, nh);
-      ctx.fill();
-
-      const labelText = (a.full_name || 'ATHLETE').toUpperCase();
-      let fontSize = 24;
-      ctx.font = '900 ' + fontSize + 'px Inter, system-ui, sans-serif';
-      while (fontSize > 14 && ctx.measureText(labelText).width > nw - 24) {
-        fontSize -= 1;
-        ctx.font = '900 ' + fontSize + 'px Inter, system-ui, sans-serif';
-      }
-      ctx.fillStyle = '#0f172a';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(labelText, W / 2, ny + nh / 2 + 1);
-      ctx.restore();
-
-      const link = document.createElement('a');
-      link.download = 'LANIL-ActionFigure-' + cleanName + '.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    }
-
-    setBtnState('<i class="fa-solid fa-check text-emerald-400"></i> <span>Action Figure PNG Downloaded!</span>');
-    if (typeof showToast === 'function') showToast('Action Figure PNG downloaded!');
-    setTimeout(() => { if (btn) btn.innerHTML = prevHtml; }, 3000);
-  } catch (err) {
-    console.error('Action Figure export failed:', err);
-    if (typeof showToast === 'function') showToast('Could not export Action Figure PNG.');
-    if (btn) btn.innerHTML = prevHtml;
-  }
-}
 
 async function downloadCard(isUnwatermarked = false) {
   const cardEl = document.getElementById('shareable-card');

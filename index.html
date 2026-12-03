@@ -810,6 +810,9 @@ function hasValidAthleteName(a) {
   if (/^null\b/i.test(n) || /^undefined\b/i.test(n)) return false;
   if (/^player\s*#?[a-z0-9]*$/i.test(n)) return false;
   if (/^unknown(\s+player)?$/i.test(n)) return false;
+  if (/^(full\s+bio\s+for|bio\s+for|jersey\s+number|roster|staff|coach)\b/i.test(n)) return false;
+  if (/\bjersey\s+number\b/i.test(n)) return false;
+  if (n.length < 3) return false;
   return true;
 }
 function toggleAllAthletes(showAll) {

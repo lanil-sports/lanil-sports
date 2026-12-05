@@ -258,7 +258,7 @@
         <h3 class="font-athletic text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white mt-1">
           COLLECTIBLE ATHLETE CARD
         </h3>
-        <p class="text-xs text-slate-400">Save your free digital card (Instagram Story & X) or purchase physical collector cards & wall decals.</p>
+        <p class="text-xs text-slate-400">Save your free digital card (Facebook & Instagram) or purchase physical collector cards & wall decals.</p>
       </div>
 
       <!-- The Authentic LANIL Physical Card Frame -->
@@ -393,14 +393,14 @@
           <div class="relative rounded-2xl bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0] p-3 text-left border-[5px] border-emerald-500/70 shadow-2xl">
             <div class="relative rounded-xl bg-gradient-to-b from-[#090d16] via-[#10172a] to-[#040711] border-2 border-emerald-400/80 p-3 overflow-hidden flex flex-col justify-between aspect-[9/14] text-white">
               <div class="flex items-center justify-between gap-2 border-b border-emerald-400/30 pb-2 mb-2 relative z-10">
-                <div class="flex items-center gap-1.5 min-w-0">
+                <div class="flex items-center gap-1.5 min-w-0 flex-1">
                   <div class="w-6 h-6 rounded bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 font-athletic font-extrabold flex items-center justify-center text-xs shadow-sm border border-emerald-300 shrink-0">VINYL</div>
-                  <div class="min-w-0">
-                    <span id="merch-decal-header-title" class="font-athletic text-xs font-bold text-emerald-300 tracking-wider block leading-none truncate">PEEL & STICK WALL DECAL</span>
+                  <div class="min-w-0 flex-1">
+                    <span id="merch-decal-header-title" class="font-athletic text-sm sm:text-base font-bold text-emerald-300 tracking-wider block leading-none whitespace-nowrap overflow-hidden">PEEL & STICK WALL DECAL</span>
                     <span class="text-[8px] text-slate-400 uppercase font-semibold block leading-none truncate">Fathead-Style Graphic</span>
                   </div>
                 </div>
-                <span class="text-[8px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40 uppercase shrink-0 whitespace-nowrap">Drywall Safe</span>
+                <span class="text-[7px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40 uppercase shrink-0 whitespace-nowrap">Drywall Safe</span>
               </div>
               
               <!-- Wall Decal Photo Frame -->
@@ -409,7 +409,7 @@
               </div>
 
               <div class="pt-2 border-t border-emerald-400/30 text-center relative z-10">
-                <div id="merch-decal-footer-title" class="font-athletic text-sm font-bold text-emerald-300 uppercase leading-none truncate">REPOSITIONABLE 6-MIL MATTE VINYL</div>
+                <div id="merch-decal-footer-title" class="font-athletic text-sm font-bold text-emerald-300 uppercase leading-none whitespace-nowrap overflow-hidden">REPOSITIONABLE 6-MIL MATTE VINYL</div>
                 <div class="text-[8px] text-slate-400 uppercase tracking-widest mt-0.5">Zero Drywall Damage &bull; Gym Locker & Bedroom Ready</div>
               </div>
             </div>
@@ -433,7 +433,7 @@
         <!-- Option 1: Free Social Card (9:16 Story format with lanilsports.com watermark) -->
         <button type="button" id="btn-download-card" onclick="downloadCard(false)" class="w-full py-3 px-4 rounded-xl gold-gradient text-slate-950 font-bold text-xs hover:brightness-110 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
           <i class="fa-solid fa-arrow-down-to-bracket text-sm"></i>
-          <span id="btn-download-card-text">Download Free Social Card (Instagram Story & X)</span>
+          <span id="btn-download-card-text">Download Free Social Card (Facebook & Instagram)</span>
         </button>
 
         <!-- Option 2: $1.00 Ultra-HD Unwatermarked Pro Card -->
@@ -2970,7 +2970,10 @@ function setMerchSlide(idx) {
 
   if (captionEl) captionEl.textContent = titles[idx] || titles[0];
   if (idx === 1 && typeof syncWallDecalCardScale === 'function') {
-    requestAnimationFrame(syncWallDecalCardScale);
+    requestAnimationFrame(() => {
+      syncWallDecalCardScale();
+      fitWallDecalText();
+    });
   }
 }
 
@@ -3000,12 +3003,14 @@ function updateMerchSlidesForAthlete(a) {
   if (decalHeaderTitle) decalHeaderTitle.textContent = `${a.full_name.toUpperCase()} WALL DECAL`;
   const decalFooterTitle = document.getElementById('merch-decal-footer-title');
   if (decalFooterTitle) decalFooterTitle.textContent = `${a.full_name.toUpperCase()} COLLECTIBLE CARD WALL DECAL`;
+  fitWallDecalText();
+  requestAnimationFrame(fitWallDecalText);
 
   const btnOrderDecalLabel = document.getElementById('btn-order-decal-label');
   if (btnOrderDecalLabel) btnOrderDecalLabel.textContent = `Order ${a.full_name} Peel & Stick Wall Decal ($39.99)`;
 
   const btnDownloadCardText = document.getElementById('btn-download-card-text');
-  if (btnDownloadCardText) btnDownloadCardText.textContent = `Download Free ${a.full_name} Social Card (Instagram Story & X)`;
+  if (btnDownloadCardText) btnDownloadCardText.textContent = `Download Free ${a.full_name} Social Card (Facebook & Instagram)`;
 
   const merchListNameCard = document.getElementById('merch-list-name-card');
   if (merchListNameCard) merchListNameCard.textContent = `${a.full_name} Collector's Card ($9.99)`;
@@ -3055,6 +3060,8 @@ function buildAttachedCardClone() {
   if (!innerCard) return null;
   const clone = innerCard.cloneNode(true);
   clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  // Remove UI-only signature controls from the decal image; keep the autograph.
+  simplifySignatureForExport(clone);
   clone.classList.remove('rounded-xl', 'border-2', 'aspect-[9/14]');
   clone.style.borderRadius = '0';
   clone.style.border = 'none';
@@ -3131,6 +3138,11 @@ function fitCardHeaderText() {
 
 function fitCardPlayerName() {
   fitCardTextToWidth(document.getElementById('card-name'), 20, 11);
+}
+
+function fitWallDecalText() {
+  fitCardTextToWidth(document.getElementById('merch-decal-header-title'), 18, 7);
+  fitCardTextToWidth(document.getElementById('merch-decal-footer-title'), 15, 7);
 }
 
 function openCardModal(id) {
@@ -3456,6 +3468,50 @@ async function prepareExportCloneImages(rootEl, athlete) {
   })));
 }
 
+function addTiledWatermarkToClone(clone) {
+  const photo = clone.querySelector('img.athlete-photo-focus');
+  const container = photo ? photo.parentElement : (clone.querySelector('[class*="aspect-square"]') || null);
+  if (!container) return;
+  container.style.position = container.style.position || 'relative';
+  container.style.overflow = 'hidden';
+
+  const overlay = document.createElement('div');
+  overlay.setAttribute('data-export-watermark', '1');
+  overlay.style.cssText = 'position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;';
+
+  const inner = document.createElement('div');
+  inner.style.cssText = 'position:absolute;inset:-25%;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;gap:18px 28px;transform:rotate(-28deg);opacity:0.28;';
+
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('span');
+    s.textContent = 'LANIL';
+    s.style.cssText = "font-family:'Teko',Arial Black,sans-serif;font-size:22px;font-weight:800;letter-spacing:0.10em;color:#ffffff;text-shadow:0 1px 2px rgba(0,0,0,0.9),0 0 10px rgba(0,0,0,0.35);white-space:nowrap;line-height:1;user-select:none;";
+    inner.appendChild(s);
+  }
+  overlay.appendChild(inner);
+  container.appendChild(overlay);
+}
+
+function simplifySignatureForExport(clone) {
+  const signBtn = clone.querySelector('button[onclick="openSignaturePad()"]');
+  const sigBox = signBtn ? signBtn.parentElement : null;
+  if (signBtn) signBtn.style.display = 'none';
+  if (sigBox) {
+    sigBox.style.background = 'transparent';
+    sigBox.style.border = 'none';
+    sigBox.style.boxShadow = 'none';
+    sigBox.style.backdropFilter = 'none';
+    sigBox.style.webkitBackdropFilter = 'none';
+    sigBox.style.padding = '0';
+    sigBox.style.minHeight = '0';
+  }
+  // hide the decorative "✍" marker but keep the signature text/image
+  if (sigBox) {
+    const marker = Array.from(sigBox.querySelectorAll('span')).find(s => (s.textContent || '').trim() === '✍');
+    if (marker) marker.style.display = 'none';
+  }
+}
+
 // html2canvas does not honor object-fit/object-position. Pre-crop athlete
 // photos to the exact on-card aspect ratio so downloaded cards match the page.
 async function cropCoverImagesForExport(rootEl) {
@@ -3509,7 +3565,10 @@ async function downloadCard(isUnwatermarked = false) {
     }
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
-    const cardWidth = cardEl.offsetWidth > 0 ? cardEl.offsetWidth : 340;
+    const rect = cardEl.getBoundingClientRect();
+    const cardWidth = Math.round(rect.width) || cardEl.offsetWidth || 340;
+    const cardHeight = Math.round(rect.height) || cardEl.offsetHeight || Math.round(cardWidth * 14 / 9);
+
     const clone = cardEl.cloneNode(true);
     const watermarkEl = clone.querySelector('#card-watermark-text');
     const proBadgeEl = clone.querySelector('#card-pro-badge');
@@ -3520,23 +3579,44 @@ async function downloadCard(isUnwatermarked = false) {
       if (watermarkEl) watermarkEl.style.display = 'inline-block';
       if (proBadgeEl) proBadgeEl.style.display = 'none';
     }
+
+    // Export should show the signature, not the on-screen sign UI.
+    simplifySignatureForExport(clone);
+    // Free downloads get a tiled watermark over the player's face to encourage $1 pro purchase.
+    if (!isUnwatermarked) {
+      addTiledWatermarkToClone(clone);
+    }
+
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     clone.style.width = cardWidth + 'px';
+    clone.style.height = cardHeight + 'px';
+    clone.style.minHeight = cardHeight + 'px';
+    clone.style.maxHeight = cardHeight + 'px';
+    clone.style.margin = '0';
+    clone.style.transform = 'none';
 
     offscreenHost = document.createElement('div');
-    offscreenHost.style.cssText = `position:fixed;left:-99999px;top:0;width:${cardWidth}px;pointer-events:none;z-index:-1;`;
+    offscreenHost.style.cssText = `position:fixed;left:-99999px;top:0;width:${cardWidth}px;height:${cardHeight}px;pointer-events:none;z-index:-1;overflow:hidden;background:transparent;`;
     offscreenHost.appendChild(clone);
     document.body.appendChild(offscreenHost);
 
     await prepareExportCloneImages(clone, a);
     await cropCoverImagesForExport(clone);
 
+    // Let layout settle after image src swaps/cropping.
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
     const canvas = await window.html2canvas(clone, {
       scale: isUnwatermarked ? 3 : 2,
       useCORS: true,
       allowTaint: false,
       backgroundColor: null,
-      width: cardWidth
+      width: cardWidth,
+      height: cardHeight,
+      windowWidth: cardWidth,
+      windowHeight: cardHeight,
+      scrollX: 0,
+      scrollY: 0
     });
 
     const link = document.createElement('a');
@@ -3555,9 +3635,9 @@ async function downloadCard(isUnwatermarked = false) {
     }
 
     if (isUnwatermarked) {
-      showToast('ðŸŒŸ Ultra-HD Pro Card (Unwatermarked 4K) Downloaded! Thank you for supporting Louisiana athletics.');
+      showToast('🌟 Ultra-HD Pro Card (Unwatermarked 4K) Downloaded! Thank you for supporting Louisiana athletics.');
     } else {
-      showToast('ðŸ“¥ Free Social Card downloaded! Ready for Instagram Stories, X & sports group chats.');
+      showToast('📥 Free Social Card downloaded! Ready for Facebook & Instagram.');
     }
   } catch (e) {
     console.warn('Card export error:', e);

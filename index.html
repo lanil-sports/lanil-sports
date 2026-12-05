@@ -119,8 +119,8 @@
       </button>
 
       <!-- Brand Logo -->
-      <div class="flex items-end gap-1.5 sm:gap-2 cursor-pointer shrink-0" onclick="navigate('home')">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 cursor-pointer shrink-0" onclick="navigate('home')">
+        <div class="w-11 h-11 sm:w-14 sm:h-14 shrink-0">
           <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg" aria-label="Louisiana state logo" role="img">
             <defs>
               <linearGradient id="bootGold" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -129,12 +129,11 @@
               </linearGradient>
             </defs>
             <path d="M11.9,13.4 L56.5,13.7 L58.2,15.8 L56.9,16.6 L56.7,20.3 L59.4,22.6 L59.8,28.0 L57.6,32.2 L53.3,34.8 L52.2,38.9 L50.4,38.5 L50.1,45.2 L47.9,45.4 L49.2,49.0 L47.9,50.3 L82.4,50.3 L80.6,56.3 L83.6,60.3 L84.3,63.3 L86.5,65.2 L81.1,67.7 L80.7,69.5 L85.1,70.7 L87.0,67.8 L90.8,70.7 L90.5,73.0 L88.3,74.0 L84.2,73.1 L84.7,74.8 L83.3,77.4 L86.8,79.7 L92.4,80.4 L94.4,83.1 L96.0,83.5 L93.1,86.6 L89.9,86.0 L87.2,82.8 L80.5,81.1 L80.5,78.0 L77.2,79.0 L77.4,81.6 L75.9,84.0 L73.5,84.4 L71.7,81.7 L67.5,81.6 L66.0,84.4 L63.2,85.2 L60.2,83.5 L57.8,83.3 L55.5,78.8 L51.4,76.8 L49.8,77.1 L48.2,73.3 L43.4,73.8 L43.3,71.5 L38.6,73.7 L39.2,75.4 L35.6,77.0 L30.0,76.2 L23.5,73.7 L18.9,72.6 L9.0,73.5 L7.7,74.2 L6.1,72.4 L10.4,65.9 L9.0,62.4 L10.3,60.5 L9.7,58.0 L11.5,56.1 L13.4,51.4 L13.1,47.5 L8.1,40.1 L8.0,36.1 L4.0,32.1 L4.0,13.4 L11.9,13.4 Z" fill="url(#bootGold)" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
-            <text x="34" y="43" text-anchor="middle" font-family="Teko, Arial Black, sans-serif" font-size="24" font-weight="700" fill="#111827">LA</text>
           </svg>
         </div>
         <div class="pb-0.5 sm:pb-1">
           <div class="flex items-center gap-1 sm:gap-1.5">
-            <span class="font-athletic text-xl sm:text-2xl tracking-wider font-bold text-white leading-none inline-flex items-center">NIL<span class="text-amber-400 text-sm sm:text-[16px] font-bold tracking-widest uppercase self-center ml-0.5" style="line-height:1;margin-top:0">SPORTS</span></span>
+            <span class="font-athletic text-2xl sm:text-3xl tracking-wider font-bold text-white leading-none inline-flex items-center">NIL<span class="text-amber-400 text-base sm:text-xl font-bold tracking-widest uppercase self-center ml-0.5" style="line-height:1;margin-top:0">SPORTS</span></span>
             <span class="hidden sm:inline-flex text-[8px] sm:text-[9px] uppercase px-1 py-0.2 sm:px-1.5 sm:py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30">PREPS &bull; COLLEGE</span>
           </div>
           <p class="text-[9px] sm:text-[10px] text-slate-400 -mt-0.5 tracking-tight hidden sm:block">Louisiana Preps to College NIL Directory</p>
@@ -159,7 +158,7 @@
         </button>
 
         <button onclick="openModal('claim-modal')" class="text-[11px] sm:text-sm font-bold px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl gold-gradient text-slate-950 hover:brightness-110 shadow-md shadow-amber-500/20 transition flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap">
-          <i class="fa-solid fa-user-check text-[11px] sm:text-xs"></i>
+          <i class="fa-solid fa-user-check text-[11px] sm:text-xs heart-beat"></i>
           <span class="hidden sm:inline">Athlete Portal</span>
           <span class="sm:hidden">Portal</span>
         </button>
@@ -324,7 +323,7 @@
                 </div>
 
                 <!-- Arched School & Mascot Banner over Player Photo -->
-                <div class="py-2 px-2.5 bg-gradient-to-r from-amber-400/15 via-amber-400/25 to-amber-400/15 rounded-lg border border-amber-400/40 mb-2 relative z-10 flex items-center justify-center gap-2 shadow-inner min-h-[4.25rem]">
+                <div class="py-1.5 px-2.5 bg-gradient-to-r from-amber-400/15 via-amber-400/25 to-amber-400/15 rounded-lg border border-amber-400/40 mb-2 relative z-10 flex items-center justify-center gap-2 shadow-inner min-h-[3.9rem]">
                   <img id="lanil-logo" src="" alt="Mascot Logo" class="w-8 h-8 rounded-full object-contain shrink-0 bg-slate-900/90 p-0.5 border border-amber-400/50 shadow-sm hidden">
                   <div class="text-center min-w-0 flex-1 leading-none flex flex-col items-center justify-center gap-1.5">
                     <div id="lanil-school" class="font-athletic text-lg sm:text-xl tracking-wider text-white uppercase font-bold drop-shadow-sm leading-none text-center whitespace-nowrap max-w-full overflow-hidden"></div>
@@ -381,10 +380,12 @@
                 </div>
 
                 <!-- Authenticity Hologram Footer (Centered at Foot of Card) -->
-                <div class="mt-2.5 w-full flex items-center justify-center gap-1.5 text-[8.5px] text-slate-400 font-bold uppercase tracking-wider text-center">
+                <div class="mt-2.5 w-full flex items-center justify-center gap-1.5 text-[8.5px] text-slate-400 font-bold uppercase tracking-wider text-center flex-wrap">
                   <span class="inline-flex items-center gap-1 text-amber-400 font-bold">
                     <i class="fa-solid fa-shield-halved text-[9px]"></i> LANIL AUTHENTICATED
                   </span>
+                  <span class="text-slate-500 font-bold">&bull;</span>
+                  <span id="card-footer-name" class="text-white font-extrabold tracking-wider truncate max-w-[140px]"></span>
                   <span class="text-slate-500 font-bold">&bull;</span>
                   <span id="card-watermark-text" class="text-amber-300 font-extrabold tracking-wider">#LOUISIANABUILT</span>
                   <span id="card-pro-badge" class="hidden items-center gap-1 text-amber-300 font-extrabold tracking-widest text-[8px] ml-1">
@@ -3258,6 +3259,8 @@ function openCardModal(id) {
     cardNameEl.textContent = a.full_name;
     cardNameEl.title = a.full_name || '';
   }
+  const footerNameEl = document.getElementById('card-footer-name');
+  if (footerNameEl) footerNameEl.textContent = (a.full_name || '').toUpperCase();
   
   const posFullEl = document.getElementById('card-pos-full');
   if (posFullEl) {
@@ -3515,18 +3518,7 @@ function addTiledWatermarkToClone(clone) {
 
   const overlay = document.createElement('div');
   overlay.setAttribute('data-export-watermark', '1');
-  overlay.style.cssText = 'position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;';
-
-  const inner = document.createElement('div');
-  inner.style.cssText = 'position:absolute;inset:-25%;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;gap:18px 28px;transform:rotate(-28deg);opacity:0.28;';
-
-  for (let i = 0; i < 120; i++) {
-    const s = document.createElement('span');
-    s.textContent = 'LANIL';
-    s.style.cssText = "font-family:'Teko',Arial Black,sans-serif;font-size:22px;font-weight:800;letter-spacing:0.10em;color:#ffffff;text-shadow:0 1px 2px rgba(0,0,0,0.9),0 0 10px rgba(0,0,0,0.35);white-space:nowrap;line-height:1;user-select:none;";
-    inner.appendChild(s);
-  }
-  overlay.appendChild(inner);
+  overlay.style.cssText = 'position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;opacity:0.20;mix-blend-mode:screen;background-image:url("/assets/lanil-watermark-white.jpg");background-repeat:repeat;background-size:140px auto;background-position:center;';
   container.appendChild(overlay);
 }
 
@@ -3584,8 +3576,10 @@ async function cropCoverImagesForExport(rootEl) {
 }
 
 async function downloadCard(isUnwatermarked = false) {
-  const cardEl = document.getElementById('shareable-card');
-  if (!cardEl) return;
+  const outerCardEl = document.getElementById('shareable-card');
+  if (!outerCardEl) return;
+  // Export the inner dark card (actual card) without the white outer frame.
+  const cardEl = outerCardEl.querySelector(':scope > div') || outerCardEl;
   const a = currentCardAthlete;
   const athleteName = a ? a.full_name : 'Athlete';
   const cleanName = athleteName.replace(/[^a-zA-Z0-9]/g, '-');
@@ -3623,18 +3617,27 @@ async function downloadCard(isUnwatermarked = false) {
     // Free downloads get a tiled watermark over the player's face to encourage $1 pro purchase.
     if (!isUnwatermarked) {
       addTiledWatermarkToClone(clone);
+      // Ensure watermark image is loaded before capture.
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = '/assets/lanil-watermark-white.jpg';
+      });
     }
 
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     clone.style.width = cardWidth + 'px';
-    clone.style.height = cardHeight + 'px';
+    clone.style.height = 'auto';
     clone.style.minHeight = cardHeight + 'px';
-    clone.style.maxHeight = cardHeight + 'px';
+    clone.style.maxHeight = 'none';
     clone.style.margin = '0';
     clone.style.transform = 'none';
+    clone.style.overflow = 'visible';
+    clone.style.aspectRatio = 'auto';
 
     offscreenHost = document.createElement('div');
-    offscreenHost.style.cssText = `position:fixed;left:-99999px;top:0;width:${cardWidth}px;height:${cardHeight}px;pointer-events:none;z-index:-1;overflow:hidden;background:transparent;`;
+    offscreenHost.style.cssText = `position:fixed;left:-99999px;top:0;width:${cardWidth}px;pointer-events:none;z-index:-1;overflow:visible;background:transparent;`;
     offscreenHost.appendChild(clone);
     document.body.appendChild(offscreenHost);
 
@@ -3644,15 +3647,17 @@ async function downloadCard(isUnwatermarked = false) {
     // Let layout settle after image src swaps/cropping.
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
+    const exportHeight = Math.max(cardHeight, Math.ceil(clone.getBoundingClientRect().height));
+
     const canvas = await window.html2canvas(clone, {
       scale: isUnwatermarked ? 3 : 2,
       useCORS: true,
       allowTaint: false,
       backgroundColor: null,
       width: cardWidth,
-      height: cardHeight,
+      height: exportHeight,
       windowWidth: cardWidth,
-      windowHeight: cardHeight,
+      windowHeight: exportHeight,
       scrollX: 0,
       scrollY: 0
     });

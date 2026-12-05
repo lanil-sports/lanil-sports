@@ -2084,8 +2084,8 @@ function renderAthleteCard(a, opts = {}) {
 
       <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
         <div class="space-y-2">
-          <p class="text-[11px] text-slate-400 flex items-center gap-1">
-            <i class="fa-solid fa-location-dot text-amber-400 text-[10px]"></i>
+          <p class="text-sm text-white font-semibold flex items-center gap-1">
+            <i class="fa-solid fa-location-dot text-amber-400 text-[11px]"></i>
             <span>${escapeHtml(a.parish_city || '')}</span>
           </p>
 
@@ -2168,7 +2168,7 @@ function openAthleteDetail(id) {
                 ${a.verified ? '<i class="fa-solid fa-circle-check text-amber-400 text-base shrink-0" title="Verified Athlete"></i>' : ''}
               </div>
               <p class="text-xs text-amber-400 font-semibold">${escapeHtml(a.position || '')}  &bull;  ${escapeHtml(a.primary_sport || '')} ${(a.secondary_sports||[]).length ? `(Also: ${escapeHtml((a.secondary_sports||[]).join(', '))})` : ''}</p>
-              <p class="text-xs text-slate-300">${escapeHtml(a.school_name || '')}  -  ${escapeHtml(a.parish_city || '')}</p>
+              <p class="text-sm text-white font-semibold">${escapeHtml(a.school_name || '')}  -  ${escapeHtml(a.parish_city || '')}</p>
             </div>
           </div>
 
@@ -2661,7 +2661,7 @@ function renderRankings() {
                   </td>
                   <td class="py-3 px-4">
                     <span class="text-white block">${escapeHtml(a.school_name||'')}</span>
-                    <span class="text-[10px] text-slate-400">${escapeHtml(a.parish_city||'')}</span>
+                    <span class="text-xs text-white font-semibold">${escapeHtml(a.parish_city||'')}</span>
                   </td>
                   <td class="py-3 px-4 font-semibold text-slate-300">${escapeHtml(a.grad_year)}</td>
                   <td class="py-3 px-4">${escapeHtml(a.primary_sport||'')}</td>

@@ -2091,7 +2091,21 @@ function renderAthleteCard(a, opts = {}) {
             </div>
             <div class="bg-slate-900/60 border border-white/5 rounded-lg p-2 text-center">
               <span class="block text-[9px] uppercase font-bold text-white">College Interest</span>
-              <span class="font-athletic text-xl font-bold text-white leading-none">${(a.potential_colleges || []).length} Offers</span>
+              ${(() => {
+                const colleges = Array.isArray(a.potential_colleges) ? a.potential_colleges.filter(Boolean) : [];
+                const withLogos = colleges.map(c => ({ name: c, logo: getCollegeLogo(c) })).filter(x => x.logo);
+                if (colleges.length > 0 && withLogos.length > 0) {
+                  const shown = withLogos.slice(0, 5);
+                  const extra = colleges.length - shown.length;
+                  return `
+                    <div class="flex items-center justify-center gap-1 flex-wrap mt-1">
+                      ${shown.map(x => `<img src="${escapeHtml(x.logo)}" alt="${escapeHtml(x.name)}" title="${escapeHtml(x.name)}" class="w-6 h-6 object-contain drop-shadow" onerror="this.style.display='none'">`).join('')}
+                      ${extra > 0 ? `<span class="text-[10px] font-bold text-white/90">+${extra}</span>` : ''}
+                    </div>
+                  `;
+                }
+                return `<span class="font-athletic text-xl font-bold text-white leading-none">${colleges.length} Offers</span>`;
+              })()}
             </div>
           </div>
         </div>

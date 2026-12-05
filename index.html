@@ -460,20 +460,6 @@
           <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-athletic text-sm font-bold tracking-wider shrink-0 ml-2"><span class="text-[0.9em]">$</span>1.00</span>
         </button>
 
-        <!-- Option 3: Share Full Profile (top profile info, up to Game-by-Game Box Scores) -->
-        <button type="button" id="btn-share-full-profile" onclick="shareFullProfileImage()" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/40 hover:border-emerald-400 text-white font-bold text-xs shadow-md transition flex items-center justify-between group">
-          <div class="flex items-center gap-2.5 text-left">
-            <span class="w-6 h-6 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-xs group-hover:scale-110 transition shrink-0">
-              <i class="fa-solid fa-share-nodes text-[11px]"></i>
-            </span>
-            <div>
-              <span class="block leading-none text-slate-100 font-bold text-xs">Share Full Profile</span>
-              <span class="text-[10px] text-emerald-200/90 font-normal">Player profile snapshot (up to Game-by-Game Box Scores)</span>
-            </div>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 font-athletic text-[11px] font-bold tracking-wider shrink-0 ml-2">FREE</span>
-        </button>
-
         <div class="flex items-center justify-between text-[11px] text-slate-400 px-1 pt-0.5">
           <span>Free download includes lanilsports.com watermark</span>
           <div class="flex items-center gap-3">
@@ -3602,88 +3588,6 @@ async function cropCoverImagesForExport(rootEl) {
       img.style.objectPosition = 'center';
       if (img.decode) { try { await img.decode(); } catch (_) {} }
     } catch (_) { /* keep the original image if cropping fails */ }
-  }
-}
-
-async function shareFullProfileImage() {
-  const a = currentCardAthlete || (typeof currentDetailAthleteId !== 'undefined' && (ATHLETES || []).find(x => x.id === currentDetailAthleteId));
-  if (!a) { alert('Select an athlete first.'); return; }
-  const btn = document.getElementById('btn-share-full-profile');
-  const prev = btn ? btn.innerHTML : '';
-  let host = null;
-  try {
-    if (!window.html2canvas) throw new Error('html2canvas unavailable');
-    if (btn) { btn.disabled = true; btn.innerHTML = '<div class="flex items-center gap-2.5 text-left"><span class="w-6 h-6 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-spinner fa-spin text-[11px]"></i></span><div><span class="block leading-none text-slate-100 font-bold text-xs">Preparing Full Profile...</span><span class="text-[10px] text-emerald-200/90 font-normal">Building share image</span></div></div>'; }
-
-    closeModal('card-modal');
-    openAthleteDetail(a.id);
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await new Promise(r => setTimeout(r, 150));
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-
-    const source = document.getElementById('athlete-profile-share-top');
-    if (!source) throw new Error('Profile section not found');
-
-    const rect = source.getBoundingClientRect();
-    const width = Math.round(rect.width) || 720;
-    const clone = source.cloneNode(true);
-    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-    clone.style.width = width + 'px';
-    clone.style.margin = '0';
-    clone.style.padding = '24px';
-    clone.style.background = '#0f172a';
-    clone.style.color = '#fff';
-    clone.style.borderRadius = '16px';
-    clone.style.boxSizing = 'border-box';
-
-    host = document.createElement('div');
-    host.style.cssText = `position:fixed;left:-99999px;top:0;width:${width}px;pointer-events:none;z-index:-1;overflow:visible;background:transparent;`;
-    host.appendChild(clone);
-    document.body.appendChild(host);
-
-    await prepareExportCloneImages(clone, a);
-    await cropCoverImagesForExport(clone);
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-    const exportHeight = Math.max(Math.ceil(clone.getBoundingClientRect().height), 600);
-    const canvas = await window.html2canvas(clone, {
-      scale: 2,
-      useCORS: true,
-      allowTaint: false,
-      backgroundColor: '#0f172a',
-      width: width,
-      height: exportHeight,
-      windowWidth: width,
-      windowHeight: exportHeight,
-      scrollX: 0,
-      scrollY: 0
-    });
-
-    const cleanName = (a.full_name || 'Athlete').replace(/[^a-zA-Z0-9]/g, '-');
-    const fileName = `LANIL-FullProfile-${cleanName}.png`;
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-    if (blob && navigator.canShare && navigator.share) {
-      const file = new File([blob], fileName, { type: 'image/png' });
-      const shareData = { files: [file], title: `${a.full_name} | LANIL Sports`, text: `${a.full_name} - ${a.school_name || ''} (${a.primary_sport || 'Athlete'})` };
-      if (navigator.canShare(shareData)) {
-        await navigator.share(shareData);
-        return;
-      }
-    }
-
-    const url = canvas.toDataURL('image/png');
-    const link = document.createElement('a');
-    link.download = fileName;
-    link.href = url;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  } catch (err) {
-    console.error('Full profile share failed:', err);
-    alert('Could not create the full profile image. Please try again.');
-  } finally {
-    if (host && host.parentNode) host.parentNode.removeChild(host);
-    if (btn) { btn.disabled = false; btn.innerHTML = prev; }
   }
 }
 

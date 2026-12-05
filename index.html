@@ -144,7 +144,7 @@
       <div class="flex items-center justify-end gap-1.5 sm:gap-3 ml-auto min-w-0 flex-nowrap">
         <!-- LARGE FAN VOTE BUTTON WITH HEART (Prominently featured in menu header) -->
         <button onclick="navigate('potw')" class="py-1.5 sm:py-2 px-2 sm:px-4 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-athletic text-sm sm:text-2xl font-bold tracking-wide sm:tracking-wider uppercase shadow-lg shadow-red-600/40 hover:scale-105 active:scale-95 transition flex items-center gap-1 sm:gap-2 border-2 border-red-400/60 shrink-0" title="Vote for Louisiana Athlete of the Week">
-          <span class="heart-beat text-sm sm:text-xl leading-none" aria-hidden="true">â¤ï¸</span>
+          <span class="heart-beat text-sm sm:text-xl leading-none" aria-hidden="true">❤️</span>
           <span class="leading-none mt-0.5 whitespace-nowrap">FAN VOTE</span>
           <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping hidden sm:inline-block"></span>
         </button>
@@ -190,7 +190,7 @@
   <!-- Claim Modal -->
   <div id="claim-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
-      <button onclick="closeModal('claim-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">âœ•</button>
+      <button onclick="closeModal('claim-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
       <div class="text-center mb-6">
         <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-xl mx-auto mb-3">
           <i class="fa-solid fa-id-badge"></i>
@@ -249,7 +249,7 @@
   <!-- LANIL Shareable Athlete Playing Card Modal -->
   <div id="card-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-start sm:items-center justify-center px-2 pb-2 pt-12 sm:p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full max-h-[calc(100vh-3.5rem)] sm:max-h-[92vh] overflow-y-auto pt-12 px-3 pb-3 sm:p-6 relative shadow-2xl text-center mt-1 sm:mt-0">
-      <button onclick="closeModal('card-modal')" aria-label="Close collectible card" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-11 h-11 flex items-center justify-center rounded-full bg-slate-800/90 border border-white/10 text-slate-200 hover:text-white hover:bg-slate-700 text-xl z-30 shadow-lg">âœ•</button>
+      <button onclick="closeModal('card-modal')" aria-label="Close collectible card" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-11 h-11 flex items-center justify-center rounded-full bg-slate-800/90 border border-white/10 text-slate-200 hover:text-white hover:bg-slate-700 text-xl z-30 shadow-lg">✕</button>
       
       <div class="mb-3">
         <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40">
@@ -265,11 +265,11 @@
       <!-- Product Slider Switcher Tabs (Ordered by Price: $9.99 -> $39.99) -->
       <div class="flex items-center justify-center gap-1.5 sm:gap-2 mb-3">
         <button type="button" onclick="setMerchSlide(0)" id="merch-tab-0" class="merch-tab-btn px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-[11px] sm:text-xs transition flex items-center gap-1.5 shadow">
-          <span>ðŸŽ´ Playing Card</span>
+          <span>🎴 Playing Card</span>
           <span class="px-1 py-0.2 rounded bg-black/20 text-slate-950 text-[8px] font-bold uppercase">$9.99</span>
         </button>
         <button type="button" onclick="setMerchSlide(1)" id="merch-tab-1" class="merch-tab-btn px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-medium text-[11px] sm:text-xs transition flex items-center gap-1.5 border border-white/5">
-          <span>ðŸ·ï¸ Wall Decal</span>
+          <span>🏷️ Wall Decal</span>
           <span class="px-1 py-0.2 rounded bg-emerald-500/30 text-emerald-300 text-[8px] font-bold uppercase">$39.99</span>
         </button>
       </div>
@@ -335,7 +335,7 @@
                 <div class="absolute bottom-2.5 left-2.5 right-12 z-20 pointer-events-auto">
                   <div class="bg-black/65 backdrop-blur-md border border-amber-400/40 rounded-lg px-2.5 py-1 flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
                     <div class="flex-1 text-left flex items-center gap-1.5 truncate">
-                      <span class="text-[9px] font-mono text-amber-400 font-black">âœ</span>
+                      <span class="text-[9px] font-mono text-amber-400 font-black">✍️</span>
                       <span id="lanil-sig" class="font-signature italic text-amber-200 text-lg sm:text-xl font-bold tracking-wider drop-shadow-[0_1px_6px_rgba(245,183,0,0.7)] leading-none truncate"></span>
                       <img id="lanil-sig-img" src="" alt="Drawn Autograph" class="h-6 object-contain hidden filter drop-shadow-[0_1px_6px_rgba(245,183,0,0.7)]">
                     </div>
@@ -347,7 +347,7 @@
 
                 <!-- Sport Icon Emblem (Bottom Right Corner of Photo - Replaces black circle with official sport emoji) -->
                 <div id="card-sport-badge" class="absolute bottom-2.5 right-2.5 z-20 flex items-center justify-center text-lg sm:text-xl select-none pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" title="Primary Sport">
-                  <span id="card-sport-emoji" class="leading-none select-none">ðŸˆ</span>
+                  <span id="card-sport-emoji" class="leading-none select-none">🏈</span>
                 </div>
               </div>
 
@@ -538,7 +538,7 @@
   <!-- Merch Order & Checkout Sheet Modal -->
   <div id="merch-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-amber-400/30 rounded-2xl max-w-md w-full p-6 relative shadow-2xl text-left">
-      <button onclick="closeModal('merch-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">âœ•</button>
+      <button onclick="closeModal('merch-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
       
       <div class="flex items-center gap-2 mb-4">
         <div id="merch-icon" class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center text-sm">
@@ -631,7 +631,7 @@
   <!-- Interactive Athlete Signature Pad Modal -->
   <div id="sig-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-amber-400/30 rounded-2xl max-w-md w-full p-6 relative shadow-2xl text-left">
-      <button onclick="closeModal('sig-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">âœ•</button>
+      <button onclick="closeModal('sig-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
       
       <div class="flex items-center gap-2 mb-3">
         <div class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center text-sm">
@@ -646,7 +646,7 @@
       <div class="bg-slate-950 border-2 border-dashed border-amber-400/40 rounded-xl p-2 mb-3 text-center relative">
         <canvas id="sig-canvas" width="380" height="130" class="w-full bg-slate-950/90 rounded-lg cursor-crosshair touch-none"></canvas>
         <div id="sig-placeholder" class="absolute inset-0 flex items-center justify-center pointer-events-none text-slate-500 text-xs italic">
-          âœï¸ Draw your autograph here with finger or mouse...
+          ✍️️ Draw your autograph here with finger or mouse...
         </div>
       </div>
 
@@ -806,8 +806,8 @@ function cleanScoutingText(str) {
     .replace(/([.,;:])\1+/g, '$1')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s+\./g, '.')
-    .replace(/^[\s,.;:\-â€“|/]+/, '')
-    .replace(/[\s,;:\-â€“|/]+$/, '')
+    .replace(/^[\s,.;:\-–|/]+/, '')
+    .replace(/[\s,;:\-–|/]+$/, '')
     .trim()
     // Drop empty pipe-separated segments left behind after removing N/A.
     .split('|')
@@ -1195,7 +1195,7 @@ function frontPageQualityScore(a) {
 function inferAthleteGender(a) {
   const s = String((a && (a.primary_sport || a.sport)) || '').toLowerCase();
   const g = String((a && (a.gender || a.sex)) || '').toLowerCase();
-  if (g.startsWith('f') || g.includes('women') || g.includes('girl')) return 'f';
+  if (g.startsWith('f') || g.includes('women') || g.includes('girl')) return '🏆';
   if (g.startsWith('m') || g.includes('men') || g.includes('boy')) return 'm';
   if (/women|woman|girls|girl|softball|women's/.test(s)) return 'f';
   if (/men's|boys|boy\b|football\b|baseball\b/.test(s)) return 'm';
@@ -1311,17 +1311,17 @@ function renderHome() {
         <div class="inline-flex flex-col items-center gap-2 px-5 py-2.5 text-white font-bold text-sm sm:text-base">
           <span class="font-athletic tracking-wide whitespace-nowrap">Athlete Empowerment, Powered by AI</span>
           <span class="text-2xl sm:text-3xl flex items-center gap-1">
-            <span class="inline-block heartbeat-anim" style="animation-delay:0s">ðŸˆ</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.12s">ðŸ€</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.24s">âš¾</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.36s">ðŸƒ</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.48s">ðŸ¥Ž</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0s">🏈</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.12s">🏀</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.24s">⚾</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.36s">🏃</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.48s">🥎</span>
           </span>
         </div>
       </div>
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <button onclick="navigate('directory')" class="px-5 py-2.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm uppercase tracking-wider hover:brightness-110 shadow-md shadow-amber-500/20 transition">
-          <i class="fa-solid fa-users mr-1.5"></i> View Full Directory
+        <button onclick="navigate('directory')" class="glow-border px-5 py-2.5 rounded-xl text-white font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition" style="--glow-color:#f5b700;--glow-inner:rgba(30,41,59,0.96);">
+          <i class="fa-solid fa-users mr-1.5 text-amber-400"></i> View Full Directory
         </button>
         <button onclick="navigate('rankings')" class="glow-border px-5 py-2.5 rounded-xl text-white font-bold text-sm hover:brightness-110 transition" style="--glow-color:#a855f7;--glow-inner:rgba(30,41,59,0.96);">
           <i class="fa-solid fa-trophy text-purple-400 mr-1.5 heart-beat"></i> Rankings
@@ -1329,7 +1329,7 @@ function renderHome() {
       </div>
       <div class="mt-4 flex justify-center">
         <button onclick="navigate('potw')" class="glow-border inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white font-bold text-sm sm:text-base hover:brightness-110 transition" style="--glow-color:#ef4444;--glow-inner:rgba(45,16,24,0.96);">
-          <span class="heart-beat text-4xl sm:text-5xl leading-none" aria-hidden="true">â¤ï¸</span>
+          <span class="heart-beat text-4xl sm:text-5xl leading-none" aria-hidden="true">❤️</span>
           <span class="font-athletic tracking-wide uppercase">Top Fan Vote</span>
         </button>
       </div>
@@ -1971,7 +1971,7 @@ function renderGameLogTable(a) {
     const opp = g.opp || g.opponent || g.matchup || '';
     const res = g.res || g.result || '';
     const win = g.win === true || /^W/i.test(String(res));
-    const vals = [g.c1,g.c2,g.c3,g.c4,g.c5,g.c6].map(v => (v === undefined || v === null || v === '') ? 'â€”' : v);
+    const vals = [g.c1,g.c2,g.c3,g.c4,g.c5,g.c6].map(v => (v === undefined || v === null || v === '') ? '—' : v);
     return { date, opp, res, win, vals };
   });
 
@@ -1997,9 +1997,9 @@ function renderGameLogTable(a) {
           <tbody class="divide-y divide-white/5 text-slate-300">
             ${rows.map(g => `
               <tr class="hover:bg-slate-800/40 transition">
-                <td class="py-2 px-3 text-slate-400 font-mono text-[11px]">${g.date || 'â€”'}</td>
-                <td class="py-2 px-3 font-medium text-white">${g.opp || 'â€”'}</td>
-                <td class="py-2 px-3">${g.res ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${g.win ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'}">${g.res}</span>` : 'â€”'}</td>
+                <td class="py-2 px-3 text-slate-400 font-mono text-[11px]">${g.date || '—'}</td>
+                <td class="py-2 px-3 font-medium text-white">${g.opp || '—'}</td>
+                <td class="py-2 px-3">${g.res ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${g.win ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'}">${g.res}</span>` : '—'}</td>
                 ${g.vals.map((v,i) => `<td class="py-2 px-3 text-right font-mono ${i===1||i===3?'font-bold text-amber-400':'text-slate-300'}">${v}</td>`).join('')}
               </tr>`).join('')}
           </tbody>
@@ -2043,7 +2043,7 @@ function renderAthleteCard(a, opts = {}) {
         <div class="absolute bottom-3 left-3 right-3">
           <div class="flex items-center gap-2 text-xs font-bold text-amber-400 mb-0.5">
             <span>${escapeHtml(a.position || '')}</span>
-            <span> â€¢ </span>
+            <span> • </span>
             <span>${escapeHtml(a.primary_sport || '')}</span>
           </div>
           <h3 class="font-athletic text-2xl font-bold text-white tracking-wide group-hover:text-amber-400 transition leading-tight">${escapeHtml(a.full_name || '')}</h3>
@@ -2101,7 +2101,7 @@ function openAthleteDetail(id) {
     <div class="relative">
       <div class="h-44 sm:h-52 bg-gradient-to-r from-purple-950 via-slate-900 to-amber-950 relative overflow-hidden">
         <div class="absolute inset-0 bg-black/40"></div>
-        <button onclick="closeDrawer()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">âœ•</button>
+        <button onclick="closeDrawer()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">✕</button>
         
         <div class="absolute bottom-4 left-6 flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400 text-black">
@@ -2283,7 +2283,7 @@ function openAthleteDetail(id) {
                       ${hasHw ? `
                       <div class="bg-slate-800/60 rounded-lg p-2 border border-white/5">
                         <span class="text-[9px] text-slate-400 uppercase font-bold block">Height &amp; Weight</span>
-                        <span class="font-bold text-white text-xs sm:text-sm">${escapeHtml(cm.height || 'â€”')}${cm.height && cm.weight ? ' &bull; ' : ''}${escapeHtml(cm.weight || '')}</span>
+                        <span class="font-bold text-white text-xs sm:text-sm">${escapeHtml(cm.height || '—')}${cm.height && cm.weight ? ' &bull; ' : ''}${escapeHtml(cm.weight || '')}</span>
                       </div>` : ''}
                       ${hasForty ? `
                       <div class="bg-slate-800/60 rounded-lg p-2 border border-white/5">
@@ -2343,29 +2343,30 @@ function openAthleteDetail(id) {
               </div>
             </div>
           ` : `
-            <div class="relative rounded-2xl overflow-hidden border border-amber-400/30 bg-slate-900 p-6 text-center">
+            <div class="relative rounded-2xl overflow-hidden border border-amber-400/30 bg-slate-900 p-6 text-center min-h-[260px] sm:min-h-[220px]">
               <div class="filter blur-sm opacity-30 pointer-events-none select-none">
                 <div class="grid grid-cols-3 gap-4 mb-4">
                   <div class="p-4 bg-slate-800 rounded-xl">Est. NIL Value: $2,450</div>
                   <div class="p-4 bg-slate-800 rounded-xl">Followers: 9,400</div>
                   <div class="p-4 bg-slate-800 rounded-xl">Offers: LSU, Tulane, Bama</div>
                 </div>
+                <div class="h-16"></div>
               </div>
 
-              <div class="absolute inset-0 flex flex-col items-center justify-center p-6 bg-slate-950/75 backdrop-blur-xs">
-                <div class="w-10 h-10 rounded-full bg-amber-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center text-lg mb-2">
+              <div class="absolute inset-0 flex flex-col items-center justify-center px-4 py-5 sm:p-6 bg-slate-950/75 backdrop-blur-xs overflow-y-auto">
+                <div class="w-10 h-10 rounded-full bg-amber-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center text-lg mb-2 shrink-0">
                   <i class="fa-solid fa-lock"></i>
                 </div>
-                <h4 class="font-athletic text-2xl font-bold text-white mb-1">UNLOCK FULL RECRUITING & NIL DOSSIER</h4>
-                <p class="text-xs text-slate-300 max-w-md mb-4">
+                <h4 class="font-athletic text-xl sm:text-2xl font-bold text-white mb-1 leading-tight">UNLOCK FULL RECRUITING & NIL DOSSIER</h4>
+                <p class="text-xs text-slate-300 max-w-md mb-3 sm:mb-4 leading-relaxed">
                   Get verified college offers, social media engagement analytics, local business sponsorship inquiry forms, and contact channels.
                 </p>
                 <div class="flex items-center gap-3">
-                  <button onclick="unlockTest('${escapeAttrJs(a.id)}')" class="px-5 py-2.5 rounded-xl gold-gradient text-slate-950 font-bold text-xs hover:brightness-110 shadow-lg shadow-amber-500/20 transition">
+                  <button onclick="unlockTest('${escapeAttrJs(a.id)}')" class="px-4 sm:px-5 py-2.5 rounded-xl gold-gradient text-slate-950 font-bold text-xs hover:brightness-110 shadow-lg shadow-amber-500/20 transition">
                     Preview Profile Access ($19.99/mo or Free Trial)
                   </button>
                 </div>
-                <p class="text-[10px] text-slate-400 mt-2">Free for verified high school athletic directors & high school coaches.</p>
+                <p class="text-[10px] text-slate-400 mt-2 leading-relaxed">Free for verified high school athletic directors & high school coaches.</p>
               </div>
             </div>
           `}
@@ -2465,7 +2466,7 @@ function renderPOTW() {
     <div class="max-w-4xl mx-auto space-y-8">
       <div class="text-center">
         <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/30">
-          Live Fan Poll  â€¢  Week 11 Round
+          Live Fan Poll  •  Week 11 Round
         </span>
         <h1 class="font-athletic text-4xl sm:text-5xl md:text-6xl font-bold tracking-normal sm:tracking-wide text-white uppercase mt-2 leading-[0.95] break-words max-w-full">
           LOUISIANA ATHLETE OF THE WEEK
@@ -2525,6 +2526,7 @@ async function votePOTW(id) {
 
   // Demo/static mode (no DB-backed UUID): keep local-only behavior.
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(a.id || ''));
+
   if (!isUuid) {
     a.votes += 1;
     render();
@@ -2559,7 +2561,6 @@ async function votePOTW(id) {
       return;
     }
     if (res.status === 501) {
-      // Vote API not configured in this environment; do not fake server persistence.
       alert('Voting is temporarily unavailable. Please try again later.');
       return;
     }
@@ -2637,7 +2638,7 @@ function renderRankings() {
       <div class="glass rounded-2xl overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3">
           <div>
-            <h2 class="font-athletic text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide"><span class="heart-beat mr-1" aria-hidden="true">â¤ï¸</span>Top Fan Vote</h2>
+            <h2 class="font-athletic text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide"><span class="heart-beat mr-1" aria-hidden="true">❤️</span>Top Fan Vote</h2>
             <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Top athletes by fan votes.</p>
           </div>
           <button onclick="navigate('potw')" class="shrink-0 px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 text-red-300 text-xs font-bold transition">View Fan Vote</button>
@@ -2768,32 +2769,32 @@ let sigCanvas, sigCtx;
 
 // Sports Icon Collection mapping
 const SPORT_ICONS = {
-  'football': 'ðŸˆ',
-  'basketball': 'ðŸ€',
-  'baseball': 'âš¾',
+  'football': '🏈',
+  'basketball': '🏀',
+  'baseball': '⚾',
   'soccer': 'âš½',
-  'volleyball': 'ðŸ',
-  'tennis': 'ðŸŽ¾',
-  'golf': 'ðŸŒï¸',
-  'hockey': 'ðŸ’',
-  'lacrosse': 'ðŸ¥',
-  'swimming': 'ðŸŠ',
-  'wrestling': 'ðŸ¤¼',
-  'track & field': 'ðŸƒ',
-  'track': 'ðŸƒ',
-  'cross country': 'ðŸƒ',
-  'softball': 'ðŸ¥Ž',
-  'badminton': 'ðŸ¸',
-  'boxing': 'ðŸ¥Š'
+  'volleyball': '🏐',
+  'tennis': '🎾',
+  'golf': '🏌️',
+  'hockey': '🏒',
+  'lacrosse': '🥍',
+  'swimming': '🏊',
+  'wrestling': '🤼',
+  'track & field': '🏃',
+  'track': '🏃',
+  'cross country': '🏃',
+  'softball': '🥎',
+  'badminton': '🏸',
+  'boxing': '🥊'
 };
 
 function getSportIcon(sportName) {
-  if (!sportName) return 'ðŸˆ';
+  if (!sportName) return '🏈';
   const s = sportName.toLowerCase().trim();
   for (const [key, icon] of Object.entries(SPORT_ICONS)) {
     if (s.includes(key)) return icon;
   }
-  return 'ðŸ†';
+  return '🏆';
 }
 
 // Full Position Titles dictionary
@@ -3032,7 +3033,7 @@ function updateMerchSlidesForAthlete(a) {
     ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover athlete-photo-focus">`
     : renderAthleteAvatar(a);
 
-  // 1. SLIDE 1: Wall Decal Frame â€” attach full Collectible Card (inner dark face) onto 415x652 wall template
+  // 1. SLIDE 1: Wall Decal Frame — attach full Collectible Card (inner dark face) onto 415x652 wall template
   if (decalFrame) {
     renderWallDecalComposite(decalFrame, false);
   }
@@ -3199,7 +3200,7 @@ function openCardModal(id) {
 
   const mascotEl = document.getElementById('lanil-mascot');
   if (mascotEl) {
-    mascotEl.textContent = mascot ? 'â˜… ' + mascot.toUpperCase() + ' â˜…' : '';
+    mascotEl.textContent = mascot ? '★ ' + mascot.toUpperCase() + ' ★' : '';
   }
 
   // School logo medallion
@@ -3392,7 +3393,7 @@ function useDefaultSignatureScript() {
   }
   updateMerchSlidesForAthlete(currentCardAthlete);
   closeModal('sig-modal');
-  showToast('âœï¸ Reverted to authentic facsimile gold script signature.');
+  showToast('✍️️ Reverted to authentic facsimile gold script signature.');
 }
 
 function applySignatureToCard() {
@@ -3664,7 +3665,7 @@ function copyCardShareLink() {
   if (!currentCardAthlete) return;
   const url = 'https://lanilsports.com/athlete/' + (currentCardAthlete.slug || currentCardAthlete.id);
   navigator.clipboard.writeText(url).then(() => {
-    showToast('ðŸ“‹ Share link copied to clipboard!');
+    showToast('📋 Share link copied to clipboard!');
   }).catch(() => {
     prompt('Copy this athlete link:', url);
   });
@@ -3717,9 +3718,9 @@ function openMerchOrder(type) {
     document.getElementById('merch-subtitle').textContent = "Heavy-duty repositionable vinyl wall decal (Fathead style, zero wall damage, safe for drywall & lockers)";
     iconEl.innerHTML = getThemedMerchBadge('border-emerald-400');
     optSelect.innerHTML = `
-      <option value="39.99">Locker Room Decal (18" Ã— 24") - $39.99</option>
-      <option value="49.99">Bedroom Wall Poster Decal (24" Ã— 36") - $49.99</option>
-      <option value="69.99">Life-Size Athletic Cutout Decal (36" Ã— 60") - $69.99</option>
+      <option value="39.99">Locker Room Decal (18" × 24") - $39.99</option>
+      <option value="49.99">Bedroom Wall Poster Decal (24" × 36") - $49.99</option>
+      <option value="69.99">Life-Size Athletic Cutout Decal (36" × 60") - $69.99</option>
     `;
   }
 
@@ -3823,19 +3824,19 @@ function handleMerchCheckout(e) {
   else if (activeMerchType === 'card') item = 'LANIL Collector Card';
   else if (activeMerchType === 'poster') item = 'Custom Peel & Stick Poster Decal';
 
-  alert('ðŸŽ‰ Order Initialized for ' + currentCardAthlete.full_name + '!' +
+  alert('🎉 Order Initialized for ' + currentCardAthlete.full_name + '!' +
         '\n\nItem: ' + item +
         '\nTotal Price: ' + price +
         '\n\n--- GUARANTEED REVENUE SHARE (ACT 810 COMPLIANT) ---' +
-        '\nâ€¢ Student-Athlete NIL Split (20%): $' + playerPayout + ' deposited to athlete/parent' +
-        '\nâ€¢ High School Athletic Fund (10%): $' + schoolPayout + ' deposited to ' + currentCardAthlete.school_name +
-        '\nâ€¢ Production, Fulfillment & Platform: $' + fulfillmentAndPlatform + ' (Profitable zero-inventory on-demand)' +
+        '\n• Student-Athlete NIL Split (20%): $' + playerPayout + ' deposited to athlete/parent' +
+        '\n• High School Athletic Fund (10%): $' + schoolPayout + ' deposited to ' + currentCardAthlete.school_name +
+        '\n• Production, Fulfillment & Platform: $' + fulfillmentAndPlatform + ' (Profitable zero-inventory on-demand)' +
         '\n\nFulfillment: ' + (activeMerchType === 'digital-pro' ? 'Instant 4K unwatermarked download enabled upon payment.' : 'Zero-inventory print-on-demand (65%-75% margin, 100% compliant with Louisiana Act 810 minor NIL standards).') +
         '\n\nRedirecting to secure Stripe Checkout...');
   closeModal('merch-modal');
   if (activeMerchType === 'digital-pro') {
     downloadCard(true);
-    showToast('ðŸŒŸ Ultra-HD Pro Card (Unwatermarked 4K) Unlocked & Downloaded!');
+    showToast('🌟 Ultra-HD Pro Card (Unwatermarked 4K) Unlocked & Downloaded!');
   } else {
     showToast('âœ… Order recorded for ' + currentCardAthlete.full_name + '! Check email for fulfillment tracking.');
   }
@@ -4000,7 +4001,7 @@ function initAutomatedImagePull() {
           loadLiveSupabaseAthletes(true);
         })
         .subscribe((status) => {
-          console.log('ðŸ“¡ Real-time automated image pull channel status:', status);
+          console.log('📡 Real-time automated image pull channel status:', status);
         });
     }
   } catch (e) {

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -120,16 +120,16 @@
 
       <!-- Brand Logo -->
       <div class="flex items-end gap-1.5 sm:gap-2 cursor-pointer shrink-0" onclick="navigate('home')">
-        <div class="w-9 h-10 sm:w-10 sm:h-11 shrink-0 relative">
-          <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-lg" aria-label="Louisiana boot logo" role="img">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg" aria-label="Louisiana state logo" role="img">
             <defs>
               <linearGradient id="bootGold" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" style="stop-color:#f59e0b"/>
                 <stop offset="100%" style="stop-color:#fde047"/>
               </linearGradient>
             </defs>
-            <path d="M26 6 L58 6 L64 12 L74 12 L76 24 L68 34 L68 44 L78 54 L90 64 L94 78 L86 88 L72 90 L60 82 L48 80 L44 92 L46 104 L36 112 L22 104 L14 88 L18 70 L24 52 L24 34 L20 20 Z" fill="url(#bootGold)" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
-            <text x="47" y="52" text-anchor="middle" font-family="Teko, Arial Black, sans-serif" font-size="34" font-weight="700" fill="#111827">LA</text>
+            <path d="M11.9,13.4 L56.5,13.7 L58.2,15.8 L56.9,16.6 L56.7,20.3 L59.4,22.6 L59.8,28.0 L57.6,32.2 L53.3,34.8 L52.2,38.9 L50.4,38.5 L50.1,45.2 L47.9,45.4 L49.2,49.0 L47.9,50.3 L82.4,50.3 L80.6,56.3 L83.6,60.3 L84.3,63.3 L86.5,65.2 L81.1,67.7 L80.7,69.5 L85.1,70.7 L87.0,67.8 L90.8,70.7 L90.5,73.0 L88.3,74.0 L84.2,73.1 L84.7,74.8 L83.3,77.4 L86.8,79.7 L92.4,80.4 L94.4,83.1 L96.0,83.5 L93.1,86.6 L89.9,86.0 L87.2,82.8 L80.5,81.1 L80.5,78.0 L77.2,79.0 L77.4,81.6 L75.9,84.0 L73.5,84.4 L71.7,81.7 L67.5,81.6 L66.0,84.4 L63.2,85.2 L60.2,83.5 L57.8,83.3 L55.5,78.8 L51.4,76.8 L49.8,77.1 L48.2,73.3 L43.4,73.8 L43.3,71.5 L38.6,73.7 L39.2,75.4 L35.6,77.0 L30.0,76.2 L23.5,73.7 L18.9,72.6 L9.0,73.5 L7.7,74.2 L6.1,72.4 L10.4,65.9 L9.0,62.4 L10.3,60.5 L9.7,58.0 L11.5,56.1 L13.4,51.4 L13.1,47.5 L8.1,40.1 L8.0,36.1 L4.0,32.1 L4.0,13.4 L11.9,13.4 Z" fill="url(#bootGold)" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+            <text x="34" y="43" text-anchor="middle" font-family="Teko, Arial Black, sans-serif" font-size="24" font-weight="700" fill="#111827">LA</text>
           </svg>
         </div>
         <div class="pb-0.5 sm:pb-1">
@@ -1132,7 +1132,7 @@ function navigate(view, opts = {}) {
   }
   currentView = view;
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function goBack() {
@@ -1156,7 +1156,7 @@ window.addEventListener('popstate', (event) => {
   const state = event.state || {};
   currentView = state.view || 'home';
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'auto' });
 });
 
 if (!history.state || typeof history.state.view === 'undefined') {
@@ -1168,14 +1168,22 @@ function render() {
   if (!container) return;
   updateMobileNavActive(currentView);
   updateBackButton();
+
+  const heavy = (currentView === 'directory' || currentView === 'rankings' || currentView === 'potw');
+  if (heavy) {
+    container.innerHTML = '<div class="py-16 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin text-2xl text-amber-400 mb-3"></i><div class="text-sm font-semibold">Loading...</div></div>';
+    requestAnimationFrame(() => {
+      const app = document.getElementById('app');
+      if (!app) return;
+      if (currentView === 'directory') app.innerHTML = renderDirectory();
+      else if (currentView === 'potw') app.innerHTML = renderPOTW();
+      else if (currentView === 'rankings') app.innerHTML = renderRankings();
+    });
+    return;
+  }
+
   if (currentView === 'home') {
     container.innerHTML = renderHome();
-  } else if (currentView === 'directory') {
-    container.innerHTML = renderDirectory();
-  } else if (currentView === 'potw') {
-    container.innerHTML = renderPOTW();
-  } else if (currentView === 'rankings') {
-    container.innerHTML = renderRankings();
   } else if (currentView === 'pricing') {
     container.innerHTML = renderPricing();
   }
@@ -1329,16 +1337,16 @@ function renderHome() {
         </div>
         <p class="font-athletic text-[7vw] sm:text-4xl md:text-5xl tracking-wide uppercase text-white/90 whitespace-nowrap leading-none mt-1">Discover Louisiana Talent</p>
       </div>
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <button onclick="navigate('directory')" class="glow-border px-5 py-2.5 rounded-xl text-white font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition" style="--glow-color:#f5b700;--glow-inner:rgba(30,41,59,0.96);">
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-4 sm:gap-3">
+        <button onclick="navigate('directory')" class="glow-border px-6 py-3.5 sm:px-5 sm:py-2.5 min-h-[48px] rounded-xl text-white font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition touch-manipulation" style="--glow-color:#f5b700;--glow-inner:rgba(30,41,59,0.96);">
           <i class="fa-solid fa-users mr-1.5 text-amber-400 heart-beat"></i> View Full Directory
         </button>
-        <button onclick="navigate('rankings')" class="glow-border px-5 py-2.5 rounded-xl text-white font-bold text-sm hover:brightness-110 transition" style="--glow-color:#a855f7;--glow-inner:rgba(30,41,59,0.96);">
+        <button onclick="navigate('rankings')" class="glow-border px-6 py-3.5 sm:px-5 sm:py-2.5 min-h-[48px] rounded-xl text-white font-bold text-sm hover:brightness-110 transition touch-manipulation" style="--glow-color:#a855f7;--glow-inner:rgba(30,41,59,0.96);">
           <i class="fa-solid fa-trophy text-purple-400 mr-1.5 heart-beat"></i> Rankings
         </button>
       </div>
-      <div class="mt-4 flex justify-center">
-        <button onclick="navigate('potw')" class="glow-border inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white font-bold text-sm sm:text-base hover:brightness-110 transition" style="--glow-color:#ef4444;--glow-inner:rgba(45,16,24,0.96);">
+      <div class="mt-5 flex justify-center">
+        <button onclick="navigate('potw')" class="glow-border inline-flex items-center gap-3 px-6 py-3.5 sm:px-4 sm:py-2 min-h-[48px] rounded-xl text-white font-bold text-sm sm:text-base hover:brightness-110 transition touch-manipulation" style="--glow-color:#ef4444;--glow-inner:rgba(45,16,24,0.96);">
           <span class="heart-beat text-4xl sm:text-5xl leading-none" aria-hidden="true">❤️</span>
           <span class="font-athletic tracking-wide uppercase">Top Fan Vote</span>
         </button>

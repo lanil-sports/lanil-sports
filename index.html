@@ -190,7 +190,7 @@
 
   <!-- Athlete Profile Modal / Drawer -->
   <div id="athlete-drawer" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-    <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+    <div class="bg-slate-900 border-2 border-amber-400/80 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl shadow-amber-500/10 relative">
       <div id="drawer-content"></div>
     </div>
   </div>
@@ -2252,6 +2252,7 @@ function openAthleteDetail(id) {
         </div>
 
         <div class="mt-8 pt-6 border-t-2 border-amber-400/30">
+          <div class="rounded-2xl border-2 border-amber-400/80 bg-slate-900/30 p-4 sm:p-5 shadow-sm shadow-amber-500/10">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h3 class="font-athletic text-2xl font-bold text-white tracking-wide">RECRUITING & NIL INTELLIGENCE</h3>
@@ -2414,6 +2415,7 @@ function openAthleteDetail(id) {
               </div>
             </div>
           `}
+          </div>
         </div>
       </div>
     </div>

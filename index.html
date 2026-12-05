@@ -3544,7 +3544,7 @@ function addTiledWatermarkToClone(clone) {
 
   const overlay = document.createElement('div');
   overlay.setAttribute('data-export-watermark', '1');
-  overlay.style.cssText = 'position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;opacity:0.20;mix-blend-mode:screen;background-image:url("/assets/lanil-watermark-white.jpg");background-repeat:repeat;background-size:140px auto;background-position:center;';
+  overlay.style.cssText = 'position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;opacity:0.30;mix-blend-mode:screen;background-image:url("/assets/lanil-watermark-white.jpg");background-repeat:repeat;background-size:260px auto;background-position:center;';
   container.appendChild(overlay);
 }
 
@@ -3561,10 +3561,26 @@ function simplifySignatureForExport(clone) {
     sigBox.style.padding = '0';
     sigBox.style.minHeight = '0';
   }
-  // hide the decorative "✍" marker but keep the signature text/image
+  // hide the decorative marker but keep the signature text/image
   if (sigBox) {
-    const marker = Array.from(sigBox.querySelectorAll('span')).find(s => (s.textContent || '').trim() === '✍');
+    const marker = Array.from(sigBox.querySelectorAll('span')).find(s => {
+      const t = (s.textContent || '').trim();
+      return t === '✍️' || t.includes('✍') || t === '�o?�,?' || t === '�o?';
+    });
     if (marker) marker.style.display = 'none';
+  }
+  // ensure signature remains visible in export
+  const sigText = clone.querySelector('#lanil-sig');
+  const sigImg = clone.querySelector('#lanil-sig-img');
+  if (sigText && (sigText.textContent || '').trim()) {
+    sigText.style.display = 'inline-block';
+    sigText.style.opacity = '1';
+    sigText.style.visibility = 'visible';
+  }
+  if (sigImg && sigImg.getAttribute('src') && !sigImg.classList.contains('hidden') && sigImg.style.display !== 'none') {
+    sigImg.style.display = 'block';
+    sigImg.style.opacity = '1';
+    sigImg.style.visibility = 'visible';
   }
 }
 

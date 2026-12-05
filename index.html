@@ -266,6 +266,7 @@
         <button onclick="shareProfileX()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-x-twitter text-white"></i>X</button>
         <button onclick="shareProfileFacebook()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-facebook text-blue-400"></i>Facebook</button>
         <button onclick="copyProfileShareText()" class="col-span-2 px-3 py-2.5 rounded-xl gold-gradient text-slate-950 text-sm font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-copy"></i>Copy Profile Info</button>
+        <a id="share-profile-open-link" href="#" target="_blank" rel="noopener" class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-sm font-bold text-amber-300 flex items-center justify-center gap-2"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open LANIL Player Profile</a>
       </div>
     </div>
   </div>
@@ -2199,8 +2200,7 @@ function buildAthleteProfileShareText(a) {
     });
   }
   lines.push('');
-  lines.push('Profile Link');
-  lines.push(url);
+  lines.push('LANIL Player Profile: ' + url);
   // Intentionally excludes Recruiting & NIL Intelligence.
   return { url, title: (a.full_name || 'LANIL Athlete') + ' | LANIL Sports', text: lines.join('\n') };
 }
@@ -2211,6 +2211,8 @@ async function shareAthleteProfile(id) {
   currentShareProfileAthlete = a;
   const sub = document.getElementById('share-profile-subtitle');
   if (sub) sub.textContent = 'Share ' + (a.full_name || 'this athlete') + "'s profile (excluding Recruiting & NIL Intelligence).";
+  const openLink = document.getElementById('share-profile-open-link');
+  if (openLink) openLink.href = window.location.origin + window.location.pathname + '?athlete=' + encodeURIComponent(a.slug || a.id);
   openModal('share-profile-modal');
 }
 

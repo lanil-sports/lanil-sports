@@ -2266,10 +2266,10 @@ function openAthleteDetail(id) {
             <div class="space-y-5 bg-slate-800/30 border border-emerald-400/30 rounded-2xl p-5">
               <!-- Top 3 Financial & Recruiting Metrics -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="bg-slate-800 rounded-xl p-3 border border-white/5">
-                  <span class="text-[10px] text-white uppercase font-bold">Estimated Annual NIL</span>
-                  <span class="font-athletic text-2xl font-bold text-[#0cc609] block"><span class="text-white text-[0.9em]">$</span>${(a.est_nil_value || 0).toLocaleString()}</span>
-                  <span class="text-[10px] text-white font-bold">Based on stats, offers & reach</span>
+                <div class="bg-gradient-to-b from-[#00c800] via-[#0a8f08] to-black rounded-xl p-3 border border-[#00c800]/60 shadow-sm">
+                  <span class="text-[10px] text-white uppercase font-bold" style="-webkit-text-stroke:0.5px #000;paint-order:stroke fill;text-shadow:0 1px 1px rgba(0,0,0,0.85)">Estimated Annual NIL</span>
+                  <span class="font-athletic text-2xl font-bold text-white block" style="-webkit-text-stroke:0.8px #000;paint-order:stroke fill;text-shadow:0 1px 2px rgba(0,0,0,0.9)"><span class="text-white text-[0.9em]">$</span>${(a.est_nil_value || 0).toLocaleString()}</span>
+                  <span class="text-[10px] text-white font-bold" style="text-shadow:0 1px 1px rgba(0,0,0,0.85)">Based on stats, offers & reach</span>
                 </div>
                 <div class="bg-slate-800 rounded-xl p-3 border border-white/5">
                   <span class="text-[10px] text-white uppercase font-bold">Social Following</span>
@@ -2283,8 +2283,32 @@ function openAthleteDetail(id) {
                 </div>
                 <div class="bg-slate-800 rounded-xl p-3 border border-white/5">
                   <span class="text-[10px] text-white uppercase font-bold">Recruiting Status</span>
-                  <span class="font-athletic text-2xl font-bold text-amber-400 block">${(a.potential_colleges || []).length} Offers</span>
-                  <span class="text-[10px] text-white font-bold">Division I & Regional Interest</span>
+                  ${(() => {
+                    const colleges = Array.isArray(a.potential_colleges) ? a.potential_colleges.filter(Boolean) : [];
+                    const withLogos = colleges.map(c => ({ name: c, logo: getCollegeLogo(c) })).filter(x => x.logo);
+                    if (colleges.length === 1) {
+                      const only = colleges[0];
+                      const logo = getCollegeLogo(only);
+                      return `
+                        <div class="flex items-center gap-2 mt-1">
+                          ${logo ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(only)}" class="w-8 h-8 object-contain drop-shadow shrink-0" onerror="this.style.display='none'">` : ''}
+                          <span class="font-bold text-white text-sm leading-tight">${escapeHtml(only)}</span>
+                        </div>
+                        <span class="text-[10px] text-white font-bold">Reported Offer</span>
+                      `;
+                    }
+                    if (colleges.length > 1) {
+                      const shown = withLogos.slice(0, 4);
+                      return `
+                        <span class="font-athletic text-2xl font-bold text-amber-400 block">${colleges.length} Offers</span>
+                        ${shown.length ? `<div class="flex items-center gap-1 flex-wrap mt-1">${shown.map(x => `<img src="${escapeHtml(x.logo)}" alt="${escapeHtml(x.name)}" title="${escapeHtml(x.name)}" class="w-5 h-5 object-contain drop-shadow" onerror="this.style.display='none'">`).join('')}</div>` : `<span class="text-[10px] text-white font-bold">Division I & Regional Interest</span>`}
+                      `;
+                    }
+                    return `
+                      <span class="font-athletic text-2xl font-bold text-white block">0 Offers</span>
+                      <span class="text-[10px] text-white font-bold">No reported offers yet</span>
+                    `;
+                  })()}
                 </div>
               </div>
 

@@ -261,13 +261,13 @@
       <button onclick="closeModal('card-modal')" aria-label="Close collectible card" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-11 h-11 flex items-center justify-center rounded-full bg-slate-800/90 border border-white/10 text-slate-200 hover:text-white hover:bg-slate-700 text-xl z-30 shadow-lg">✕</button>
       
       <div class="mb-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40">
+        <span id="merch-modal-badge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40">
           <i class="fa-solid fa-certificate"></i> Official LANIL Authentic Playing Card
         </span>
-        <h3 class="font-athletic text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white mt-1">
+        <h3 id="merch-modal-title" class="font-athletic text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white mt-1">
           COLLECTIBLE ATHLETE CARD
         </h3>
-        <p class="text-xs text-slate-400">Save your free digital card (Facebook & Instagram) or purchase physical collector cards & wall decals.</p>
+        <p id="merch-modal-subtitle" class="text-xs text-slate-400">Save your free digital card (Facebook & Instagram) or purchase physical collector cards & wall decals.</p>
       </div>
 
       <!-- The Authentic LANIL Physical Card Frame -->
@@ -2980,6 +2980,26 @@ function setMerchSlide(idx) {
   });
 
   if (captionEl) captionEl.textContent = titles[idx] || titles[0];
+
+  const modalBadge = document.getElementById('merch-modal-badge');
+  const modalTitle = document.getElementById('merch-modal-title');
+  const modalSubtitle = document.getElementById('merch-modal-subtitle');
+  if (idx === 1) {
+    if (modalBadge) {
+      modalBadge.className = 'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 border border-emerald-400/40';
+      modalBadge.innerHTML = '<i class="fa-solid fa-certificate"></i> Official LANIL Wall Decal';
+    }
+    if (modalTitle) modalTitle.textContent = 'COLLECTIBLE WALL DECAL';
+    if (modalSubtitle) modalSubtitle.textContent = 'Preview your athlete wall decal. Order a clean, ready-to-hang collectible for bedroom, locker, or gym.';
+  } else {
+    if (modalBadge) {
+      modalBadge.className = 'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40';
+      modalBadge.innerHTML = '<i class="fa-solid fa-certificate"></i> Official LANIL Authentic Playing Card';
+    }
+    if (modalTitle) modalTitle.textContent = 'COLLECTIBLE ATHLETE CARD';
+    if (modalSubtitle) modalSubtitle.textContent = 'Save your free digital card (Facebook & Instagram) or purchase physical collector cards & wall decals.';
+  }
+
   if (idx === 1 && typeof syncWallDecalCardScale === 'function') {
     requestAnimationFrame(() => {
       syncWallDecalCardScale();

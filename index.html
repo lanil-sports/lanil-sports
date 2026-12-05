@@ -1677,7 +1677,8 @@ const COLLEGE_LOGOS = {
   "houston": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
   "tcu": "https://a.espncdn.com/i/teamlogos/ncaa/500/2628.png",
   "memphis": "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
-  "southern miss": "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png"
+  "southern miss": "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png",
+  "quinnipiac": "https://a.espncdn.com/i/teamlogos/ncaa/500/2514.png"
 };
 
 
@@ -2444,8 +2445,23 @@ function openAthleteDetail(id) {
                 </div>
                 <div class="bg-slate-800 rounded-xl p-3 border border-white/5">
                   <span class="text-[10px] text-white uppercase font-bold">Recruiting Status</span>
-                  <span class="font-athletic text-2xl font-bold text-amber-400 block">${(a.potential_colleges || []).length} Offers</span>
-                  <span class="text-[10px] text-white font-bold">Division I & Regional Interest</span>
+                  ${(() => {
+                    const colleges = Array.isArray(a.potential_colleges) ? a.potential_colleges.filter(Boolean) : [];
+                    const withLogos = colleges.map(c => ({ name: c, logo: getCollegeLogo(c) })).filter(x => x.logo);
+                    if (colleges.length > 0 && withLogos.length > 0) {
+                      const shown = withLogos.slice(0, 4);
+                      const extra = colleges.length - shown.length;
+                      return `
+                        <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                          ${shown.map(x => `<img src="${escapeHtml(x.logo)}" alt="${escapeHtml(x.name)}" title="${escapeHtml(x.name)}" class="w-8 h-8 object-contain drop-shadow" onerror="this.style.display='none'">`).join('')}
+                          ${extra > 0 ? `<span class="text-xs font-bold text-white/90">+${extra}</span>` : ''}
+                        </div>
+                        <span class="text-[10px] text-white font-bold block mt-1">${colleges.length} ${colleges.length === 1 ? 'Offer' : 'Offers'}</span>
+                      `;
+                    }
+                    return `<span class="font-athletic text-2xl font-bold text-amber-400 block">${colleges.length} ${colleges.length === 1 ? 'Offer' : 'Offers'}</span>
+                  <span class="text-[10px] text-white font-bold">Division I & Regional Interest</span>`;
+                  })()}
                 </div>
               </div>
 

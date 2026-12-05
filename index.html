@@ -2099,7 +2099,7 @@ function renderAthleteCard(a, opts = {}) {
               <span class="block text-[9px] uppercase font-bold text-white" style="-webkit-text-stroke:0.5px #000;paint-order:stroke fill;text-shadow:0 1px 1px rgba(0,0,0,0.85)">Est. NIL Value</span>
               <span class="font-athletic text-2xl font-bold leading-none text-white" style="-webkit-text-stroke:0.8px #000;paint-order:stroke fill;text-shadow:0 1px 2px rgba(0,0,0,0.9)"><span class="text-white text-[0.9em]">$</span><span class="text-white">${(Number(a.est_nil_value) || 0).toLocaleString()}</span><span class="text-white text-[0.75em]">/yr</span></span>
             </div>
-            <div class="bg-slate-900/60 border border-white/5 rounded-lg p-2 text-center">
+            <div class="bg-black border border-white/10 rounded-lg p-2 text-center">
               <span class="block text-[9px] uppercase font-bold text-white">College Interest</span>
               ${(() => {
                 const colleges = Array.isArray(a.potential_colleges) ? a.potential_colleges.filter(Boolean) : [];

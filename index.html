@@ -254,6 +254,22 @@
     </div>
   </div>
 
+  <!-- Share Athlete Profile Modal -->
+  <div id="share-profile-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-400/80 rounded-2xl max-w-md w-full p-5 relative shadow-2xl shadow-amber-500/10">
+      <button onclick="closeModal('share-profile-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
+      <h3 class="font-athletic text-2xl font-bold text-white uppercase tracking-wide mb-1">Share Player Profile</h3>
+      <p id="share-profile-subtitle" class="text-xs text-slate-300 mb-4">Share this athlete profile (excluding Recruiting & NIL Intelligence).</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="shareProfileNative()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-solid fa-share-nodes text-amber-400"></i>Share</button>
+        <button onclick="shareProfileEmail()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-solid fa-envelope text-amber-400"></i>Email</button>
+        <button onclick="shareProfileX()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-x-twitter text-white"></i>X</button>
+        <button onclick="shareProfileFacebook()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-facebook text-blue-400"></i>Facebook</button>
+        <button onclick="copyProfileShareText()" class="col-span-2 px-3 py-2.5 rounded-xl gold-gradient text-slate-950 text-sm font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-copy"></i>Copy Profile Info</button>
+      </div>
+    </div>
+  </div>
+
   <!-- LANIL Shareable Athlete Playing Card Modal -->
   <div id="card-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-start sm:items-center justify-center px-2 pb-2 pt-12 sm:p-4 overflow-y-auto">
     <div class="bg-slate-900 border-2 border-amber-400/80 rounded-2xl max-w-lg w-full max-h-[calc(100vh-3.5rem)] sm:max-h-[92vh] overflow-y-auto pt-12 px-3 pb-3 sm:p-6 relative shadow-2xl shadow-amber-500/10 text-center mt-1 sm:mt-0">
@@ -2135,7 +2151,7 @@ function renderAthleteCard(a, opts = {}) {
             <button onclick="openCardModal('${escapeAttrJs(a.id)}', 0)" class="px-2 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[11px] font-bold text-slate-950 transition flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-id-card"></i> Collectible Card
             </button>
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="px-2 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5">
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="heartbeat-anim px-2 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5" style="animation-delay:0.6s">
               <i class="fa-solid fa-image"></i> Wall Decal
             </button>
           </div>
@@ -2144,48 +2160,100 @@ function renderAthleteCard(a, opts = {}) {
     </div>
   `;
 }
+let currentShareProfileAthlete = null;
+
+function buildAthleteProfileShareText(a) {
+  const url = window.location.origin + window.location.pathname + '?athlete=' + encodeURIComponent(a.slug || a.id);
+  const lines = [];
+  lines.push((a.full_name || 'LANIL Athlete') + ' - LANIL Sports Profile');
+  lines.push('');
+  lines.push('Player Overview');
+  lines.push('Name: ' + (a.full_name || ''));
+  if (a.position || a.primary_sport) lines.push('Position / Sport: ' + [a.position, a.primary_sport].filter(Boolean).join(' / '));
+  if (a.school_name) lines.push('School: ' + a.school_name);
+  if (a.parish_city) lines.push('Location: ' + a.parish_city);
+  if (a.grad_year || a.current_grade) lines.push('Class: ' + [a.grad_year ? ('Class of ' + a.grad_year) : '', a.current_grade ? ('(' + a.current_grade + ')') : ''].filter(Boolean).join(' '));
+  const rating = (a.season_stats_summary || '').toString().match(/LANIL\s*Rating:\s*(\d+)/i);
+  if (rating) lines.push('LANIL Rating: ' + rating[1]);
+  const stars = a.est_nil_value > 30000 ? '5-STAR' : a.est_nil_value > 8000 ? '4-STAR' : '3-STAR';
+  lines.push('Star Rating: ' + stars);
+  const stats = (a.season_stats_summary || '').toString().trim();
+  if (stats) { lines.push(''); lines.push('Season Stats / Summary'); lines.push(stats); }
+  const bio = cleanScoutingText((a.bio || '').toString().trim());
+  if (bio) { lines.push(''); lines.push('Scouting & Athletic Bio'); lines.push(bio); }
+  const socials = [];
+  if (a.social_handles && a.social_handles.instagram) socials.push('Instagram: @' + String(a.social_handles.instagram).replace(/^@/, ''));
+  if (a.social_handles && a.social_handles.twitter) socials.push('X: @' + String(a.social_handles.twitter).replace(/^@/, ''));
+  if (a.social_handles && a.social_handles.youtube) socials.push('YouTube: ' + a.social_handles.youtube);
+  if (socials.length) { lines.push(''); lines.push('Social / Media'); socials.forEach(x => lines.push(x)); }
+  const awards = Array.isArray(a.awards) ? a.awards.filter(Boolean).slice(0, 8) : [];
+  if (awards.length) { lines.push(''); lines.push('Honors / Awards'); awards.forEach(x => lines.push('- ' + x)); }
+  const gp = (typeof getAthleteStatProfile === 'function') ? getAthleteStatProfile(a) : null;
+  if (gp && Array.isArray(gp.games) && gp.games.length) {
+    lines.push('');
+    lines.push('Recent Game Log');
+    gp.games.slice(0, 8).forEach(g => {
+      const parts = [g.date || '', g.opponent || g.opp || '', g.result || g.res || ''].filter(Boolean).join(' ');
+      const stat = (g.line || g.summary || '').toString().trim();
+      lines.push('- ' + (parts + (stat ? ': ' + stat : '')).trim());
+    });
+  }
+  lines.push('');
+  lines.push('Profile Link');
+  lines.push(url);
+  // Intentionally excludes Recruiting & NIL Intelligence.
+  return { url, title: (a.full_name || 'LANIL Athlete') + ' | LANIL Sports', text: lines.join('\n') };
+}
+
 async function shareAthleteProfile(id) {
   const a = ATHLETES.find(x => String(x.id) === String(id) || x.slug === id || x.player_id === id);
   if (!a) return;
-  const url = window.location.origin + window.location.pathname + '?athlete=' + encodeURIComponent(a.slug || a.id);
-  const title = (a.full_name || 'LANIL Athlete') + ' | LANIL Sports';
-  const lines = [];
-  lines.push((a.full_name || 'LANIL Athlete') + ' - LANIL Sports Profile');
-  const line2 = [a.position, a.primary_sport, a.school_name].filter(Boolean).join(' | ');
-  if (line2) lines.push(line2);
-  const line3 = [a.current_grade ? ('Class of ' + a.grad_year + ' (' + a.current_grade + ')') : (a.grad_year ? ('Class of ' + a.grad_year) : ''), a.parish_city].filter(Boolean).join(' | ');
-  if (line3) lines.push(line3);
-  const stats = (a.season_stats_summary || '').toString().trim();
-  if (stats) lines.push('Stats: ' + stats);
-  const bio = cleanScoutingText((a.bio || '').toString().trim());
-  if (bio) lines.push('Bio: ' + bio);
-  const socials = [];
-  if (a.social_handles && a.social_handles.instagram) socials.push('IG: @' + String(a.social_handles.instagram).replace(/^@/, ''));
-  if (a.social_handles && a.social_handles.twitter) socials.push('X: @' + String(a.social_handles.twitter).replace(/^@/, ''));
-  if (a.social_handles && a.social_handles.youtube) socials.push('YouTube: ' + a.social_handles.youtube);
-  if (socials.length) lines.push('Social: ' + socials.join(' | '));
-  const awards = Array.isArray(a.awards) ? a.awards.filter(Boolean).slice(0, 6) : [];
-  if (awards.length) lines.push('Honors: ' + awards.join(', '));
-  const gp = (typeof getAthleteStatProfile === 'function') ? getAthleteStatProfile(a) : null;
-  if (gp && Array.isArray(gp.games) && gp.games.length) {
-    const gLines = gp.games.slice(0, 5).map(g => {
-      const parts = [g.date || '', g.opponent || g.opp || '', g.result || g.res || ''].filter(Boolean).join(' ');
-      const stat = (g.line || g.summary || '').toString().trim();
-      return (parts + (stat ? ': ' + stat : '')).trim();
-    }).filter(Boolean);
-    if (gLines.length) lines.push('Recent Games: ' + gLines.join(' || '));
-  }
-  lines.push('View profile: ' + url);
-  // Intentionally excludes Recruiting & NIL Intelligence section.
-  const text = lines.join('\n');
+  currentShareProfileAthlete = a;
+  const sub = document.getElementById('share-profile-subtitle');
+  if (sub) sub.textContent = 'Share ' + (a.full_name || 'this athlete') + "'s profile (excluding Recruiting & NIL Intelligence).";
+  openModal('share-profile-modal');
+}
+
+async function shareProfileNative() {
+  const a = currentShareProfileAthlete; if (!a) return;
+  const payload = buildAthleteProfileShareText(a);
   if (navigator.share) {
-    try { await navigator.share({ title, text, url }); return; } catch (e) { /* user cancelled or share failed */ }
+    try { await navigator.share({ title: payload.title, text: payload.text, url: payload.url }); return; } catch (e) { /* cancelled */ }
   }
+  await copyProfileShareText();
+}
+
+function shareProfileEmail() {
+  const a = currentShareProfileAthlete; if (!a) return;
+  const payload = buildAthleteProfileShareText(a);
+  const subject = encodeURIComponent(payload.title);
+  const body = encodeURIComponent(payload.text);
+  window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+}
+
+function shareProfileX() {
+  const a = currentShareProfileAthlete; if (!a) return;
+  const payload = buildAthleteProfileShareText(a);
+  const text = encodeURIComponent((a.full_name || 'LANIL Athlete') + ' profile on LANIL Sports');
+  const url = encodeURIComponent(payload.url);
+  window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + url, '_blank', 'noopener');
+}
+
+function shareProfileFacebook() {
+  const a = currentShareProfileAthlete; if (!a) return;
+  const payload = buildAthleteProfileShareText(a);
+  const url = encodeURIComponent(payload.url);
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'noopener');
+}
+
+async function copyProfileShareText() {
+  const a = currentShareProfileAthlete; if (!a) return;
+  const payload = buildAthleteProfileShareText(a);
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(payload.text);
     showToast('Profile info copied for ' + (a.full_name || 'athlete') + '!');
   } catch (e) {
-    window.prompt('Copy profile info:', text);
+    window.prompt('Copy profile info:', payload.text);
   }
 }
 
@@ -2248,7 +2316,7 @@ function openAthleteDetail(id) {
             <button onclick="openCardModal('${escapeAttrJs(a.id)}', 0)" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-id-card"></i> Collectible Card
             </button>
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold text-white shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-1.5">
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="heartbeat-anim px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold text-white shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-1.5" style="animation-delay:0.6s">
               <i class="fa-solid fa-image"></i> Wall Decal
             </button>
           </div>

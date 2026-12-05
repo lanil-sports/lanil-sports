@@ -198,7 +198,7 @@
   <!-- Claim Modal -->
   <div id="claim-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border-2 border-amber-400/80 rounded-2xl max-w-md w-full p-6 relative shadow-2xl shadow-amber-500/10">
-      <button onclick="closeModal('claim-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">âœ•</button>
+      <button onclick="closeModal('claim-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
       <div class="text-center mb-6">
         <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-xl mx-auto mb-3">
           <i class="fa-solid fa-id-badge"></i>
@@ -257,7 +257,7 @@
   <!-- LANIL Shareable Athlete Playing Card Modal -->
   <div id="card-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-start sm:items-center justify-center px-2 pb-2 pt-12 sm:p-4 overflow-y-auto">
     <div class="bg-slate-900 border-2 border-amber-400/80 rounded-2xl max-w-lg w-full max-h-[calc(100vh-3.5rem)] sm:max-h-[92vh] overflow-y-auto pt-12 px-3 pb-3 sm:p-6 relative shadow-2xl shadow-amber-500/10 text-center mt-1 sm:mt-0">
-      <button onclick="closeModal('card-modal')" aria-label="Close collectible card" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-11 h-11 flex items-center justify-center rounded-full bg-slate-800/90 border border-white/10 text-slate-200 hover:text-white hover:bg-slate-700 text-xl z-30 shadow-lg">âœ•</button>
+      <button onclick="closeModal('card-modal')" aria-label="Close collectible card" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-11 h-11 flex items-center justify-center rounded-full bg-slate-800/90 border border-white/10 text-slate-200 hover:text-white hover:bg-slate-700 text-xl z-30 shadow-lg">&times;</button>
       
       <div class="mb-3">
         <span id="merch-modal-badge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40">
@@ -548,7 +548,7 @@
   <!-- Merch Order & Checkout Sheet Modal -->
   <div id="merch-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-amber-400/30 rounded-2xl max-w-md w-full p-6 relative shadow-2xl text-left">
-      <button onclick="closeModal('merch-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">âœ•</button>
+      <button onclick="closeModal('merch-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
       
       <div class="flex items-center gap-2 mb-4">
         <div id="merch-icon" class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center text-sm">
@@ -641,7 +641,7 @@
   <!-- Interactive Athlete Signature Pad Modal -->
   <div id="sig-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-amber-400/30 rounded-2xl max-w-md w-full p-6 relative shadow-2xl text-left">
-      <button onclick="closeModal('sig-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">âœ•</button>
+      <button onclick="closeModal('sig-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
       
       <div class="flex items-center gap-2 mb-3">
         <div class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center text-sm">
@@ -1357,7 +1357,7 @@ function renderHome() {
       </div>
       <div class="mt-5 flex justify-center">
         <button onclick="navigate('potw')" class="glow-border inline-flex items-center gap-3 px-6 py-3.5 sm:px-4 sm:py-2 min-h-[48px] rounded-xl text-white font-bold text-sm sm:text-base hover:brightness-110 transition touch-manipulation" style="--glow-color:#ef4444;--glow-inner:rgba(45,16,24,0.96);">
-          <span class="heart-beat text-4xl sm:text-5xl leading-none" aria-hidden="true">â¤ï¸</span>
+          <i class="fa-solid fa-heart heart-beat text-4xl sm:text-5xl leading-none text-red-500" aria-hidden="true"></i>
           <span class="font-athletic tracking-wide uppercase">Top Fan Vote</span>
         </button>
       </div>
@@ -2143,7 +2143,7 @@ function openAthleteDetail(id) {
     <div class="relative">
       <div class="h-44 sm:h-52 bg-gradient-to-r from-purple-950 via-slate-900 to-amber-950 relative overflow-hidden">
         <div class="absolute inset-0 bg-black/40"></div>
-        <button onclick="closeDrawer()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">âœ•</button>
+        <button onclick="closeDrawer()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">&times;</button>
         
         <div class="absolute bottom-4 left-6 flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400 text-black">

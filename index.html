@@ -2315,22 +2315,22 @@ function openAthleteDetail(id) {
                         ${videoSections.map(v => {
                           const safeUrl = getSafeExternalUrl(v.url);
                           return safeUrl ? `
-                          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="group bg-slate-800/70 hover:bg-slate-700/80 border border-white/10 hover:border-amber-400/40 rounded-xl p-3 transition flex flex-col gap-1.5">
+                          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="group gold-gradient hover:brightness-110 border border-amber-300/60 rounded-xl p-3 transition flex flex-col gap-1.5 text-slate-950 shadow-md shadow-amber-500/20">
                             <div class="flex items-center gap-2">
-                              <span class="w-7 h-7 rounded-lg bg-amber-400/15 text-amber-400 flex items-center justify-center text-xs"><i class="${v.icon}"></i></span>
-                              <span class="font-bold text-white text-xs leading-tight">${escapeHtml(v.label)}</span>
+                              <span class="w-7 h-7 rounded-lg bg-black/10 text-slate-950 flex items-center justify-center text-xs"><i class="${v.icon}"></i></span>
+                              <span class="font-bold text-slate-950 text-xs leading-tight">${escapeHtml(v.label)}</span>
                             </div>
-                            <span class="text-[10px] text-slate-400">${escapeHtml(v.desc)}</span>
-                            <span class="mt-auto pt-1 text-[10px] font-semibold text-amber-400 inline-flex items-center gap-1">Watch <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></span>
+                            <span class="text-[10px] text-slate-900/80 font-medium">${escapeHtml(v.desc)}</span>
+                            <span class="mt-auto pt-1 text-[10px] font-bold text-slate-950 inline-flex items-center gap-1">Watch <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></span>
                           </a>
                         ` : `
-                          <div class="bg-slate-800/40 border border-dashed border-white/10 rounded-xl p-3 flex flex-col gap-1.5">
+                          <div class="gold-gradient border border-amber-300/60 rounded-xl p-3 flex flex-col gap-1.5 text-slate-950 shadow-md shadow-amber-500/20 opacity-90">
                             <div class="flex items-center gap-2">
-                              <span class="w-7 h-7 rounded-lg bg-slate-700/60 text-slate-400 flex items-center justify-center text-xs"><i class="${v.icon}"></i></span>
-                              <span class="font-bold text-slate-200 text-xs leading-tight">${escapeHtml(v.label)}</span>
+                              <span class="w-7 h-7 rounded-lg bg-black/10 text-slate-950 flex items-center justify-center text-xs"><i class="${v.icon}"></i></span>
+                              <span class="font-bold text-slate-950 text-xs leading-tight">${escapeHtml(v.label)}</span>
                             </div>
-                            <span class="text-[10px] text-slate-500">${escapeHtml(v.desc)}</span>
-                            <span class="mt-auto pt-1 text-[10px] font-semibold text-slate-500 inline-flex items-center gap-1">${v.url ? 'Verified on file' : 'Coming soon'}</span>
+                            <span class="text-[10px] text-slate-900/80 font-medium">${escapeHtml(v.desc)}</span>
+                            <span class="mt-auto pt-1 text-[10px] font-bold text-slate-950 inline-flex items-center gap-1">${v.url ? 'Verified on file' : 'Coming soon'}</span>
                           </div>
                         `;
                         }).join('')}
@@ -2361,17 +2361,17 @@ function openAthleteDetail(id) {
               </div>
             </div>
           ` : `
-            <div class="relative rounded-2xl overflow-hidden border border-amber-400/30 bg-slate-900 p-6 text-center min-h-[260px] sm:min-h-[220px]">
+            <div class="relative rounded-2xl overflow-hidden border border-amber-400/30 bg-slate-900 p-6 text-center min-h-[300px] sm:min-h-[250px]">
               <div class="filter blur-sm opacity-30 pointer-events-none select-none">
                 <div class="grid grid-cols-3 gap-4 mb-4">
                   <div class="p-4 bg-slate-800 rounded-xl">Est. NIL Value: $2,450</div>
                   <div class="p-4 bg-slate-800 rounded-xl">Followers: 9,400</div>
                   <div class="p-4 bg-slate-800 rounded-xl">Offers: LSU, Tulane, Bama</div>
                 </div>
-                <div class="h-16"></div>
+                <div class="h-20"></div>
               </div>
 
-              <div class="absolute inset-0 flex flex-col items-center justify-center px-4 py-5 sm:p-6 bg-slate-950/75 backdrop-blur-xs overflow-y-auto">
+              <div class="absolute inset-0 flex flex-col items-center justify-center px-4 pt-8 pb-5 sm:px-6 sm:pt-8 sm:pb-6 bg-slate-950/75 backdrop-blur-xs overflow-y-auto">
                 <div class="w-10 h-10 rounded-full bg-amber-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center text-lg mb-2 shrink-0">
                   <i class="fa-solid fa-lock"></i>
                 </div>

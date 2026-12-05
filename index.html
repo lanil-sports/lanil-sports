@@ -1602,7 +1602,7 @@ function renderDirectory() {
     </div>
 
     <div id="athlete-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      ${visible.length ? visible.map(athlete => renderAthleteCard(athlete)).join('') : `
+      ${visible.length ? visible.map(athlete => renderAthleteCard(athlete, { goldBorder: true })).join('') : `
         <div class="col-span-full rounded-2xl border border-white/10 bg-white/5 p-10 text-center">
           <p class="text-slate-300 text-sm">No athletes match these filters.</p>
           <button onclick="filterClass='all';filterSport='all';filterParish='all';filterLevel='high-school';searchTerm='';currentPage=1;render();" class="mt-4 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider">Clear filters</button>

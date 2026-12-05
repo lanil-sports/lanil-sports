@@ -218,9 +218,9 @@
   </div>
 
   <!-- LANIL Shareable Athlete Playing Card Modal -->
-  <div id="card-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-    <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full max-h-[94vh] sm:max-h-[92vh] overflow-y-auto p-3 sm:p-6 relative shadow-2xl text-center">
-      <button onclick="closeModal('card-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl z-20">✕</button>
+  <div id="card-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-start sm:items-center justify-center px-2 pb-2 pt-12 sm:p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full max-h-[calc(100vh-3.5rem)] sm:max-h-[92vh] overflow-y-auto pt-12 px-3 pb-3 sm:p-6 relative shadow-2xl text-center mt-1 sm:mt-0">
+      <button onclick="closeModal('card-modal')" aria-label="Close collectible card" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-11 h-11 flex items-center justify-center rounded-full bg-slate-800/90 border border-white/10 text-slate-200 hover:text-white hover:bg-slate-700 text-xl z-30 shadow-lg">✕</button>
       
       <div class="mb-3">
         <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40">
@@ -286,11 +286,11 @@
                 </div>
 
                 <!-- Arched School & Mascot Banner over Player Photo -->
-                <div class="py-1.5 px-3 bg-gradient-to-r from-amber-400/15 via-amber-400/25 to-amber-400/15 rounded-lg border border-amber-400/40 mb-2 relative z-10 flex items-center justify-center gap-2 shadow-inner">
-                  <img id="lanil-logo" src="" alt="Mascot Logo" class="w-6 h-6 rounded-full object-contain shrink-0 bg-slate-900/90 p-0.5 border border-amber-400/50 shadow-sm hidden">
-                  <div class="text-center min-w-0 flex-1 leading-tight">
-                    <div id="lanil-school" class="font-athletic text-xs sm:text-sm tracking-wider text-white uppercase font-bold drop-shadow-sm leading-tight text-center"></div>
-                    <div id="lanil-mascot" class="font-athletic text-[11px] sm:text-xs tracking-widest text-amber-300 uppercase font-extrabold leading-none mt-0.5"></div>
+                <div class="py-2 px-2.5 bg-gradient-to-r from-amber-400/15 via-amber-400/25 to-amber-400/15 rounded-lg border border-amber-400/40 mb-2 relative z-10 flex items-center justify-center gap-2 shadow-inner min-h-[4.25rem]">
+                  <img id="lanil-logo" src="" alt="Mascot Logo" class="w-8 h-8 rounded-full object-contain shrink-0 bg-slate-900/90 p-0.5 border border-amber-400/50 shadow-sm hidden">
+                  <div class="text-center min-w-0 flex-1 leading-none flex flex-col items-center justify-center gap-1.5">
+                    <div id="lanil-school" class="font-athletic text-lg sm:text-xl tracking-wider text-white uppercase font-bold drop-shadow-sm leading-none text-center whitespace-nowrap max-w-full overflow-hidden"></div>
+                    <div id="lanil-mascot" class="font-athletic text-base sm:text-lg tracking-widest text-amber-300 uppercase font-extrabold leading-none whitespace-nowrap max-w-full overflow-hidden"></div>
                   </div>
                 </div>
               </div>
@@ -326,8 +326,8 @@
               <div class="relative z-10 mt-1">
                 <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-amber-400/40 rounded-lg p-2.5 shadow-md">
                   <div class="flex items-center justify-between">
-                    <div class="min-w-0 flex-1 mr-2">
-                      <h4 id="card-name" class="font-athletic text-2xl font-bold text-white tracking-wide leading-none truncate"></h4>
+                    <div class="min-w-0 flex-1 mr-1.5">
+                      <h4 id="card-name" class="font-athletic text-lg sm:text-xl font-bold text-white tracking-wide leading-none truncate"></h4>
                       <!-- Full Position Title directly under Name -->
                       <p id="card-pos-full" class="font-athletic text-sm uppercase tracking-wider text-amber-300 font-bold mt-1 leading-none truncate"></p>
                     </div>
@@ -3057,6 +3057,28 @@ function renderWallDecalComposite(containerEl, isThumb = false) {
   }
 }
 
+function fitCardTextToWidth(el, maxSize, minSize) {
+  if (!el) return;
+  const available = el.clientWidth;
+  if (!available) return;
+  let size = maxSize;
+  el.style.whiteSpace = 'nowrap';
+  el.style.fontSize = size + 'px';
+  while (size > minSize && el.scrollWidth > available) {
+    size = Math.max(minSize, size - 0.5);
+    el.style.fontSize = size + 'px';
+  }
+}
+
+function fitCardHeaderText() {
+  fitCardTextToWidth(document.getElementById('lanil-school'), 24, 14);
+  fitCardTextToWidth(document.getElementById('lanil-mascot'), 22, 12);
+}
+
+function fitCardPlayerName() {
+  fitCardTextToWidth(document.getElementById('card-name'), 20, 11);
+}
+
 function openCardModal(id) {
   setMerchSlide(0);
   let a = null;
@@ -3107,11 +3129,6 @@ function openCardModal(id) {
   const schoolEl = document.getElementById('lanil-school');
   if (schoolEl) {
     schoolEl.textContent = rawSchool.toUpperCase();
-    if (rawSchool.length > 25) {
-      schoolEl.className = 'font-athletic text-[11px] sm:text-xs tracking-wider text-white uppercase font-bold drop-shadow-sm leading-tight text-center';
-    } else {
-      schoolEl.className = 'font-athletic text-xs sm:text-sm tracking-wider text-white uppercase font-bold drop-shadow-sm leading-tight text-center';
-    }
   }
 
   const mascotEl = document.getElementById('lanil-mascot');
@@ -3132,7 +3149,11 @@ function openCardModal(id) {
   }
 
   // Athlete name & full position title (Replaces National Showcase / Folsom & removes QB *)
-  document.getElementById('card-name').textContent = a.full_name;
+  const cardNameEl = document.getElementById('card-name');
+  if (cardNameEl) {
+    cardNameEl.textContent = a.full_name;
+    cardNameEl.title = a.full_name || '';
+  }
   
   const posFullEl = document.getElementById('card-pos-full');
   if (posFullEl) {
@@ -3181,10 +3202,23 @@ function openCardModal(id) {
     }
   }
 
+  // Open first so the card has a measurable width, then size the name/header to fit
+  openModal('card-modal');
+  fitCardPlayerName();
+  fitCardHeaderText();
+
   // Populate Wall Decal composite after all Collectible Card fields are updated
   updateMerchSlidesForAthlete(a);
 
-  openModal('card-modal');
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (currentCardAthlete === a) {
+        fitCardPlayerName();
+        fitCardHeaderText();
+        updateMerchSlidesForAthlete(a);
+      }
+    }).catch(() => {});
+  }
 }
 
 function hashCode(str) {

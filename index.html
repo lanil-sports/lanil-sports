@@ -119,13 +119,22 @@
       </button>
 
       <!-- Brand Logo -->
-      <div class="flex items-center gap-2 sm:gap-3 cursor-pointer shrink-0" onclick="navigate('home')">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center font-athletic text-xl sm:text-2xl text-black font-bold shadow-lg shadow-amber-500/20">
-          LA
+      <div class="flex items-end gap-1.5 sm:gap-2 cursor-pointer shrink-0" onclick="navigate('home')">
+        <div class="w-9 h-10 sm:w-10 sm:h-11 shrink-0 relative">
+          <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-lg" aria-label="Louisiana boot logo" role="img">
+            <defs>
+              <linearGradient id="bootGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f59e0b"/>
+                <stop offset="100%" style="stop-color:#fde047"/>
+              </linearGradient>
+            </defs>
+            <path d="M26 6 L58 6 L64 12 L74 12 L76 24 L68 34 L68 44 L78 54 L90 64 L94 78 L86 88 L72 90 L60 82 L48 80 L44 92 L46 104 L36 112 L22 104 L14 88 L18 70 L24 52 L24 34 L20 20 Z" fill="url(#bootGold)" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="47" y="52" text-anchor="middle" font-family="Teko, Arial Black, sans-serif" font-size="34" font-weight="700" fill="#111827">LA</text>
+          </svg>
         </div>
-        <div>
+        <div class="pb-0.5 sm:pb-1">
           <div class="flex items-center gap-1 sm:gap-1.5">
-            <span class="font-athletic text-xl sm:text-2xl tracking-wider font-bold text-white leading-none inline-flex items-center">LANIL<span class="text-amber-400 text-sm sm:text-[16px] font-bold tracking-widest uppercase self-center ml-0.5" style="line-height:1;margin-top:0">SPORTS</span></span>
+            <span class="font-athletic text-xl sm:text-2xl tracking-wider font-bold text-white leading-none inline-flex items-center">NIL<span class="text-amber-400 text-sm sm:text-[16px] font-bold tracking-widest uppercase self-center ml-0.5" style="line-height:1;margin-top:0">SPORTS</span></span>
             <span class="hidden sm:inline-flex text-[8px] sm:text-[9px] uppercase px-1 py-0.2 sm:px-1.5 sm:py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30">PREPS &bull; COLLEGE</span>
           </div>
           <p class="text-[9px] sm:text-[10px] text-slate-400 -mt-0.5 tracking-tight hidden sm:block">Louisiana Preps to College NIL Directory</p>
@@ -172,7 +181,7 @@
         <i class="fa-solid fa-heart text-xs text-red-500 animate-pulse"></i> Fan Vote
       </button>
       <button onclick="navigate('pricing')" id="mnav-pricing" class="mobile-subnav-btn flex-1 py-1.5 px-2 rounded-xl text-center transition whitespace-nowrap bg-slate-800/90 text-slate-300 hover:text-white border border-white/5 font-bold text-xs flex items-center justify-center gap-1">
-        <i class="fa-solid fa-tag text-xs text-emerald-400"></i> Pricing & NIL
+        <i class="fa-solid fa-tag text-xs text-emerald-400 heart-beat"></i> Pricing & NIL
       </button>
     </nav>
   </header>

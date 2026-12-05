@@ -266,6 +266,7 @@
         <button onclick="shareProfileEmail()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-solid fa-envelope text-amber-400"></i>Email</button>
         <button onclick="copyProfileShareText()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-solid fa-copy text-amber-400"></i>Copy Info</button>
         <button onclick="shareProfileX()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-x-twitter text-white"></i>X</button>
+        <button onclick="shareProfileInstagram()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-instagram text-pink-400"></i>Instagram</button>
         <button onclick="shareProfileFacebook()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-facebook text-blue-400"></i>Facebook</button>
       </div>
     </div>
@@ -2226,6 +2227,22 @@ function shareProfileX() {
   const text = encodeURIComponent((a.full_name || 'LANIL Athlete') + ' profile on LANIL Sports');
   const url = encodeURIComponent(payload.url);
   window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + url, '_blank', 'noopener');
+}
+
+function shareProfileInstagram() {
+  const a = currentShareProfileAthlete; if (!a) return;
+  const payload = buildAthleteProfileShareText(a);
+  const text = payload.text;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Profile copied! Paste into Instagram.');
+      window.open('https://www.instagram.com/', '_blank', 'noopener');
+    }).catch(() => {
+      window.prompt('Copy profile info for Instagram:', text);
+    });
+  } else {
+    window.prompt('Copy profile info for Instagram:', text);
+  }
 }
 
 function shareProfileFacebook() {

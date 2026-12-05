@@ -2050,9 +2050,9 @@ function renderAthleteCard(a, opts = {}) {
         </div>
 
         <div class="pt-3 border-t border-white/10 flex items-center gap-2">
-          <button onclick="openAthleteDetail('${escapeAttrJs(a.id)}')" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition flex items-center justify-center gap-1.5">
+          <button onclick="openAthleteDetail('${escapeAttrJs(a.id)}')" class="flex-1 py-2 rounded-xl gold-gradient hover:brightness-110 text-xs font-bold text-white transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
             <span>View Full Profile</span>
-            <i class="fa-solid fa-arrow-right text-[10px] text-amber-400"></i>
+            <i class="fa-solid fa-arrow-right text-[10px] text-white"></i>
           </button>
           <button onclick="openCardModal('${escapeAttrJs(a.id)}')" title="Generate Shareable Card" class="p-2 rounded-xl bg-slate-800/80 hover:bg-amber-400 hover:text-black text-slate-300 text-xs transition">
             <i class="fa-solid fa-share-nodes"></i>

@@ -261,12 +261,12 @@
       <h3 class="font-athletic text-2xl font-bold text-white uppercase tracking-wide mb-1">Share Player Profile</h3>
       <p id="share-profile-subtitle" class="text-xs text-slate-300 mb-4">Share this athlete profile (excluding Recruiting & NIL Intelligence).</p>
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="shareProfileNative()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-solid fa-share-nodes text-amber-400"></i>Share</button>
+        <button onclick="shareProfileNative()" class="col-span-2 px-3 py-2.5 rounded-xl gold-gradient text-slate-950 text-sm font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-share-nodes"></i>Share via Socials</button>
+        <a id="share-profile-open-link" href="#" target="_blank" rel="noopener" class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-sm font-bold text-amber-300 flex items-center justify-center gap-2"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open LANIL Player Profile</a>
         <button onclick="shareProfileEmail()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-solid fa-envelope text-amber-400"></i>Email</button>
+        <button onclick="copyProfileShareText()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-solid fa-copy text-amber-400"></i>Copy Info</button>
         <button onclick="shareProfileX()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-x-twitter text-white"></i>X</button>
         <button onclick="shareProfileFacebook()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-sm font-bold text-white flex items-center justify-center gap-2"><i class="fa-brands fa-facebook text-blue-400"></i>Facebook</button>
-        <button onclick="copyProfileShareText()" class="col-span-2 px-3 py-2.5 rounded-xl gold-gradient text-slate-950 text-sm font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-copy"></i>Copy Profile Info</button>
-        <a id="share-profile-open-link" href="#" target="_blank" rel="noopener" class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-sm font-bold text-amber-300 flex items-center justify-center gap-2"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open LANIL Player Profile</a>
       </div>
     </div>
   </div>

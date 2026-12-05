@@ -1339,11 +1339,11 @@ function renderHome() {
         <div class="flex items-center justify-center gap-2 flex-wrap">
           <span class="font-athletic text-sm sm:text-base md:text-lg tracking-wide text-amber-400 uppercase">Powered by AI</span>
           <span class="text-2xl sm:text-3xl flex items-center gap-1">
-            <span class="inline-block heartbeat-anim" style="animation-delay:0s">ðŸˆ</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.12s">ðŸ€</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.24s">âš¾</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.36s">ðŸƒ</span>
-            <span class="inline-block heartbeat-anim" style="animation-delay:0.48s">ðŸ¥Ž</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0s">🏈</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.12s">🏀</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.24s">⚾</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.36s">🏃</span>
+            <span class="inline-block heartbeat-anim" style="animation-delay:0.48s">🥎</span>
           </span>
         </div>
       </div>
@@ -2818,7 +2818,7 @@ const SPORT_ICONS = {
   'football': 'ðŸˆ',
   'basketball': 'ðŸ€',
   'baseball': 'âš¾',
-  'soccer': 'Ã¢Å¡Â½',
+  if (/volleyball|soccer|basketball|track|cross country|swimming|tennis|golf|wrestling/.test(s)) return 'u';
   'volleyball': 'ðŸ',
   'tennis': 'ðŸŽ¾',
   'golf': 'ðŸŒï¸',
@@ -3478,7 +3478,7 @@ function applySignatureToCard() {
   }
   updateMerchSlidesForAthlete(currentCardAthlete);
   closeModal('sig-modal');
-  showToast('Ã¢Å“â€¦ Custom autograph applied to ' + currentCardAthlete.full_name + "'s card!");
+  showToast('✅ Custom autograph applied to ' + currentCardAthlete.full_name + "'s card!");
 }
 
 // 1-Click Free Digital Card Download (Instagram Story & X)
@@ -3924,7 +3924,7 @@ function handleMerchCheckout(e) {
     downloadCard(true);
     showToast('ðŸŒŸ Ultra-HD Pro Card (Unwatermarked 4K) Unlocked & Downloaded!');
   } else {
-    showToast('Ã¢Å“â€¦ Order recorded for ' + currentCardAthlete.full_name + '! Check email for fulfillment tracking.');
+    showToast('✅ Order recorded for ' + currentCardAthlete.full_name + '! Check email for fulfillment tracking.');
   }
 }
 
@@ -4065,7 +4065,7 @@ async function loadLiveSupabaseAthletes(isSilent = false) {
       });
       render();
       if (!isSilent) {
-        console.log('Ã¢Å“â€¦ Automated image pull active: loaded ' + ATHLETES.length + ' live Louisiana athletes with images from database!');
+        console.log('✅ Automated image pull active: loaded ' + ATHLETES.length + ' live Louisiana athletes with images from database!');
       }
     }
   } catch (err) {
@@ -4083,7 +4083,7 @@ function initAutomatedImagePull() {
       supabaseClient
         .channel('public:athletes:images')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'athletes' }, (payload) => {
-          console.log('Ã¢Å¡Â¡ Real-time database update detected:', payload);
+          console.log('⚡ Real-time database update detected:', payload);
           loadLiveSupabaseAthletes(true);
         })
         .subscribe((status) => {

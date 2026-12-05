@@ -2149,15 +2149,43 @@ async function shareAthleteProfile(id) {
   if (!a) return;
   const url = window.location.origin + window.location.pathname + '?athlete=' + encodeURIComponent(a.slug || a.id);
   const title = (a.full_name || 'LANIL Athlete') + ' | LANIL Sports';
-  const text = 'Check out ' + (a.full_name || 'this athlete') + "'s profile on LANIL Sports.";
+  const lines = [];
+  lines.push((a.full_name || 'LANIL Athlete') + ' - LANIL Sports Profile');
+  const line2 = [a.position, a.primary_sport, a.school_name].filter(Boolean).join(' | ');
+  if (line2) lines.push(line2);
+  const line3 = [a.current_grade ? ('Class of ' + a.grad_year + ' (' + a.current_grade + ')') : (a.grad_year ? ('Class of ' + a.grad_year) : ''), a.parish_city].filter(Boolean).join(' | ');
+  if (line3) lines.push(line3);
+  const stats = (a.season_stats_summary || '').toString().trim();
+  if (stats) lines.push('Stats: ' + stats);
+  const bio = cleanScoutingText((a.bio || '').toString().trim());
+  if (bio) lines.push('Bio: ' + bio);
+  const socials = [];
+  if (a.social_handles && a.social_handles.instagram) socials.push('IG: @' + String(a.social_handles.instagram).replace(/^@/, ''));
+  if (a.social_handles && a.social_handles.twitter) socials.push('X: @' + String(a.social_handles.twitter).replace(/^@/, ''));
+  if (a.social_handles && a.social_handles.youtube) socials.push('YouTube: ' + a.social_handles.youtube);
+  if (socials.length) lines.push('Social: ' + socials.join(' | '));
+  const awards = Array.isArray(a.awards) ? a.awards.filter(Boolean).slice(0, 6) : [];
+  if (awards.length) lines.push('Honors: ' + awards.join(', '));
+  const gp = (typeof getAthleteStatProfile === 'function') ? getAthleteStatProfile(a) : null;
+  if (gp && Array.isArray(gp.games) && gp.games.length) {
+    const gLines = gp.games.slice(0, 5).map(g => {
+      const parts = [g.date || '', g.opponent || g.opp || '', g.result || g.res || ''].filter(Boolean).join(' ');
+      const stat = (g.line || g.summary || '').toString().trim();
+      return (parts + (stat ? ': ' + stat : '')).trim();
+    }).filter(Boolean);
+    if (gLines.length) lines.push('Recent Games: ' + gLines.join(' || '));
+  }
+  lines.push('View profile: ' + url);
+  // Intentionally excludes Recruiting & NIL Intelligence section.
+  const text = lines.join('\n');
   if (navigator.share) {
     try { await navigator.share({ title, text, url }); return; } catch (e) { /* user cancelled or share failed */ }
   }
   try {
-    await navigator.clipboard.writeText(url);
-    showToast('Profile link copied for ' + (a.full_name || 'athlete') + '!');
+    await navigator.clipboard.writeText(text);
+    showToast('Profile info copied for ' + (a.full_name || 'athlete') + '!');
   } catch (e) {
-    window.prompt('Copy profile link:', url);
+    window.prompt('Copy profile info:', text);
   }
 }
 

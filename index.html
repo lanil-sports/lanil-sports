@@ -1460,7 +1460,7 @@ function renderDirectory() {
           <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-400 flex items-center gap-1.5">
             <i class="fa-solid fa-layer-group"></i> Athlete Level:
           </span>
-          <div class="inline-flex p-0.5 rounded-xl bg-slate-900/90 border border-white/10">
+          <div class="inline-flex p-0.5 rounded-xl bg-slate-900/90 border-2 border-amber-400/80 shadow-sm shadow-amber-500/10">
             <button type="button" onclick="updateLevel('high-school')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${filterLevel==='high-school' ? 'bg-amber-400 text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'}">
               <i class="fa-solid fa-school mr-1"></i> High School (LHSAA)
             </button>
@@ -1593,7 +1593,7 @@ function renderDirectory() {
       </div>
     </div>
 
-    <div class="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-amber-400/25 bg-amber-400/5 px-4 py-3">
+    <div class="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border-2 border-amber-400/80 bg-amber-400/5 px-4 py-3 shadow-sm shadow-amber-500/10">
       <p class="text-xs sm:text-sm text-slate-300 text-center sm:text-left">
         <i class="fa-solid fa-database text-amber-400 mr-1"></i>
         Showing <strong class="text-white">${totalCount}</strong> athletes${noActiveFilters ? '' : ' matching your filters'}. <span class="text-slate-400">${photoMatches.length} with verified player photos.</span>

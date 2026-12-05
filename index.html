@@ -2100,7 +2100,7 @@ function renderAthleteCard(a, opts = {}) {
               <span class="font-athletic text-2xl font-bold leading-none text-white" style="-webkit-text-stroke:0.8px #000;paint-order:stroke fill;text-shadow:0 1px 2px rgba(0,0,0,0.9)"><span class="text-white text-[0.9em]">$</span><span class="text-white">${(Number(a.est_nil_value) || 0).toLocaleString()}</span><span class="text-white text-[0.75em]">/yr</span></span>
             </div>
             <div class="bg-black border border-white/10 rounded-lg p-2 text-center">
-              <span class="block text-[9px] uppercase font-bold text-white">College Interest</span>
+              <span class="block text-[11px] uppercase font-bold text-white">College Interest</span>
               ${(() => {
                 const colleges = Array.isArray(a.potential_colleges) ? a.potential_colleges.filter(Boolean) : [];
                 const withLogos = colleges.map(c => ({ name: c, logo: getCollegeLogo(c) })).filter(x => x.logo);
@@ -2108,13 +2108,13 @@ function renderAthleteCard(a, opts = {}) {
                   const shown = withLogos.slice(0, 5);
                   const extra = colleges.length - shown.length;
                   return `
-                    <div class="flex items-center justify-center gap-1 flex-wrap mt-1">
-                      ${shown.map(x => `<img src="${escapeHtml(x.logo)}" alt="${escapeHtml(x.name)}" title="${escapeHtml(x.name)}" class="w-6 h-6 object-contain drop-shadow" onerror="this.style.display='none'">`).join('')}
-                      ${extra > 0 ? `<span class="text-[10px] font-bold text-white/90">+${extra}</span>` : ''}
+                    <div class="flex items-center justify-center gap-1.5 flex-wrap mt-1.5">
+                      ${shown.map(x => `<img src="${escapeHtml(x.logo)}" alt="${escapeHtml(x.name)}" title="${escapeHtml(x.name)}" class="w-8 h-8 object-contain drop-shadow" onerror="this.style.display='none'">`).join('')}
+                      ${extra > 0 ? `<span class="text-xs font-bold text-white/90">+${extra}</span>` : ''}
                     </div>
                   `;
                 }
-                return `<span class="font-athletic text-xl font-bold text-white leading-none">${colleges.length} Offers</span>`;
+                return `<span class="font-athletic text-2xl font-bold text-white leading-none">${colleges.length} Offers</span>`;
               })()}
             </div>
           </div>

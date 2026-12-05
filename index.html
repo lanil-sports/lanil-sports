@@ -2120,19 +2120,57 @@ function renderAthleteCard(a, opts = {}) {
           </div>
         </div>
 
-        <div class="pt-3 border-t border-white/10 flex items-center gap-2">
-          <button onclick="openAthleteDetail('${escapeAttrJs(a.id)}')" class="flex-1 py-2 rounded-xl gold-gradient hover:brightness-110 text-xs font-bold text-white transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
+        <div class="pt-3 border-t border-white/10 space-y-2">
+          <button onclick="openAthleteDetail('${escapeAttrJs(a.id)}')" class="w-full py-2 rounded-xl gold-gradient hover:brightness-110 text-xs font-bold text-white transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
             <span>View Full Profile</span>
             <i class="fa-solid fa-arrow-right text-[10px] text-white"></i>
           </button>
-          <button onclick="openCardModal('${escapeAttrJs(a.id)}')" title="Generate Shareable Card" class="p-2 rounded-xl bg-slate-800/80 hover:bg-amber-400 hover:text-black text-slate-300 text-xs transition">
-            <i class="fa-solid fa-share-nodes"></i>
-          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="shareAthleteProfile('${escapeAttrJs(a.id)}')" class="px-2 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-share-nodes text-amber-400"></i> Share Profile
+            </button>
+            <button onclick="votePOTW('${escapeAttrJs(a.id)}')" class="px-2 py-2 rounded-lg gold-gradient text-black text-[11px] font-bold hover:brightness-110 transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-fire"></i> Vote
+            </button>
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 0)" class="px-2 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[11px] font-bold text-slate-950 transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-id-card"></i> Collectible Card
+            </button>
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="px-2 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-image"></i> Wall Decal
+            </button>
+          </div>
         </div>
       </div>
     </div>
   `;
 }
+async function shareAthleteProfile(id) {
+  const a = ATHLETES.find(x => String(x.id) === String(id) || x.slug === id || x.player_id === id);
+  if (!a) return;
+  const url = window.location.origin + window.location.pathname + '?athlete=' + encodeURIComponent(a.slug || a.id);
+  const title = (a.full_name || 'LANIL Athlete') + ' | LANIL Sports';
+  const text = 'Check out ' + (a.full_name || 'this athlete') + "'s profile on LANIL Sports.";
+  if (navigator.share) {
+    try { await navigator.share({ title, text, url }); return; } catch (e) { /* user cancelled or share failed */ }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast('Profile link copied for ' + (a.full_name || 'athlete') + '!');
+  } catch (e) {
+    window.prompt('Copy profile link:', url);
+  }
+}
+
+let _athleteParamOpened = false;
+function openAthleteFromUrlParam() {
+  if (_athleteParamOpened) return;
+  const params = new URLSearchParams(window.location.search);
+  const athleteParam = params.get('athlete');
+  if (!athleteParam) return;
+  const a = ATHLETES.find(x => String(x.id) === String(athleteParam) || x.slug === athleteParam || x.player_id === athleteParam);
+  if (a) { _athleteParamOpened = true; openAthleteDetail(a.id); }
+}
+
 // LANILSPORTS.COM Core (Part 2: Detail Drawer & Claim)
 function openAthleteDetail(id) {
   const a = ATHLETES.find(x => x.id === id);
@@ -2172,15 +2210,19 @@ function openAthleteDetail(id) {
             </div>
           </div>
 
-          <div class="flex items-center gap-2 w-full sm:w-auto">
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}')" class="heartbeat-anim flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5" style="animation-delay:0.6s">
-              <i class="fa-solid fa-image"></i> Share Card
+          <div class="grid grid-cols-2 gap-2 w-full sm:w-auto sm:min-w-[320px]">
+            <button onclick="shareAthleteProfile('${escapeAttrJs(a.id)}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-white transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-share-nodes text-amber-400"></i> Share Profile
             </button>
-            <div class="flex flex-col items-stretch gap-1 flex-1 sm:flex-none">
-              <button onclick="votePOTW('${escapeAttrJs(a.id)}')" class="heartbeat-anim px-3.5 py-2 rounded-xl gold-gradient text-black font-bold text-xs hover:brightness-110 transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-fire"></i> Vote (${a.votes || 0})
-              </button>
-            </div>
+            <button onclick="votePOTW('${escapeAttrJs(a.id)}')" class="heartbeat-anim px-3 py-2 rounded-xl gold-gradient text-black font-bold text-xs hover:brightness-110 transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-fire"></i> Vote (${a.votes || 0})
+            </button>
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 0)" class="heartbeat-anim px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5" style="animation-delay:0.6s">
+              <i class="fa-solid fa-id-card"></i> Collectible Card
+            </button>
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold text-white shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-image"></i> Wall Decal
+            </button>
           </div>
         </div>
 
@@ -3212,8 +3254,8 @@ function fitWallDecalText() {
   fitCardTextToWidth(document.getElementById('merch-decal-footer-title'), 15, 7);
 }
 
-function openCardModal(id) {
-  setMerchSlide(0);
+function openCardModal(id, slide = 0) {
+  setMerchSlide(Number(slide) === 1 ? 1 : 0);
   let a = null;
   if (id !== undefined && id !== null && id !== '') {
     a = ATHLETES.find(x => String(x.id) === String(id) || x.id === id || x.player_id === id || (x.slug && x.slug === id));
@@ -4106,6 +4148,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCardCarouselSwipe();
   render();
   initAutomatedImagePull();
+  setTimeout(openAthleteFromUrlParam, 600);
+  setTimeout(openAthleteFromUrlParam, 2200);
 });
 
 </script>
@@ -4120,11 +4164,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <i class="fa-solid fa-users text-base"></i>
       <span class="text-[10px] font-medium mt-0.5">Directory</span>
     </button>
-    <button onclick="openCardModal(currentCardAthlete ? currentCardAthlete.id : '2')" id="bnav-card" class="mobile-bnav -mt-4 flex flex-col items-center justify-center">
+    <button onclick="openCardModal(currentCardAthlete ? currentCardAthlete.id : '2', 0)" id="bnav-card" class="mobile-bnav -mt-4 flex flex-col items-center justify-center">
       <div class="w-11 h-11 rounded-full gold-gradient text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/30 border-2 border-slate-950 heartbeat-anim" style="animation-delay:0.6s">
         <i class="fa-solid fa-id-card text-lg"></i>
       </div>
-      <span class="text-[9px] font-bold text-amber-300 mt-0.5">Share Card</span>
+      <span class="text-[9px] font-bold text-amber-300 mt-0.5">Player Card</span>
     </button>
     <button onclick="navigate('potw')" id="bnav-potw" class="mobile-bnav flex flex-col items-center justify-center py-1 px-3 text-white hover:text-amber-300 transition relative">
       <i class="fa-solid fa-fire text-base"></i>

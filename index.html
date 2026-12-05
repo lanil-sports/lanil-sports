@@ -2301,10 +2301,10 @@ function openAthleteDetail(id) {
             <button onclick="votePOTW('${escapeAttrJs(a.id)}')" class="heartbeat-anim px-3 py-2 rounded-xl gold-gradient text-black font-bold text-xs hover:brightness-110 transition flex items-center justify-center gap-1.5" style="animation-delay:0s">
               <i class="fa-solid fa-fire"></i> Vote (${a.votes || 0})
             </button>
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 0)" class="heartbeat-anim px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5" style="animation-delay:0.3s">
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 0)" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-id-card"></i> Collectible Card
             </button>
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="heartbeat-anim px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold text-white shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-1.5" style="animation-delay:0.6s">
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold text-white shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-image"></i> Wall Decal
             </button>
           </div>

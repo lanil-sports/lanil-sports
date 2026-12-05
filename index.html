@@ -2137,25 +2137,11 @@ function renderAthleteCard(a, opts = {}) {
           </div>
         </div>
 
-        <div class="pt-3 border-t border-white/10 space-y-2">
+        <div class="pt-3 border-t border-white/10">
           <button onclick="openAthleteDetail('${escapeAttrJs(a.id)}')" class="w-full py-2 rounded-xl gold-gradient hover:brightness-110 text-xs font-bold text-white transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
             <span>View Full Profile</span>
             <i class="fa-solid fa-arrow-right text-[10px] text-white"></i>
           </button>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="shareAthleteProfile('${escapeAttrJs(a.id)}')" class="px-2 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-share-nodes text-amber-400"></i> Share Profile
-            </button>
-            <button onclick="votePOTW('${escapeAttrJs(a.id)}')" class="heartbeat-anim px-2 py-2 rounded-lg gold-gradient text-black text-[11px] font-bold hover:brightness-110 transition flex items-center justify-center gap-1.5" style="animation-delay:0s">
-              <i class="fa-solid fa-fire"></i> Vote
-            </button>
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 0)" class="heartbeat-anim px-2 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[11px] font-bold text-slate-950 transition flex items-center justify-center gap-1.5" style="animation-delay:0.3s">
-              <i class="fa-solid fa-id-card"></i> Collectible Card
-            </button>
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}', 1)" class="heartbeat-anim px-2 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5" style="animation-delay:0.6s">
-              <i class="fa-solid fa-image"></i> Wall Decal
-            </button>
-          </div>
         </div>
       </div>
     </div>

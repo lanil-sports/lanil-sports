@@ -25,9 +25,23 @@ function cleanScoutingText(str) {
     .replace(/Prep\s*Redzone/gi, "LANIL Scouting")
     .replace(/MaxPreps/gi, "LHSAA Roster")
     .replace(/Rivals/gi, "LANIL")
+    .replace(/\b\d+(?:\.\d+)?\s*;\s*visibility\s*:[^|]*?z-index\s*:\s*/gi, "")
+    .replace(/\bvisibility\s*:[^|]*?z-index\s*:\s*/gi, "")
+    .replace(/\bN\s*\/\s*A\b/gi, "")
+    .replace(/\b(?:Height|Weight|Ht|Wt)\s*:\s*(?=,|\.|;|\||$)/gi, "")
+    .replace(/\s*,\s*(?=[,;.](?:\s|$))/g, "")
+    .replace(/\.\s*\./g, ".")
+    .replace(/\s+([.,;:])/g, "$1")
+    .replace(/([.,;:])\1+/g, "$1")
     .replace(/\s{2,}/g, " ")
     .replace(/\s+\./g, ".")
-    .trim();
+    .replace(/^[\s,.;:\-–|/]+/, "")
+    .replace(/[\s,;:\-–|/]+$/, "")
+    .trim()
+    .split("|")
+    .map(part => part.trim())
+    .filter(part => part.length > 0)
+    .join(" | ");
 }
 
 function request(options, data) {
@@ -139,7 +153,7 @@ function cleanLocalFiles() {
     let content = fs.readFileSync(ingestFile, "utf8");
     content = content.replace(
       /bio:\s*`Varsity \$\{sport\} athlete at \$\{school\.name\}\. Height: \$\{heightStr \|\| "N\/A"\}, Weight: \$\{weight \? weight \+ " lbs" : "N\/A"\}\. MaxPreps: \$\{profileUrl\}`/g,
-      'bio: `Varsity ${sport} athlete at ${school.name}. Height: ${heightStr || "N/A"}, Weight: ${weight ? weight + " lbs" : "N/A"}. Verified LHSAA varsity roster.`'
+      'bio: [`Varsity ${sport} athlete at ${school.name}.`, heightStr ? `Height: ${heightStr}.` : "", weight ? `Weight: ${weight} lbs.` : "", "Verified LHSAA varsity roster."].filter(Boolean).join(" "),'
     );
     fs.writeFileSync(ingestFile, content, "utf8");
     console.log("Cleaned ingest_maxpreps.js");

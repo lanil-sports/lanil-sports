@@ -66,6 +66,8 @@
         letter-spacing: 0.02em;
       }
     }
+    /* Keep athlete faces in frame: fill the window, anchor to the top so heads/faces are never cropped. */
+    .athlete-photo-focus { object-fit: cover; object-position: 50% 0%; }
     @keyframes heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.25); } 28% { transform: scale(1); } 42% { transform: scale(1.25); } 70% { transform: scale(1); } }
     .heart-beat { display: inline-block; animation: heartbeat 1.2s ease-in-out infinite; transform-origin: center; }
     .heartbeat-anim { animation: heartbeat 1.2s ease-in-out infinite; transform-origin: center; }
@@ -82,6 +84,11 @@
   <!-- Main Navigation -->
   <header class="sticky top-0 z-40 glass border-b border-white/10 shadow-xl">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center gap-2 sm:gap-3">
+      <!-- In-page Back Button (shown on every view except Home) -->
+      <button type="button" id="page-back-btn" onclick="goBack()" class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/90 border border-white/10 text-white hover:bg-slate-700 transition items-center justify-center shrink-0" title="Back" aria-label="Go back">
+        <i class="fa-solid fa-arrow-left text-sm"></i>
+      </button>
+
       <!-- Brand Logo -->
       <div class="flex items-center gap-2 sm:gap-3 cursor-pointer shrink-0" onclick="navigate('home')">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center font-athletic text-xl sm:text-2xl text-black font-bold shadow-lg shadow-amber-500/20">
@@ -290,7 +297,7 @@
 
               <!-- Main Athlete Photo Area -->
               <div class="relative w-full aspect-square rounded-xl overflow-hidden border-2 border-amber-400/60 bg-slate-950 shadow-inner my-1">
-                <img id="card-img" src="" alt="Athlete Photo" class="w-full h-full object-cover">
+                <img id="card-img" src="" alt="Athlete Photo" class="w-full h-full object-cover athlete-photo-focus">
                 
                 <div id="card-avatar-fallback" class="w-full h-full hidden items-center justify-center bg-slate-900">
                 </div>
@@ -756,10 +763,28 @@ function cleanScoutingText(str) {
     .replace(/\bClass\s+of\s+20\d{2}\b/gi, '')
     .replace(/\bClass\s+20\d{2}\b/gi, '')
     .replace(/\b20\d{2}\s+Class\b/gi, '')
+    // Strip scraped CSS/style fragments that leaked into bios
+    // (e.g. "1.2;visibility:visible!important;opacity:1!important;z-index:").
+    .replace(/\b\d+(?:\.\d+)?\s*;\s*visibility\s*:[^|]*?z-index\s*:\s*/gi, '')
+    .replace(/\bvisibility\s*:[^|]*?z-index\s*:\s*/gi, '')
+    // Never show placeholder "N/A" values in scouting bios / cards.
+    .replace(/\bN\s*\/\s*A\b/gi, '')
+    // Drop labels / clauses left empty by the removed values.
+    .replace(/\b(?:Height|Weight|Ht|Wt)\s*:\s*(?=,|\.|;|\||$)/gi, '')
+    .replace(/\s*,\s*(?=[,;.](?:\s|$))/g, '')
+    .replace(/\.\s*\./g, '.')
+    .replace(/\s+([.,;:])/g, '$1')
+    .replace(/([.,;:])\1+/g, '$1')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s+\./g, '.')
-    .replace(/^[\s,.\-–|]+|[\s,.\-–|]+$/g, '')
-    .trim();
+    .replace(/^[\s,.;:\-–|/]+/, '')
+    .replace(/[\s,;:\-–|/]+$/, '')
+    .trim()
+    // Drop empty pipe-separated segments left behind after removing N/A.
+    .split('|')
+    .map(part => part.trim())
+    .filter(part => part.length > 0)
+    .join(' | ');
 }
 
 function escapeHtml(value) {
@@ -1060,16 +1085,51 @@ function initCardCarouselSwipe() {
   }, { passive: true });
 }
 
-function navigate(view) {
+function navigate(view, opts = {}) {
+  if (!view) return;
+  const sameView = view === currentView;
+  if (!opts.fromHistory && !sameView) {
+    const depth = (history.state && typeof history.state.depth === 'number') ? history.state.depth : 0;
+    try { history.pushState({ view, depth: depth + 1 }, '', '#' + view); } catch (_) {}
+  }
   currentView = view;
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  const depth = (history.state && typeof history.state.depth === 'number') ? history.state.depth : 0;
+  if (depth > 0) {
+    history.back();
+  } else {
+    navigate('home');
+  }
+}
+
+function updateBackButton() {
+  const btn = document.getElementById('page-back-btn');
+  if (!btn) return;
+  const show = currentView !== 'home';
+  btn.classList.toggle('hidden', !show);
+  btn.classList.toggle('flex', show);
+}
+
+window.addEventListener('popstate', (event) => {
+  const state = event.state || {};
+  currentView = state.view || 'home';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+if (!history.state || typeof history.state.view === 'undefined') {
+  try { history.replaceState({ view: currentView, depth: 0 }, '', location.pathname + location.search + location.hash); } catch (_) {}
 }
 
 function render() {
   const container = document.getElementById('app');
   if (!container) return;
   updateMobileNavActive(currentView);
+  updateBackButton();
   if (currentView === 'home') {
     container.innerHTML = renderHome();
   } else if (currentView === 'directory') {
@@ -1248,7 +1308,7 @@ function renderHome() {
 
 
     <div id="athlete-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      ${featured.length ? featured.map(athlete => renderAthleteCard(athlete)).join('') : `
+      ${featured.length ? featured.map(athlete => renderAthleteCard(athlete, { goldBorder: true })).join('') : `
         <div class="col-span-full rounded-2xl border border-white/10 bg-white/5 p-10 text-center">
           <p class="text-slate-300 text-sm">No featured athletes are available yet.</p>
         </div>`}
@@ -1802,7 +1862,7 @@ function renderAthleteAvatar(a, extraClasses = '') {
     const safeHeadshot = escapeHtml(headshot);
     return `
       <div class="w-full h-full relative overflow-hidden bg-slate-900">
-        <img src="${safeHeadshot}" alt="${safeName}" class="w-full h-full object-cover ${extraClasses}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <img src="${safeHeadshot}" alt="${safeName}" class="w-full h-full object-cover athlete-photo-focus ${extraClasses}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="w-full h-full hidden flex-col items-center justify-center">
           ${getSportDesign(a.primary_sport).svg}
         </div>
@@ -1920,9 +1980,12 @@ function renderGameLogTable(a) {
 }
 
 
-function renderAthleteCard(a) {
+function renderAthleteCard(a, opts = {}) {
+  const goldBorder = opts.goldBorder === true;
   return `
-    <div class="glass rounded-2xl overflow-hidden hover:border-amber-400/50 transition-all duration-300 group flex flex-col justify-between hover:shadow-xl hover:shadow-amber-500/5">
+    <div class="glass rounded-2xl overflow-hidden transition-all duration-300 group flex flex-col justify-between ${goldBorder
+      ? 'border-2 border-amber-400/80 hover:border-amber-300 shadow-lg shadow-amber-500/10 hover:shadow-xl hover:shadow-amber-500/20'
+      : 'hover:border-amber-400/50 hover:shadow-xl hover:shadow-amber-500/5'}">
       <div class="relative aspect-[4/3] bg-slate-800 overflow-hidden cursor-pointer" onclick="openAthleteDetail('${escapeAttrJs(a.id)}')">
         ${renderAthleteAvatar(a, 'group-hover:scale-105 transition duration-500')}
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
@@ -2038,7 +2101,7 @@ function openAthleteDetail(id) {
           </div>
 
           <div class="flex items-center gap-2 w-full sm:w-auto">
-            <button onclick="openCardModal('${escapeAttrJs(a.id)}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition flex items-center justify-center gap-1.5">
+            <button onclick="openCardModal('${escapeAttrJs(a.id)}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-image"></i> Share Card
             </button>
             <div class="flex flex-col items-stretch gap-1 flex-1 sm:flex-none">
@@ -2455,7 +2518,7 @@ async function votePOTW(id) {
 }
 
 function renderRankings() {
-  const topAthletes = [...ATHLETES].filter(a => hasVerifiedPhoto(a) && hasValidAthleteName(a)).sort((a,b) => (b.est_nil_value || 0) - (a.est_nil_value || 0));
+  const topAthletes = [...ATHLETES].filter(a => hasVerifiedPhoto(a) && hasValidAthleteName(a)).sort((a,b) => (b.est_nil_value || 0) - (a.est_nil_value || 0)).slice(0, 25);
   const topFanVote = [...ATHLETES].filter(a => hasVerifiedPhoto(a) && hasValidAthleteName(a)).sort((a,b) => (b.votes || 0) - (a.votes || 0)).slice(0, 10);
   const totalVotes = topFanVote.reduce((sum, a) => sum + (a.votes || 0), 0);
   return `
@@ -2465,7 +2528,7 @@ function renderRankings() {
           LOUISIANA NIL &amp; PROSPECT RANKINGS
         </h1>
         <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mt-1">
-          Statewide prospect index ranking based on verified stats, social media engagement, and college recruiting interest.
+          Top 25 statewide prospect index based on verified stats, social media engagement, and college recruiting interest.
         </p>
       </div>
 
@@ -2907,7 +2970,7 @@ function updateMerchSlidesForAthlete(a) {
   }
 
   const heroImageInner = photoSrc
-    ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover">`
+    ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover athlete-photo-focus">`
     : renderAthleteAvatar(a);
 
   // 1. SLIDE 1: Wall Decal Frame — attach full Collectible Card (inner dark face) onto 415x652 wall template
@@ -2917,7 +2980,7 @@ function updateMerchSlidesForAthlete(a) {
 
   // Merch selector thumbnails below slider (exact duplicates of slide imagery)
   const thumbHero = photoSrc
-    ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover">`
+    ? `<img src="${photoSrc}" alt="${escapeHtml(a.full_name||'')}" class="w-full h-full object-cover athlete-photo-focus">`
     : `<div class="w-full h-full">${renderAthleteAvatar(a)}</div>`;
 
   if (thumbCard) {
@@ -3283,6 +3346,11 @@ async function prepareExportCloneImages(rootEl, athlete) {
           await loadCorsUrl(candidate);
           img.crossOrigin = 'anonymous';
           img.src = candidate;
+          await new Promise((done) => {
+            if (img.complete && img.naturalWidth > 0) return done();
+            img.onload = done;
+            img.onerror = done;
+          });
           return resolve();
         } catch (_) {}
       }
@@ -3298,6 +3366,39 @@ async function prepareExportCloneImages(rootEl, athlete) {
       resolve();
     })();
   })));
+}
+
+// html2canvas does not honor object-fit/object-position. Pre-crop athlete
+// photos to the exact on-card aspect ratio so downloaded cards match the page.
+async function cropCoverImagesForExport(rootEl) {
+  const imgs = Array.from(rootEl.querySelectorAll('img.athlete-photo-focus'));
+  for (const img of imgs) {
+    try {
+      if (!img.complete || !img.naturalWidth || img.style.display === 'none' || img.classList.contains('hidden')) continue;
+      const cs = getComputedStyle(img);
+      const w = img.clientWidth;
+      const h = img.clientHeight;
+      if (!w || !h) continue;
+      const parts = (cs.objectPosition || '50% 50%').split(/\s+/);
+      const px = parseFloat(parts[0]);
+      const py = parseFloat(parts[1] || parts[0]);
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      const dx = (w - dw) * ((isNaN(px) ? 50 : px) / 100);
+      const dy = (h - dh) * ((isNaN(py) ? 50 : py) / 100);
+      const dpr = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, dx * dpr, dy * dpr, dw * dpr, dh * dpr);
+      img.src = canvas.toDataURL('image/png');
+      img.style.objectFit = 'fill';
+      img.style.objectPosition = 'center';
+      if (img.decode) { try { await img.decode(); } catch (_) {} }
+    } catch (_) { /* keep the original image if cropping fails */ }
+  }
 }
 
 async function downloadCard(isUnwatermarked = false) {
@@ -3340,6 +3441,7 @@ async function downloadCard(isUnwatermarked = false) {
     document.body.appendChild(offscreenHost);
 
     await prepareExportCloneImages(clone, a);
+    await cropCoverImagesForExport(clone);
 
     const canvas = await window.html2canvas(clone, {
       scale: isUnwatermarked ? 3 : 2,
@@ -3416,7 +3518,7 @@ function openMerchOrder(type) {
 
   function getThemedMerchBadge(borderClass) {
     if (photoSrc) {
-      return `<img src="${photoSrc}" alt="${currentCardAthlete.full_name}" class="w-12 h-12 rounded-lg object-cover border ${borderClass} shadow">`;
+      return `<img src="${photoSrc}" alt="${currentCardAthlete.full_name}" class="w-12 h-12 rounded-lg object-cover athlete-photo-focus border ${borderClass} shadow">`;
     }
     return `<div class="w-12 h-12 rounded-lg overflow-hidden border ${borderClass} shadow flex items-center justify-center">${renderAthleteAvatar(currentCardAthlete)}</div>`;
   }
@@ -3608,8 +3710,8 @@ function updateSearch(val) {
     si.setSelectionRange(end, end);
   }
 }
-function filterByClass(val) { filterClass = val.toString(); currentView = 'directory'; currentPage = 1; render(); }
-function filterByParish(val) { filterParish = val; currentView = 'directory'; currentPage = 1; render(); }
+function filterByClass(val) { filterClass = val.toString(); currentPage = 1; navigate('directory'); }
+function filterByParish(val) { filterParish = val; currentPage = 1; navigate('directory'); }
 
 // Supabase permanently connected
 

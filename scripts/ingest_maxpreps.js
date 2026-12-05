@@ -194,7 +194,12 @@ async function scrapeSchoolRoster(school, sport = "football") {
         potential_colleges: [],
         headshot_url: headshotUrl,
         photo_gallery: headshotUrl ? [headshotUrl] : [],
-        bio: `Varsity ${sport} athlete at ${school.name}. Height: ${heightStr || "N/A"}, Weight: ${weight ? weight + " lbs" : "N/A"}. Verified LHSAA varsity roster.`,
+        bio: [
+          `Varsity ${sport} athlete at ${school.name}.`,
+          heightStr ? `Height: ${heightStr}.` : '',
+          weight ? `Weight: ${weight} lbs.` : '',
+          'Verified LHSAA varsity roster.'
+        ].filter(Boolean).join(' '),
         hudl_url: "",
         youtube_url: "",
         gpa: null,

@@ -3678,71 +3678,196 @@ function applySignatureToCard() {
 // 1-Click Free Digital Card Download (Instagram Story & X)
 // 1-Click Digital Card Download (Free Watermarked Social vs $1.00 Unwatermarked Ultra-HD)
 // Export LANIL Wall Decal as PNG with Collectible Card placed in "Your Logo Here" box
+async function fetchImageAsDataUrl(url) {
+  const res = await fetch(url, { mode: 'cors', cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const blob = await res.blob();
+  if (!blob || blob.size === 0) throw new Error('Empty image blob');
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('FileReader failed'));
+    reader.readAsDataURL(blob);
+  });
+  await new Promise((resolve, reject) => {
+    const probe = new Image();
+    probe.onload = () => (probe.naturalWidth > 0 ? resolve() : reject(new Error('Zero width')));
+    probe.onerror = () => reject(new Error('Invalid image data'));
+    probe.src = dataUrl;
+  });
+  return dataUrl;
+}
+
+async function loadCorsImageAsDataUrl(url) {
+  const probe = new Image();
+  probe.crossOrigin = 'anonymous';
+  await new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('timeout')), 7000);
+    probe.onload = () => {
+      clearTimeout(t);
+      if (probe.naturalWidth > 0) resolve();
+      else reject(new Error('zero dimensions'));
+    };
+    probe.onerror = () => { clearTimeout(t); reject(new Error('load error')); };
+    probe.src = url;
+  });
+  const c = document.createElement('canvas');
+  c.width = probe.naturalWidth;
+  c.height = probe.naturalHeight;
+  c.getContext('2d').drawImage(probe, 0, 0);
+  return c.toDataURL('image/png');
+}
+
 async function prepareExportCloneImages(rootEl, athlete) {
   const imgs = Array.from(rootEl.querySelectorAll('img'));
-  await Promise.all(imgs.map((img) => new Promise((resolve) => {
+  await Promise.all(imgs.map((img) => (async () => {
     const rawSrc = img.getAttribute('src') || '';
     if (!rawSrc || img.style.display === 'none' || img.classList.contains('hidden')) {
-      return resolve();
+      return;
     }
+    if (rawSrc.startsWith('data:')) {
+      if (img.decode) { try { await img.decode(); } catch (_) {} }
+      return;
+    }
+
     const isExternal = /^https?:\/\//i.test(rawSrc) && !rawSrc.startsWith(window.location.origin);
-    if (!isExternal && img.complete && img.naturalWidth > 0) {
-      return resolve();
-    }
-
-    const loadCorsUrl = (url) => new Promise((res, rej) => {
-      const probe = new Image();
-      probe.crossOrigin = 'anonymous';
-      const t = setTimeout(() => rej(new Error('timeout')), 7000);
-      probe.onload = () => { clearTimeout(t); res(url); };
-      probe.onerror = () => { clearTimeout(t); rej(new Error('load error')); };
-      probe.src = url;
-    });
-
-    const tryUrls = isExternal
-      ? ['/api/image-proxy?url=' + encodeURIComponent(rawSrc), rawSrc]
+    const cacheBustedRaw = isExternal
+      ? rawSrc + (rawSrc.includes('?') ? '&' : '?') + '_lanil_cors=' + Date.now()
+      : rawSrc;
+    const candidates = isExternal
+      ? ['/api/image-proxy?url=' + encodeURIComponent(rawSrc), rawSrc, cacheBustedRaw]
       : [rawSrc];
 
-    (async () => {
-      for (const candidate of tryUrls) {
+    for (const candidate of candidates) {
+      try {
+        let dataUrl = '';
         try {
-          await loadCorsUrl(candidate);
-          img.crossOrigin = 'anonymous';
-          img.src = candidate;
+          dataUrl = await fetchImageAsDataUrl(candidate);
+        } catch (_) {
+          dataUrl = await loadCorsImageAsDataUrl(candidate);
+        }
+        if (dataUrl && dataUrl.startsWith('data:')) {
+          img.removeAttribute('crossorigin');
+          img.src = dataUrl;
           await new Promise((done) => {
             if (img.complete && img.naturalWidth > 0) return done();
             img.onload = done;
             img.onerror = done;
+            setTimeout(done, 3000);
           });
-          return resolve();
-        } catch (_) {}
-      }
-      // Last resort: keep the original image visible. Hiding it makes downloads show avatar
-      // instead of the real player photo when proxy/CORS is unavailable.
-      try {
-        img.removeAttribute('crossorigin');
-        img.src = rawSrc;
-        await new Promise((done) => {
-          if (img.complete) return done();
-          img.onload = done; img.onerror = done; setTimeout(done, 4000);
-        });
+          if (img.decode) { try { await img.decode(); } catch (_) {} }
+          return;
+        }
       } catch (_) {}
-      resolve();
-    })();
-  })));
+    }
+
+    // Last resort: keep the original image visible (do not swap in the avatar).
+    try {
+      img.removeAttribute('crossorigin');
+      img.src = rawSrc;
+      await new Promise((done) => {
+        if (img.complete) return done();
+        img.onload = done;
+        img.onerror = done;
+        setTimeout(done, 4000);
+      });
+    } catch (_) {}
+  })()));
 }
 
-function addTiledWatermarkToClone(clone) {
+let _lanilWatermarkTileDataUrl = null;
+async function getTransparentWatermarkTileDataUrl() {
+  if (_lanilWatermarkTileDataUrl) return _lanilWatermarkTileDataUrl;
+  try {
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('watermark timeout')), 4000);
+      img.onload = () => { clearTimeout(t); resolve(); };
+      img.onerror = () => { clearTimeout(t); reject(new Error('watermark load error')); };
+      img.src = '/assets/lanil-watermark-white.jpg';
+    });
+    const size = 256;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, size, size);
+    const imgData = ctx.getImageData(0, 0, size, size);
+    const d = imgData.data;
+    // Convert white background to transparent alpha and keep gray grid/LANIL text as crisp white strokes.
+    for (let i = 0; i < d.length; i += 4) {
+      const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      const strength = Math.max(0, Math.min(1, (242 - lum) / 110));
+      d[i] = 255;
+      d[i + 1] = 255;
+      d[i + 2] = 255;
+      d[i + 3] = Math.round(strength * 255);
+    }
+    ctx.putImageData(imgData, 0, 0);
+    _lanilWatermarkTileDataUrl = c.toDataURL('image/png');
+    return _lanilWatermarkTileDataUrl;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function addTiledWatermarkToClone(clone, boxW = 0, boxH = 0) {
   const photo = clone.querySelector('img.athlete-photo-focus');
   const container = photo ? photo.parentElement : (clone.querySelector('[class*="aspect-square"]') || null);
   if (!container) return;
   container.style.position = container.style.position || 'relative';
   container.style.overflow = 'hidden';
 
-  const overlay = document.createElement('div');
-  overlay.setAttribute('data-export-watermark', '1');
-  overlay.style.cssText = 'position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;opacity:0.30;mix-blend-mode:screen;background-image:url("/assets/lanil-watermark-white.jpg");background-repeat:repeat;background-size:260px auto;background-position:center;';
-  container.appendChild(overlay);
+  const w = Math.max(1, Math.round(boxW || container.clientWidth || 308));
+  const h = Math.max(1, Math.round(boxH || container.clientHeight || w));
+  const dpr = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const tileUrl = await getTransparentWatermarkTileDataUrl();
+  if (tileUrl) {
+    const tileImg = new Image();
+    await new Promise((resolve) => {
+      tileImg.onload = resolve;
+      tileImg.onerror = resolve;
+      tileImg.src = tileUrl;
+    });
+    if (tileImg.naturalWidth > 0) {
+      const tileSize = 180;
+      const offsetX = (w - tileSize) / 2;
+      const offsetY = (h - tileSize) / 2;
+      for (let y = offsetY - Math.ceil(h / tileSize) * tileSize; y < h + tileSize; y += tileSize) {
+        for (let x = offsetX - Math.ceil(w / tileSize) * tileSize; x < w + tileSize; x += tileSize) {
+          ctx.drawImage(tileImg, x, y, tileSize, tileSize);
+        }
+      }
+    }
+  } else {
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-Math.PI / 4);
+    ctx.font = '800 18px Teko, Arial Black, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let y = -h; y <= h; y += 64) {
+      for (let x = -w; x <= w; x += 96) {
+        ctx.fillText('LANIL', x, y);
+      }
+    }
+    ctx.restore();
+  }
+
+  const overlayImg = document.createElement('img');
+  overlayImg.setAttribute('data-export-watermark', '1');
+  overlayImg.alt = '';
+  overlayImg.src = canvas.toDataURL('image/png');
+  overlayImg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;opacity:0.32;';
+  if (overlayImg.decode) { try { await overlayImg.decode(); } catch (_) {} }
+  container.appendChild(overlayImg);
 }
 
 function simplifySignatureForExport(clone) {
@@ -3762,7 +3887,7 @@ function simplifySignatureForExport(clone) {
   if (sigBox) {
     const marker = Array.from(sigBox.querySelectorAll('span')).find(s => {
       const t = (s.textContent || '').trim();
-      return t === 'âœï¸' || t.includes('âœ') || t === 'ï¿½o?ï¿½,?' || t === 'ï¿½o?';
+      return t === '✍️' || t.includes('✍') || t === 'âœ ï¸ ' || t.includes('âœ ');
     });
     if (marker) marker.style.display = 'none';
   }
@@ -3781,32 +3906,45 @@ function simplifySignatureForExport(clone) {
   }
 }
 
+function parseObjectPosPercent(token, fallback) {
+  const t = String(token || '').trim().toLowerCase();
+  if (t === 'left' || t === 'top') return 0;
+  if (t === 'center') return 50;
+  if (t === 'right' || t === 'bottom') return 100;
+  const v = parseFloat(t);
+  return isNaN(v) ? fallback : v;
+}
+
 // html2canvas does not honor object-fit/object-position. Pre-crop athlete
 // photos to the exact on-card aspect ratio so downloaded cards match the page.
-async function cropCoverImagesForExport(rootEl) {
+async function cropCoverImagesForExport(rootEl, fallbackBoxSize = null) {
   const imgs = Array.from(rootEl.querySelectorAll('img.athlete-photo-focus'));
   for (const img of imgs) {
     try {
       if (!img.complete || !img.naturalWidth || img.style.display === 'none' || img.classList.contains('hidden')) continue;
+      const box = img.parentElement;
       const cs = getComputedStyle(img);
-      const w = img.clientWidth;
-      const h = img.clientHeight;
+      const w = (box && box.clientWidth) || (fallbackBoxSize && fallbackBoxSize.w) || img.clientWidth;
+      const h = (box && box.clientHeight) || (fallbackBoxSize && fallbackBoxSize.h) || img.clientHeight || w;
       if (!w || !h) continue;
-      const parts = (cs.objectPosition || '50% 50%').split(/\s+/);
-      const px = parseFloat(parts[0]);
-      const py = parseFloat(parts[1] || parts[0]);
+      const parts = (cs.objectPosition || '50% 0%').split(/\s+/);
+      const px = parseObjectPosPercent(parts[0], 50);
+      const py = parseObjectPosPercent(parts[1] || parts[0], 0);
       const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
-      const dx = (w - dw) * ((isNaN(px) ? 50 : px) / 100);
-      const dy = (h - dh) * ((isNaN(py) ? 50 : py) / 100);
-      const dpr = 2;
+      const dx = (w - dw) * (px / 100);
+      const dy = (h - dh) * (py / 100);
+      const dpr = 3;
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, dx * dpr, dy * dpr, dw * dpr, dh * dpr);
       img.src = canvas.toDataURL('image/png');
+      img.style.width = w + 'px';
+      img.style.height = h + 'px';
+      img.style.maxWidth = 'none';
       img.style.objectFit = 'fill';
       img.style.objectPosition = 'center';
       if (img.decode) { try { await img.decode(); } catch (_) {} }
@@ -3839,6 +3977,11 @@ async function downloadCard(isUnwatermarked = false) {
     const rect = cardEl.getBoundingClientRect();
     const cardWidth = Math.round(rect.width) || cardEl.offsetWidth || 340;
     const cardHeight = Math.round(rect.height) || cardEl.offsetHeight || Math.round(cardWidth * 14 / 9);
+    const livePhotoImg = cardEl.querySelector('img.athlete-photo-focus');
+    const livePhotoBox = livePhotoImg ? livePhotoImg.parentElement : null;
+    const photoBoxSize = (livePhotoBox && livePhotoBox.clientWidth > 0 && livePhotoBox.clientHeight > 0)
+      ? { w: livePhotoBox.clientWidth, h: livePhotoBox.clientHeight, ow: livePhotoBox.offsetWidth, oh: livePhotoBox.offsetHeight }
+      : null;
 
     const clone = cardEl.cloneNode(true);
     const watermarkEl = clone.querySelector('#card-watermark-text');
@@ -3853,16 +3996,14 @@ async function downloadCard(isUnwatermarked = false) {
 
     // Export should show the signature, not the on-screen sign UI.
     simplifySignatureForExport(clone);
-    // Free downloads get a tiled watermark over the player's face to encourage $1 pro purchase.
-    if (!isUnwatermarked) {
-      addTiledWatermarkToClone(clone);
-      // Ensure watermark image is loaded before capture.
-      await new Promise((resolve) => {
-        const img = new Image();
-        img.onload = resolve;
-        img.onerror = resolve;
-        img.src = '/assets/lanil-watermark-white.jpg';
-      });
+
+    if (photoBoxSize) {
+      const clonePhoto = clone.querySelector('img.athlete-photo-focus');
+      const cloneBox = clonePhoto ? clonePhoto.parentElement : null;
+      if (cloneBox) {
+        cloneBox.style.width = photoBoxSize.ow + 'px';
+        cloneBox.style.height = photoBoxSize.oh + 'px';
+      }
     }
 
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
@@ -3881,7 +4022,12 @@ async function downloadCard(isUnwatermarked = false) {
     document.body.appendChild(offscreenHost);
 
     await prepareExportCloneImages(clone, a);
-    await cropCoverImagesForExport(clone);
+    await cropCoverImagesForExport(clone, photoBoxSize);
+
+    // Free downloads get a transparent-background tiled LANIL watermark over the photo.
+    if (!isUnwatermarked) {
+      await addTiledWatermarkToClone(clone, photoBoxSize ? photoBoxSize.w : 0, photoBoxSize ? photoBoxSize.h : 0);
+    }
 
     // Let layout settle after image src swaps/cropping.
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -3917,9 +4063,9 @@ async function downloadCard(isUnwatermarked = false) {
     }
 
     if (isUnwatermarked) {
-      showToast('ðŸŒŸ Ultra-HD Pro Card (Unwatermarked 4K) Downloaded! Thank you for supporting Louisiana athletics.');
+      showToast('🌟 Ultra-HD Pro Card (Unwatermarked 4K) Downloaded! Thank you for supporting Louisiana athletics.');
     } else {
-      showToast('ðŸ“¥ Free Social Card downloaded! Ready for Facebook & Instagram.');
+      showToast('📥 Free Social Card downloaded! Ready for Facebook & Instagram.');
     }
   } catch (e) {
     console.warn('Card export error:', e);

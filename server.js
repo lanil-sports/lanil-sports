@@ -232,8 +232,119 @@ async function handleWebhook(req, res) {
   }
 }
 
+const BLOCKED_EXTENSIONS = /\.(sql|toml|env|bak|log)$/i;
+const BLOCKED_PATHS = [
+  /^\/scripts(\/|$)/i,
+  /^\/data(\/|$)/i,
+  /^\/supabase(\/|$)/i,
+  /^\/docs(\/|$)/i,
+  /^\/tools(\/|$)/i,
+  /^\/logs(\/|$)/i,
+  /^\/node_modules(\/|$)/i,
+  /^\/\.git(\/|$)/i,
+  /^\/server\.js$/i,
+  /^\/package\.json$/i,
+  /^\/package-lock\.json$/i,
+  /^\/wrangler\.toml$/i,
+  /^\/_worker\.js$/i,
+  /^\/\.env/i,
+];
+
+function isBlockedPath(pathname) {
+  if (BLOCKED_EXTENSIONS.test(pathname)) return true;
+  return BLOCKED_PATHS.some((re) => re.test(pathname));
+}
+
+function getClientIp(req) {
+  const xf = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  return xf || req.socket?.remoteAddress || "unknown";
+}
+
+const voteRate = new Map();
+function isRateLimited(key, limit, windowMs) {
+  const now = Date.now();
+  const entry = voteRate.get(key);
+  if (!entry || entry.resetAt <= now) {
+    voteRate.set(key, { count: 1, resetAt: now + windowMs });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > limit;
+}
+
+async function handleVote(req, res) {
+  const ip = getClientIp(req);
+  if (isRateLimited(`vote:${ip}`, 10, 10 * 60 * 1000)) {
+    return sendJson(res, 429, { error: "rate_limited", message: "Too many votes. Please try again later." });
+  }
+  let payload;
+  try {
+    payload = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+  } catch {
+    return sendJson(res, 400, { error: "invalid_json" });
+  }
+  const pollId = String(payload.poll_id || "player_of_week").slice(0, 64);
+  const athleteId = String(payload.athlete_id || "").trim();
+  if (!/^[0-9a-f-]{20,64}$/i.test(athleteId)) return sendJson(res, 400, { error: "invalid_athlete_id" });
+  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(pollId)) return sendJson(res, 400, { error: "invalid_poll_id" });
+
+  // Optional Turnstile verification when configured.
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const token = String(payload.turnstile_token || "");
+  if (secret) {
+    if (!token) return sendJson(res, 403, { error: "turnstile_failed" });
+    const form = new URLSearchParams();
+    form.set("secret", secret);
+    form.set("response", token);
+    if (ip && ip !== "unknown") form.set("remoteip", ip);
+    const vr = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: form,
+    });
+    const vd = await vr.json().catch(() => ({}));
+    if (!vd.success) return sendJson(res, 403, { error: "turnstile_failed" });
+  }
+
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return sendJson(res, 501, { error: "vote_not_configured" });
+
+  const crypto = require("crypto");
+  const day = new Date().toISOString().slice(0, 10);
+  const ua = String(req.headers["user-agent"] || "");
+  const fingerprint = crypto.createHash("sha256")
+    .update(`${ip}|${ua}|${pollId}|${day}|${process.env.VOTE_SALT || "lanil-vote-v1"}`)
+    .digest("hex");
+
+  const check = await supabaseRequest(
+    "GET",
+    `fan_votes?select=id&poll_id=eq.${encodeURIComponent(pollId)}&athlete_id=eq.${encodeURIComponent(athleteId)}&voter_fingerprint=eq.${encodeURIComponent(fingerprint)}&limit=1`
+  );
+  if (!check.ok) return sendJson(res, 502, { error: "vote_check_failed" });
+  if (Array.isArray(check.data) && check.data.length > 0) {
+    return sendJson(res, 409, { error: "already_voted", message: "A vote has already been recorded for this device today." });
+  }
+
+  const insert = await supabaseRequest(
+    "POST",
+    "fan_votes",
+    { poll_id: pollId, athlete_id: athleteId, voter_fingerprint: fingerprint },
+    "return=minimal"
+  );
+  if (!insert.ok) return sendJson(res, 502, { error: "vote_insert_failed" });
+  return sendJson(res, 200, { ok: true });
+}
+
 function serveStatic(req, res, safePath) {
-  const filePath = path.join(__dirname, safePath === "/" ? "index.html" : safePath);
+  if (isBlockedPath(safePath)) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    return res.end("Not Found");
+  }
+  // Serve from public/ for deployed-like behavior, fall back to root for legacy local files.
+  const publicPath = path.join(__dirname, "public", safePath === "/" ? "index.html" : safePath);
+  const rootPath = path.join(__dirname, safePath === "/" ? "index.html" : safePath);
+  const filePath = fs.existsSync(publicPath) ? publicPath : rootPath;
   fs.readFile(filePath, (err, data) => {
     if (err) {
       fs.readFile(path.join(__dirname, "index.html"), (err2, indexData) => {
@@ -290,8 +401,8 @@ const server = http.createServer(async (req, res) => {
       if (!["https:", "http:"].includes(parsed.protocol)) {
         return sendJson(res, 400, { error: "Unsupported protocol" });
       }
-      const host = parsed.hostname.toLowerCase();
-      if (host === "localhost" || host === "::1" || /^127\./.test(host) || /^10\./.test(host) || /^192\.168\./.test(host) || /^169\.254\./.test(host)) {
+      const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+      if (!host || host === "localhost" || host === "::1" || host.endsWith(".local") || host.endsWith(".internal") || /^0\./.test(host) || /^127\./.test(host) || /^10\./.test(host) || /^169\.254\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host) || /^192\.168\./.test(host) || /^(fc|fd|fe80:)/i.test(host)) {
         return sendJson(res, 403, { error: "Forbidden host" });
       }
       try {
@@ -299,7 +410,10 @@ const server = http.createServer(async (req, res) => {
         const timer = setTimeout(() => ctrl.abort(), 10000);
         const upstream = await fetch(parsed.toString(), {
           signal: ctrl.signal,
-          headers: { "User-Agent": "LANILSPORTS-ImageProxy/1.0" }
+          headers: {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5"
+          }
         });
         clearTimeout(timer);
         if (!upstream.ok) {
@@ -331,6 +445,9 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === "POST" && safePath === "/api/webhook") {
       return await handleWebhook(req, res);
+    }
+    if (req.method === "POST" && safePath === "/api/vote") {
+      return await handleVote(req, res);
     }
 
     if (req.method !== "GET" && req.method !== "HEAD") {

@@ -3716,15 +3716,16 @@ async function prepareExportCloneImages(rootEl, athlete) {
           return resolve();
         } catch (_) {}
       }
-      // Prevent tainted canvas if external asset cannot load with CORS
-      img.style.display = 'none';
-      if (athlete && img.alt && img.alt === athlete.full_name && typeof renderAthleteAvatar === 'function') {
-        const nextEl = img.nextElementSibling;
-        if (nextEl) {
-          nextEl.innerHTML = renderAthleteAvatar(athlete);
-          nextEl.style.display = 'flex';
-        }
-      }
+      // Last resort: keep the original image visible. Hiding it makes downloads show avatar
+      // instead of the real player photo when proxy/CORS is unavailable.
+      try {
+        img.removeAttribute('crossorigin');
+        img.src = rawSrc;
+        await new Promise((done) => {
+          if (img.complete) return done();
+          img.onload = done; img.onerror = done; setTimeout(done, 4000);
+        });
+      } catch (_) {}
       resolve();
     })();
   })));
